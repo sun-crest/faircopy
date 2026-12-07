@@ -1,0 +1,12 @@
+.gradle/
+build/
+*.iml
+.idea/
+.classpath
+.project
+.settings/
+apps/web/node_modules/
+apps/web/.next/
+*.tsbuildinfo
+packages/render/node_modules/
+*.log

@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: faircopy
+  datasource:
+    url: ${FAIRCOPY_DB_URL}
+    username: ${FAIRCOPY_DB_USER}
+    password: ${FAIRCOPY_DB_PASSWORD}
+  flyway:
+    enabled: false
+  jooq:
+    sql-dialect: postgres
