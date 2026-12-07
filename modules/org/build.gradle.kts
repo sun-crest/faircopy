@@ -1,3 +1,4 @@
 dependencies {
-    implementation(project(":modules:identity"))
+    api(project(":modules:identity"))
+    implementation(libs.jooq)
 }

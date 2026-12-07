@@ -1,3 +1,4 @@
 dependencies {
-    implementation(project(":modules:org"))
+    api(project(":modules:org"))
+    implementation(libs.jooq)
 }

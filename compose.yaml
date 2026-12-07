@@ -30,6 +30,9 @@ services:
       FAIRCOPY_S3_BUCKET: faircopy
       FAIRCOPY_S3_ACCESS_KEY: faircopy
       FAIRCOPY_S3_SECRET_KEY: faircopy-secret
+      FAIRCOPY_PLATFORM_HOST: localhost
+      FAIRCOPY_PARENT_DOMAIN: localhost
+      FAIRCOPY_SESSION_SECURE: "false"
     depends_on:
       postgres:
         condition: service_healthy

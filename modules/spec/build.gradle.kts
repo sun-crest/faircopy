@@ -1,5 +1,5 @@
 dependencies {
-    implementation(project(":modules:content"))
+    api(project(":modules:content"))
     implementation(libs.swagger.parser)
 
     testImplementation(libs.junit.jupiter)

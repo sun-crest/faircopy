@@ -10,7 +10,7 @@ subprojects {
         return@subprojects
     }
 
-    apply(plugin = "java")
+    apply(plugin = "java-library")
 
     group = "faircopy"
     version = "0.1.0"
@@ -144,6 +144,11 @@ tasks.named("check") {
 }
 
 fun projectDependencies(projectPath: String): Set<String> {
-    val configuration = project(projectPath).configurations.getByName("implementation")
-    return configuration.dependencies.filterIsInstance<ProjectDependency>().map { it.path }.toSet()
+    val target = project(projectPath)
+    return listOf("api", "implementation")
+        .mapNotNull { target.configurations.findByName(it) }
+        .flatMap { configuration ->
+            configuration.dependencies.filterIsInstance<ProjectDependency>().map { it.path }
+        }
+        .toSet()
 }

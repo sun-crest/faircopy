@@ -1,9 +1,9 @@
 dependencies {
-    implementation(project(":modules:project"))
-    implementation(project(":modules:content"))
-    implementation(project(":modules:spec"))
-    implementation(project(":modules:attachment"))
-    implementation(project(":modules:search"))
+    api(project(":modules:project"))
+    api(project(":modules:content"))
+    api(project(":modules:spec"))
+    api(project(":modules:attachment"))
+    api(project(":modules:search"))
 
     testImplementation(libs.junit.jupiter)
     testImplementation(libs.archunit.junit5)

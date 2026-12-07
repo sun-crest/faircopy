@@ -3,3 +3,13 @@ spring:
     enabled: true
 server:
   port: 8080
+  error:
+    include-message: never
+    include-stacktrace: never
+
+faircopy:
+  platform-host: ${FAIRCOPY_PLATFORM_HOST:}
+  parent-domain: ${FAIRCOPY_PARENT_DOMAIN:}
+  session:
+    secure: ${FAIRCOPY_SESSION_SECURE:true}
+    ttl-days: ${FAIRCOPY_SESSION_TTL_DAYS:14}

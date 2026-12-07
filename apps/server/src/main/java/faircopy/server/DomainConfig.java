@@ -1,0 +1,115 @@
+package faircopy.server;
+
+import faircopy.content.draft.DraftDocuments;
+import faircopy.content.draft.PageDrafts;
+import faircopy.content.published.PublishedDocuments;
+import faircopy.content.published.SnapshotDocuments;
+import faircopy.content.publishing.Publishing;
+import faircopy.content.workspace.WorkspaceReading;
+import faircopy.identity.IdentityProvider;
+import faircopy.identity.PasswordHasher;
+import faircopy.identity.PasswordIdentity;
+import faircopy.identity.Sessions;
+import faircopy.identity.Users;
+import faircopy.org.Accounts;
+import faircopy.portal.PortalReadModel;
+import faircopy.project.PortalSiteLookup;
+import faircopy.project.PortalSites;
+import faircopy.project.ProjectAccess;
+import faircopy.project.Projects;
+import faircopy.search.published.PublishedSearch;
+import faircopy.spec.published.PublishedSpecs;
+import org.jooq.DSLContext;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Profile;
+
+@Configuration
+@Profile("api")
+@EnableConfigurationProperties(FaircopyProperties.class)
+class DomainConfig {
+
+  @Bean
+  PasswordHasher passwordHasher() {
+    return new BcryptPasswordHasher();
+  }
+
+  @Bean
+  Users users(DSLContext dsl, PasswordHasher hasher) {
+    return new Users(dsl, hasher);
+  }
+
+  @Bean
+  Sessions sessions(DSLContext dsl) {
+    return new Sessions(dsl);
+  }
+
+  @Bean
+  IdentityProvider identityProvider(Users users) {
+    return new PasswordIdentity(users);
+  }
+
+  @Bean
+  Accounts accounts(DSLContext dsl, Users users, Sessions sessions, IdentityProvider identities) {
+    return new Accounts(dsl, users, sessions, identities);
+  }
+
+  @Bean
+  ProjectAccess projectAccess(DSLContext dsl) {
+    return new ProjectAccess(dsl);
+  }
+
+  @Bean
+  Projects projects(DSLContext dsl, ProjectAccess access) {
+    return new Projects(dsl, access);
+  }
+
+  @Bean
+  PortalSites portalSites(DSLContext dsl) {
+    return new PortalSiteLookup(dsl);
+  }
+
+  @Bean
+  DraftDocuments draftDocuments(DSLContext dsl, ProjectAccess access, Projects projects) {
+    return new PageDrafts(dsl, access, projects);
+  }
+
+  @Bean
+  PublishedDocuments publishedDocuments(DSLContext dsl) {
+    return new SnapshotDocuments(dsl);
+  }
+
+  @Bean
+  Publishing publishing(DSLContext dsl, ProjectAccess access, Projects projects) {
+    return new Publishing(dsl, access, projects);
+  }
+
+  @Bean
+  WorkspaceReading workspaceReading(
+      ProjectAccess access,
+      Projects projects,
+      DraftDocuments drafts,
+      PublishedDocuments published) {
+    return new WorkspaceReading(access, projects, drafts, published);
+  }
+
+  @Bean
+  PublishedSpecs publishedSpecs() {
+    return new PublishedSpecs() {};
+  }
+
+  @Bean
+  PublishedSearch publishedSearch() {
+    return new PublishedSearch() {};
+  }
+
+  @Bean
+  PortalReadModel portalReadModel(
+      PortalSites sites,
+      PublishedDocuments documents,
+      PublishedSpecs specs,
+      PublishedSearch search) {
+    return new PortalReadModel(sites, documents, specs, search);
+  }
+}

@@ -1,4 +1,4 @@
 dependencies {
-    implementation(project(":modules:org"))
-    implementation(project(":modules:project"))
+    api(project(":modules:org"))
+    api(project(":modules:project"))
 }
