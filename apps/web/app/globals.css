@@ -47,6 +47,11 @@ label {
   align-items: center;
 }
 
+.topbar select,
+.row select {
+  width: auto;
+}
+
 h1,
 h2 {
   font-weight: 500;

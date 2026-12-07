@@ -30,6 +30,10 @@ export function VersionScreen({
         setVersion(nextVersion);
       })
       .catch((caught: unknown) => {
+        if (caught instanceof ApiError && caught.status === 401) {
+          window.location.assign("/");
+          return;
+        }
         if (caught instanceof ApiError && caught.status === 404) setMissing(true);
         else setError("没有打开版本");
       });

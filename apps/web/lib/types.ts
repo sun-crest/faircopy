@@ -1,8 +1,36 @@
+export type OrganizationChoice = {
+  id: string;
+  name: string;
+  role: string;
+};
+
 export type Session = {
   email: string;
   displayName: string;
+  organizationId: string;
   organizationName: string;
   orgRole: string;
+  organizations: OrganizationChoice[];
+};
+
+export type Member = {
+  userId: string;
+  email: string;
+  displayName: string;
+  orgRole: string;
+  projectRole: string | null;
+};
+
+export type Invitation = {
+  id: string;
+  email: string;
+  joined: boolean;
+};
+
+export type InvitationPreview = {
+  id: string;
+  email: string;
+  organizationName: string;
 };
 
 export type ProjectSummary = {
@@ -35,6 +63,7 @@ export type PageItem = {
   body: string;
   visibility: string;
   published: boolean;
+  authorName: string;
 };
 
 export type VersionPages = {
@@ -63,6 +92,17 @@ export function canWrite(role: string | null): boolean {
 
 export function isAdmin(role: string | null): boolean {
   return role === "project_admin";
+}
+
+export function canManageMembers(orgRole: string | null): boolean {
+  return orgRole === "owner" || orgRole === "org_admin";
+}
+
+export function canAssignProjectRoles(
+  orgRole: string | null,
+  projectRole: string | null,
+): boolean {
+  return canManageMembers(orgRole) || projectRole === "project_admin";
 }
 
 export function roleLabel(role: string | null): string {

@@ -67,11 +67,23 @@ public final class WorkspaceReading {
 
   private static PageItem fromDraft(DraftPage page) {
     return new PageItem(
-        page.nodeId(), page.title(), page.slug(), page.body(), page.visibility(), page.published());
+        page.nodeId(),
+        page.title(),
+        page.slug(),
+        page.body(),
+        page.visibility(),
+        page.published(),
+        page.authorName());
   }
 
   private static PageItem fromSnapshot(PublishedPage page) {
     return new PageItem(
-        page.nodeId(), page.title(), page.slug(), page.body(), page.visibility(), true);
+        page.nodeId(),
+        page.title(),
+        page.slug(),
+        page.body(),
+        page.visibility(),
+        true,
+        page.authorName());
   }
 }

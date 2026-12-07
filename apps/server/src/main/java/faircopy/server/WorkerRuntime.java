@@ -1,8 +1,9 @@
 package faircopy.server;
 
 import com.github.kagkarlsson.scheduler.Scheduler;
-import com.github.kagkarlsson.scheduler.task.Task;
-import java.util.List;
+import faircopy.org.InvitationMail;
+import faircopy.org.InvitationMailTasks;
+import faircopy.org.InvitationWorkers;
 import javax.sql.DataSource;
 import org.springframework.context.SmartLifecycle;
 import org.springframework.context.annotation.Profile;
@@ -13,18 +14,18 @@ import org.springframework.stereotype.Component;
 class WorkerRuntime implements SmartLifecycle {
 
   private final DataSource dataSource;
+  private final InvitationMail invitationMail;
   private Scheduler scheduler;
 
-  WorkerRuntime(DataSource dataSource) {
+  WorkerRuntime(DataSource dataSource, InvitationMail invitationMail) {
     this.dataSource = dataSource;
+    this.invitationMail = invitationMail;
   }
 
   @Override
   public void start() {
     SchemaReadiness.requireCurrent(dataSource);
-    List<Task<?>> tasks = List.of();
-    scheduler =
-        Scheduler.create(dataSource, tasks).tableName("scheduled_tasks").enablePriority().build();
+    scheduler = InvitationWorkers.create(dataSource, InvitationMailTasks.task(invitationMail));
     scheduler.start();
   }
 

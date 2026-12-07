@@ -3,26 +3,82 @@
 import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
 import { api, ApiError } from "@/lib/api";
-import type { ProjectDetail, VersionState } from "@/lib/types";
-import { isAdmin, roleLabel } from "@/lib/types";
+import type { Member, ProjectDetail, Session, VersionState } from "@/lib/types";
+import { canAssignProjectRoles, canManageMembers, isAdmin, roleLabel } from "@/lib/types";
 import { Missing } from "./missing";
 
 export function ProjectScreen({ projectId }: { projectId: string }) {
   const [project, setProject] = useState<ProjectDetail | null>(null);
+  const [session, setSession] = useState<Session | null>(null);
+  const [members, setMembers] = useState<Member[]>([]);
   const [missing, setMissing] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
-    api<ProjectDetail>(`/api/projects/${projectId}`)
-      .then(setProject)
+    Promise.all([
+      api<ProjectDetail>(`/api/projects/${projectId}`),
+      api<Session>("/api/me"),
+      api<Member[]>(`/api/projects/${projectId}/members`),
+    ])
+      .then(([nextProject, nextSession, nextMembers]) => {
+        setProject(nextProject);
+        setSession(nextSession);
+        setMembers(nextMembers);
+      })
       .catch((caught: unknown) => {
+        if (caught instanceof ApiError && caught.status === 401) {
+          window.location.assign("/");
+          return;
+        }
         if (caught instanceof ApiError && caught.status === 404) setMissing(true);
         else setError("没有打开项目");
       });
   }, [projectId]);
 
   if (missing) return <Missing />;
-  if (!project) return <main className="shell">{error || "正在打开…"}</main>;
+  if (!project || !session) return <main className="shell">{error || "正在打开…"}</main>;
+
+  const signedIn = session;
+  const assignRoles = canAssignProjectRoles(signedIn.orgRole, project.role);
+  const manageMembers = canManageMembers(signedIn.orgRole);
+
+  async function assignRole(userId: string, role: string) {
+    setError("");
+    try {
+      await api(`/api/projects/${projectId}/members/${userId}`, {
+        method: "PUT",
+        body: JSON.stringify({ role }),
+      });
+      setMembers((current) =>
+        current.map((member) =>
+          member.userId === userId
+            ? { ...member, projectRole: role === "reader" ? null : role }
+            : member,
+        ),
+      );
+    } catch (caught) {
+      setError(caught instanceof ApiError && caught.message ? caught.message : "没有改项目角色");
+    }
+  }
+
+  async function removeMember(member: Member) {
+    if (!window.confirm(`确定移除 ${member.displayName}？对方会立刻离开这个组织。`)) return;
+    setError("");
+    try {
+      await api(`/api/members/${member.userId}`, { method: "DELETE" });
+      if (member.email === signedIn.email) {
+        window.location.assign("/");
+        return;
+      }
+      setMembers((current) => current.filter((item) => item.userId !== member.userId));
+    } catch (caught) {
+      if (caught instanceof ApiError && caught.status === 401) {
+        window.location.assign("/");
+        return;
+      }
+      setError(caught instanceof ApiError && caught.message ? caught.message : "没有移除");
+    }
+  }
 
   async function addVersion(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -100,6 +156,37 @@ export function ProjectScreen({ projectId }: { projectId: string }) {
         ))}
       </ul>
       <p className="muted">发布不会自动切换 latest。未指定 latest 时，门户上看不到这个项目。</p>
+      <h2>成员</h2>
+      <ul className="list">
+        {members.map((member) => (
+          <li key={member.userId} className="row">
+            <span>
+              {member.displayName}
+              <span className="muted">
+                {" "}
+                · {member.email} · {roleLabel(member.orgRole)}
+                {member.projectRole ? ` · ${roleLabel(member.projectRole)}` : " · 内部读者"}
+              </span>
+            </span>
+            {assignRoles ? (
+              <select
+                aria-label={`${member.displayName}的项目角色`}
+                value={member.projectRole ?? "reader"}
+                onChange={(event) => assignRole(member.userId, event.target.value)}
+              >
+                <option value="reader">内部读者</option>
+                <option value="editor">编辑者</option>
+                <option value="project_admin">项目管理员</option>
+              </select>
+            ) : null}
+            {manageMembers && member.orgRole !== "owner" ? (
+              <button type="button" onClick={() => removeMember(member)}>
+                移除
+              </button>
+            ) : null}
+          </li>
+        ))}
+      </ul>
     </main>
   );
 }

@@ -9,4 +9,5 @@ public record DraftPage(
     String body,
     int sort,
     String visibility,
-    boolean published) {}
+    boolean published,
+    String authorName) {}

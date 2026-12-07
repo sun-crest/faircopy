@@ -70,4 +70,23 @@ public final class Sessions {
   public void delete(UUID sessionId) {
     dsl.deleteFrom(Columns.table("session")).where(Columns.uuid("id").eq(sessionId)).execute();
   }
+
+  public void deleteForMember(DSLContext tx, OrgId orgId, UserId userId) {
+    tx.deleteFrom(Columns.table("session"))
+        .where(Columns.uuid("org_id").eq(orgId.value()))
+        .and(Columns.uuid("user_id").eq(userId.value()))
+        .execute();
+  }
+
+  public void move(DSLContext tx, UUID sessionId, UserId userId, OrgId orgId) {
+    int updated =
+        tx.update(Columns.table("session"))
+            .set(Columns.uuid("org_id"), orgId.value())
+            .where(Columns.uuid("id").eq(sessionId))
+            .and(Columns.uuid("user_id").eq(userId.value()))
+            .execute();
+    if (updated != 1) {
+      throw DomainException.unauthorized();
+    }
+  }
 }

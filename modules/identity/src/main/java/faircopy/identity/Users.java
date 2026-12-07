@@ -3,6 +3,7 @@ package faircopy.identity;
 import java.util.Optional;
 import java.util.UUID;
 import org.jooq.DSLContext;
+import org.jooq.Record;
 
 public final class Users {
 
@@ -48,10 +49,25 @@ public final class Users {
     if (hash == null || !hasher.matches(password, hash)) {
       return Optional.empty();
     }
-    return Optional.of(
-        new AuthenticatedUser(
-            new UserId(row.get(Columns.uuid("id"))),
-            row.get(Columns.text("email")),
-            row.get(Columns.text("display_name"))));
+    return Optional.of(authenticated(row));
+  }
+
+  public Optional<AuthenticatedUser> findByEmail(DSLContext db, String email) {
+    var row =
+        db.select(Columns.uuid("id"), Columns.text("email"), Columns.text("display_name"))
+            .from(Columns.table("app_user"))
+            .where(Columns.text("email").eq(email))
+            .fetchOne();
+    if (row == null) {
+      return Optional.empty();
+    }
+    return Optional.of(authenticated(row));
+  }
+
+  private static AuthenticatedUser authenticated(Record row) {
+    return new AuthenticatedUser(
+        new UserId(row.get(Columns.uuid("id"))),
+        row.get(Columns.text("email")),
+        row.get(Columns.text("display_name")));
   }
 }

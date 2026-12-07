@@ -5,6 +5,7 @@ import faircopy.identity.DomainException;
 import faircopy.identity.OrgId;
 import faircopy.identity.SqlExceptions;
 import faircopy.identity.UserId;
+import faircopy.org.AuthorNames;
 import faircopy.project.ProjectAccess;
 import faircopy.project.Projects;
 import java.util.List;
@@ -94,7 +95,15 @@ public final class PageDrafts implements DraftDocuments {
           } catch (RuntimeException error) {
             throw SqlExceptions.uniqueOrRethrow(error, "这个路径已经有页面使用");
           }
-          return new DraftPage(nodeId, keptTitle, keptSlug, keptBody, sort, "internal", false);
+          return new DraftPage(
+              nodeId,
+              keptTitle,
+              keptSlug,
+              keptBody,
+              sort,
+              "internal",
+              false,
+              AuthorNames.ofMember(tx, orgId, actor.value()));
         });
   }
 
@@ -168,7 +177,9 @@ public final class PageDrafts implements DraftDocuments {
                 Columns.text("node_draft", "body"),
                 Columns.integer("node_draft", "sort"),
                 Columns.text("node", "visibility"),
-                Columns.uuid("node_snapshot", "node_id"))
+                Columns.uuid("node_snapshot", "node_id"),
+                Columns.uuid("author_membership", "user_id"),
+                Columns.text("author_user", "display_name"))
             .from(Columns.table("node_draft"))
             .join(Columns.table("node"))
             .on(Columns.uuid("node", "id").eq(Columns.uuid("node_draft", "node_id")))
@@ -176,6 +187,12 @@ public final class PageDrafts implements DraftDocuments {
             .leftJoin(Columns.table("node_snapshot"))
             .on(Columns.uuid("node_snapshot", "node_id").eq(Columns.uuid("node_draft", "node_id")))
             .and(Columns.uuid("node_snapshot", "org_id").eq(Columns.uuid("node_draft", "org_id")))
+            .leftJoin(Columns.table("org_membership").as("author_membership"))
+            .on(Columns.uuid("author_membership", "org_id").eq(Columns.uuid("node", "org_id")))
+            .and(
+                Columns.uuid("author_membership", "user_id").eq(Columns.uuid("node", "created_by")))
+            .leftJoin(Columns.table("app_user").as("author_user"))
+            .on(Columns.uuid("author_user", "id").eq(Columns.uuid("node", "created_by")))
             .where(Columns.uuid("node_draft", "org_id").eq(orgId.value()))
             .and(Columns.uuid("node_draft", "project_id").eq(projectId))
             .and(Columns.uuid("node_draft", "version_id").eq(versionId))
@@ -195,7 +212,10 @@ public final class PageDrafts implements DraftDocuments {
         row.get(Columns.text("node_draft", "body")),
         row.get(Columns.integer("node_draft", "sort")),
         row.get(Columns.text("node", "visibility")),
-        row.get(Columns.uuid("node_snapshot", "node_id")) != null);
+        row.get(Columns.uuid("node_snapshot", "node_id")) != null,
+        AuthorNames.choose(
+            row.get(Columns.uuid("author_membership", "user_id")),
+            row.get(Columns.text("author_user", "display_name"))));
   }
 
   private static String title(String raw) {

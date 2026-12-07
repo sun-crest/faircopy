@@ -65,6 +65,10 @@ export function PageScreen({
         }
       })
       .catch((caught: unknown) => {
+        if (caught instanceof ApiError && caught.status === 401) {
+          window.location.assign("/");
+          return;
+        }
         if (caught instanceof ApiError && caught.status === 404) setMissing(true);
         else setError("没有打开页面");
       });
@@ -138,6 +142,7 @@ export function PageScreen({
           <Link href={`/projects/${projectId}/versions/${versionId}`}>返回版本</Link>
         </p>
         <h1>{published.title}</h1>
+        <p className="muted">作者 {published.authorName}</p>
         <MarkdownView source={published.body} />
       </main>
     );
@@ -149,6 +154,7 @@ export function PageScreen({
         <Link href={`/projects/${projectId}/versions/${versionId}`}>返回版本</Link>
       </p>
       <h1>编辑草稿</h1>
+      <p className="muted">作者 {draft?.authorName}</p>
       <form className="stack" onSubmit={save}>
         <label>
           标题

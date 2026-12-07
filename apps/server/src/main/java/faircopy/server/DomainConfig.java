@@ -12,6 +12,7 @@ import faircopy.identity.PasswordIdentity;
 import faircopy.identity.Sessions;
 import faircopy.identity.Users;
 import faircopy.org.Accounts;
+import faircopy.org.Memberships;
 import faircopy.portal.PortalReadModel;
 import faircopy.project.PortalSiteLookup;
 import faircopy.project.PortalSites;
@@ -53,6 +54,11 @@ class DomainConfig {
   @Bean
   Accounts accounts(DSLContext dsl, Users users, Sessions sessions, IdentityProvider identities) {
     return new Accounts(dsl, users, sessions, identities);
+  }
+
+  @Bean
+  Memberships memberships(DSLContext dsl, Users users, Sessions sessions) {
+    return new Memberships(dsl, users, sessions);
   }
 
   @Bean
