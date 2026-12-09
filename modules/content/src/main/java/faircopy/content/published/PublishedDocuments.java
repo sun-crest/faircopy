@@ -8,4 +8,7 @@ import java.util.UUID;
 public interface PublishedDocuments {
 
   List<PublishedPage> list(OrgId orgId, UUID projectId, UUID versionId, boolean publicOnly);
+
+  /** 已发布的 API 分组。门户用它和页面一起组成导航。 */
+  List<PublishedGroup> groups(OrgId orgId, UUID projectId, UUID versionId, boolean publicOnly);
 }

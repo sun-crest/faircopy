@@ -14,7 +14,7 @@ import java.util.regex.Pattern;
 import org.jooq.DSLContext;
 import org.jooq.Record;
 
-/** 编辑只写草稿，不触碰已发布快照。新页面默认内部。 */
+/** 编辑只写草稿，不触碰已发布快照。新页面默认内部。API 分组草稿由导入维护，这里只读。 */
 public final class PageDrafts implements DraftDocuments {
 
   private static final Pattern SLUG = Pattern.compile("^[a-z0-9]+(?:-[a-z0-9]+)*$");
@@ -124,6 +124,19 @@ public final class PageDrafts implements DraftDocuments {
     dsl.transaction(
         configuration -> {
           DSLContext tx = configuration.dsl();
+          boolean page =
+              tx.fetchExists(
+                  tx.selectOne()
+                      .from(Columns.table("node"))
+                      .where(Columns.uuid("org_id").eq(orgId.value()))
+                      .and(Columns.uuid("project_id").eq(projectId))
+                      .and(Columns.uuid("version_id").eq(versionId))
+                      .and(Columns.uuid("id").eq(nodeId))
+                      .and(Columns.text("kind").eq("page")));
+          if (!page) {
+            // 分组草稿的标题、路径、正文由导入维护，页面更新接口不能改写。
+            throw DomainException.notFound();
+          }
           int updated;
           try {
             updated =
@@ -202,6 +215,40 @@ public final class PageDrafts implements DraftDocuments {
       query = query.and(Columns.uuid("node_draft", "node_id").eq(nodeId));
     }
     return query.orderBy(Columns.integer("node_draft", "sort").asc()).fetch(PageDrafts::map);
+  }
+
+  @Override
+  public List<DraftGroup> groups(OrgId orgId, UserId actor, UUID projectId, UUID versionId) {
+    if (!access.projectExists(orgId, projectId) || !access.isWriter(orgId, projectId, actor)) {
+      throw DomainException.notFound();
+    }
+    return dsl.select(
+            Columns.uuid("node_draft", "node_id"),
+            Columns.text("node_draft", "title"),
+            Columns.text("node_draft", "slug"),
+            Columns.text("node", "visibility"),
+            Columns.uuid("node_snapshot", "node_id"))
+        .from(Columns.table("node_draft"))
+        .join(Columns.table("node"))
+        .on(Columns.uuid("node", "id").eq(Columns.uuid("node_draft", "node_id")))
+        .and(Columns.uuid("node", "org_id").eq(Columns.uuid("node_draft", "org_id")))
+        .leftJoin(Columns.table("node_snapshot"))
+        .on(Columns.uuid("node_snapshot", "node_id").eq(Columns.uuid("node_draft", "node_id")))
+        .and(Columns.uuid("node_snapshot", "org_id").eq(Columns.uuid("node_draft", "org_id")))
+        .where(Columns.uuid("node_draft", "org_id").eq(orgId.value()))
+        .and(Columns.uuid("node_draft", "project_id").eq(projectId))
+        .and(Columns.uuid("node_draft", "version_id").eq(versionId))
+        .and(Columns.time("node_draft", "removed_at").isNull())
+        .and(Columns.text("node", "kind").eq("api_group"))
+        .orderBy(Columns.integer("node_draft", "sort").asc())
+        .fetch(
+            row ->
+                new DraftGroup(
+                    row.get(Columns.uuid("node_draft", "node_id")),
+                    row.get(Columns.text("node_draft", "title")),
+                    row.get(Columns.text("node_draft", "slug")),
+                    row.get(Columns.text("node", "visibility")),
+                    row.get(Columns.uuid("node_snapshot", "node_id")) != null));
   }
 
   private static DraftPage map(Record row) {

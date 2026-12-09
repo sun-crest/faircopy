@@ -1,14 +1,18 @@
 package faircopy.portal;
 
 import faircopy.content.published.PublishedDocuments;
+import faircopy.content.published.PublishedGroup;
 import faircopy.content.published.PublishedPage;
 import faircopy.project.PortalSite;
 import faircopy.project.PortalSites;
 import faircopy.project.PortalVersion;
 import faircopy.search.published.PublishedSearch;
 import faircopy.spec.published.PublishedSpecs;
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 /** 门户只读已发布且公开的快照。组织来自主机解析出的项目。 */
 public final class PortalReadModel {
@@ -39,27 +43,80 @@ public final class PortalReadModel {
     if (version.isEmpty()) {
       return Optional.empty();
     }
-    List<PublishedPage> pages =
-        documents.list(site.orgId(), site.projectId(), version.get().id(), true);
-    if (pages.isEmpty()) {
+    UUID projectId = site.projectId();
+    UUID versionId = version.get().id();
+    List<PublishedPage> pages = documents.list(site.orgId(), projectId, versionId, true);
+    List<PublishedGroup> groups = documents.groups(site.orgId(), projectId, versionId, true);
+    List<PortalNavItem> nav = mergedNav(pages, groups);
+    if (nav.isEmpty()) {
       return Optional.empty();
     }
-    PublishedPage selected = selectPage(pages, slug);
-    if (selected == null) {
+    String target = (slug == null || slug.isBlank()) ? nav.getFirst().slug() : slug;
+    PublishedPage selectedPage = selectPage(pages, target);
+    if (selectedPage != null) {
+      return Optional.of(
+          new PortalDocument(
+              site.displayName(),
+              site.primaryColor(),
+              version.get().label(),
+              versionLabels(site),
+              nav,
+              new PortalPage(selectedPage.title(), selectedPage.slug(), selectedPage.body()),
+              null));
+    }
+    PublishedGroup selectedGroup = selectGroup(groups, target);
+    if (selectedGroup == null) {
       return Optional.empty();
     }
-    List<String> labels =
-        sites.publishedVersions(site.orgId(), site.projectId()).stream()
-            .map(PortalVersion::label)
-            .toList();
     return Optional.of(
         new PortalDocument(
             site.displayName(),
             site.primaryColor(),
             version.get().label(),
-            labels,
-            pages.stream().map(page -> new PortalNavItem(page.title(), page.slug())).toList(),
-            new PortalPage(selected.title(), selected.slug(), selected.body())));
+            versionLabels(site),
+            nav,
+            null,
+            new PortalGroup(
+                selectedGroup.title(),
+                selectedGroup.slug(),
+                specs.operations(site.orgId(), projectId, versionId, selectedGroup.nodeId()))));
+  }
+
+  private static List<PortalNavItem> mergedNav(
+      List<PublishedPage> pages, List<PublishedGroup> groups) {
+    List<NavEntry> entries = new ArrayList<>();
+    for (PublishedPage page : pages) {
+      entries.add(new NavEntry(page.title(), page.slug(), page.sort()));
+    }
+    for (PublishedGroup group : groups) {
+      entries.add(new NavEntry(group.title(), group.slug(), group.sort()));
+    }
+    entries.sort(Comparator.comparingInt(NavEntry::sort).thenComparing(NavEntry::slug));
+    return entries.stream().map(entry -> new PortalNavItem(entry.title(), entry.slug())).toList();
+  }
+
+  private static PublishedPage selectPage(List<PublishedPage> pages, String slug) {
+    for (PublishedPage page : pages) {
+      if (page.slug().equals(slug)) {
+        return page;
+      }
+    }
+    return null;
+  }
+
+  private static PublishedGroup selectGroup(List<PublishedGroup> groups, String slug) {
+    for (PublishedGroup group : groups) {
+      if (group.slug().equals(slug)) {
+        return group;
+      }
+    }
+    return null;
+  }
+
+  private List<String> versionLabels(PortalSite site) {
+    return sites.publishedVersions(site.orgId(), site.projectId()).stream()
+        .map(PortalVersion::label)
+        .toList();
   }
 
   private Optional<PortalVersion> selectVersion(PortalSite site, String versionLabel) {
@@ -72,15 +129,5 @@ public final class PortalReadModel {
     return sites.publishedByLabel(site.orgId(), site.projectId(), versionLabel);
   }
 
-  private static PublishedPage selectPage(List<PublishedPage> pages, String slug) {
-    if (slug == null || slug.isBlank()) {
-      return pages.get(0);
-    }
-    for (PublishedPage page : pages) {
-      if (page.slug().equals(slug)) {
-        return page;
-      }
-    }
-    return null;
-  }
+  private record NavEntry(String title, String slug, int sort) {}
 }

@@ -30,4 +30,7 @@ public interface DraftDocuments {
   DraftPage preview(OrgId orgId, UserId actor, UUID projectId, UUID versionId, UUID nodeId);
 
   List<DraftPage> list(OrgId orgId, UserId actor, UUID projectId, UUID versionId);
+
+  /** 未删除的 API 分组草稿，供版本页列出。 */
+  List<DraftGroup> groups(OrgId orgId, UserId actor, UUID projectId, UUID versionId);
 }

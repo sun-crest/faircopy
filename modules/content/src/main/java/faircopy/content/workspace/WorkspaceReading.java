@@ -1,8 +1,10 @@
 package faircopy.content.workspace;
 
 import faircopy.content.draft.DraftDocuments;
+import faircopy.content.draft.DraftGroup;
 import faircopy.content.draft.DraftPage;
 import faircopy.content.published.PublishedDocuments;
+import faircopy.content.published.PublishedGroup;
 import faircopy.content.published.PublishedPage;
 import faircopy.identity.DomainException;
 import faircopy.identity.OrgId;
@@ -44,6 +46,9 @@ public final class WorkspaceReading {
           "draft",
           drafts.list(orgId, actor, projectId, versionId).stream()
               .map(WorkspaceReading::fromDraft)
+              .toList(),
+          drafts.groups(orgId, actor, projectId, versionId).stream()
+              .map(WorkspaceReading::fromDraftGroup)
               .toList());
     }
     if (!access.projectExists(orgId, projectId)) {
@@ -57,6 +62,9 @@ public final class WorkspaceReading {
         "published",
         published.list(orgId, projectId, versionId, false).stream()
             .map(WorkspaceReading::fromSnapshot)
+            .toList(),
+        published.groups(orgId, projectId, versionId, false).stream()
+            .map(WorkspaceReading::fromSnapshotGroup)
             .toList());
   }
 
@@ -85,5 +93,14 @@ public final class WorkspaceReading {
         page.visibility(),
         true,
         page.authorName());
+  }
+
+  private static GroupItem fromDraftGroup(DraftGroup group) {
+    return new GroupItem(
+        group.nodeId(), group.title(), group.slug(), group.visibility(), group.published());
+  }
+
+  private static GroupItem fromSnapshotGroup(PublishedGroup group) {
+    return new GroupItem(group.nodeId(), group.title(), group.slug(), group.visibility(), true);
   }
 }

@@ -181,6 +181,23 @@ public final class Projects {
         });
   }
 
+  /** 只改导航结构策略这一列，不重写已有草稿；下一次导入才按新策略生成分组。 */
+  public void updateNavPolicy(OrgId orgId, UserId actor, UUID projectId, String policy) {
+    access.requireAdmin(orgId, projectId, actor);
+    if (!"by_tag".equals(policy) && !"whole_spec".equals(policy)) {
+      throw DomainException.invalid("导航结构只能按 tag，或整份规格一组");
+    }
+    int updated =
+        dsl.update(Columns.table("project"))
+            .set(Columns.text("nav_policy"), policy)
+            .where(Columns.uuid("org_id").eq(orgId.value()))
+            .and(Columns.uuid("id").eq(projectId))
+            .execute();
+    if (updated != 1) {
+      throw DomainException.notFound();
+    }
+  }
+
   public Optional<VersionState> findVersion(OrgId orgId, UUID projectId, UUID versionId) {
     return versions(orgId, projectId, false).stream()
         .filter(version -> version.id().equals(versionId))

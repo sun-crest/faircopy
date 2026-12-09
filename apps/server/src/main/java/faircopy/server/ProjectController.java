@@ -135,6 +135,16 @@ class ProjectController {
     return reading.openDraft(session.orgId(), session.userId(), projectId, versionId, nodeId);
   }
 
+  @PutMapping("/api/projects/{projectId}/nav-policy")
+  ResponseEntity<Void> navPolicy(
+      @PathVariable UUID projectId,
+      @RequestBody NavPolicyRequest body,
+      HttpServletRequest request) {
+    ActiveSession session = current(request);
+    projects.updateNavPolicy(session.orgId(), session.userId(), projectId, body.policy());
+    return ResponseEntity.noContent().build();
+  }
+
   @PutMapping("/api/projects/{projectId}/versions/{versionId}/pages/{nodeId}/visibility")
   ResponseEntity<Void> visibility(
       @PathVariable UUID projectId,
@@ -187,6 +197,8 @@ class ProjectController {
   record CreateVersion(String label) {}
 
   record LatestRequest(String versionId) {}
+
+  record NavPolicyRequest(String policy) {}
 
   record PageRequest(String title, String slug, String body) {}
 

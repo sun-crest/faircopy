@@ -19,7 +19,9 @@ import faircopy.project.PortalSites;
 import faircopy.project.ProjectAccess;
 import faircopy.project.Projects;
 import faircopy.search.published.PublishedSearch;
+import faircopy.spec.importapp.SpecImports;
 import faircopy.spec.published.PublishedSpecs;
+import faircopy.spec.published.SnapshotSpecs;
 import org.jooq.DSLContext;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
@@ -101,8 +103,13 @@ class DomainConfig {
   }
 
   @Bean
-  PublishedSpecs publishedSpecs() {
-    return new PublishedSpecs() {};
+  PublishedSpecs publishedSpecs(DSLContext dsl) {
+    return new SnapshotSpecs(dsl);
+  }
+
+  @Bean
+  SpecImports specImports(DSLContext dsl, ProjectAccess access, Projects projects) {
+    return new SpecImports(dsl, access, projects);
   }
 
   @Bean

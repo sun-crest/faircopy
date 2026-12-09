@@ -46,4 +46,12 @@ public final class Columns {
   public static Field<OffsetDateTime> time(String table, String name) {
     return DSL.field(DSL.name(table, name), OffsetDateTime.class);
   }
+
+  public static Field<String[]> array(String name) {
+    return DSL.field(DSL.name(name), String[].class);
+  }
+
+  public static Field<String[]> array(String table, String name) {
+    return DSL.field(DSL.name(table, name), String[].class);
+  }
 }

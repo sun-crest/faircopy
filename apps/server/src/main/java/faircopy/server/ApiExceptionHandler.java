@@ -1,6 +1,7 @@
 package faircopy.server;
 
 import faircopy.identity.DomainException;
+import faircopy.spec.importport.OpenApiRejectedException;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import org.slf4j.Logger;
@@ -36,6 +37,15 @@ class ApiExceptionHandler {
       body.put("message", error.detail());
     }
     return ResponseEntity.status(status).body(body);
+  }
+
+  @ExceptionHandler(OpenApiRejectedException.class)
+  ResponseEntity<Map<String, Object>> rejected(OpenApiRejectedException error) {
+    Map<String, Object> body = new LinkedHashMap<>();
+    body.put("error", "invalid");
+    body.put("message", error.getMessage());
+    body.put("errors", error.errors());
+    return ResponseEntity.badRequest().body(body);
   }
 
   @ExceptionHandler({

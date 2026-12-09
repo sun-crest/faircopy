@@ -9,4 +9,5 @@ public record VersionPages(
     boolean published,
     boolean latest,
     String access,
-    List<PageItem> pages) {}
+    List<PageItem> pages,
+    List<GroupItem> groups) {}

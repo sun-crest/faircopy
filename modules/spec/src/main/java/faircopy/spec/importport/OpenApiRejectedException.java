@@ -8,7 +8,7 @@ public final class OpenApiRejectedException extends RuntimeException {
   private final List<String> errors;
 
   public OpenApiRejectedException(List<String> errors) {
-    super(errors.isEmpty() ? "OpenAPI document was rejected" : String.join("; ", errors));
+    super(errors.isEmpty() ? "这份 OpenAPI 无法解析" : String.join("; ", errors));
     this.errors = List.copyOf(errors);
   }
 

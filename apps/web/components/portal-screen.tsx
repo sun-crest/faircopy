@@ -55,7 +55,7 @@ export function PortalScreen({ version, slug }: { version?: string; slug?: strin
       <div className="layout">
         <nav>
           <ul className="list">
-            {doc.pages.map((item) => (
+            {doc.nav.map((item) => (
               <li key={item.slug}>
                 <Link href={`/v/${encodeURIComponent(doc.version)}/${encodeURIComponent(item.slug)}`}>
                   {item.title}
@@ -65,8 +65,37 @@ export function PortalScreen({ version, slug }: { version?: string; slug?: strin
           </ul>
         </nav>
         <article>
-          <h2>{doc.page.title}</h2>
-          <MarkdownView source={doc.page.body} />
+          {doc.page ? (
+            <>
+              <h2>{doc.page.title}</h2>
+              <MarkdownView source={doc.page.body} />
+            </>
+          ) : doc.group ? (
+            <>
+              <h2>{doc.group.title}</h2>
+              {doc.group.operations.length === 0 ? (
+                <p className="muted">这个分组里没有公开的操作。</p>
+              ) : (
+                <ul className="list">
+                  {doc.group.operations.map((operation) => (
+                    <li key={`${operation.method} ${operation.path}`}>
+                      <code>{operation.method}</code> {operation.path}
+                      {operation.summary ? (
+                        <div>{operation.summary}</div>
+                      ) : null}
+                      {operation.description ? (
+                        <div className="muted">
+                          <MarkdownView source={operation.description} />
+                        </div>
+                      ) : null}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </>
+          ) : (
+            <p className="muted">没有这篇文档。</p>
+          )}
         </article>
       </div>
     </main>

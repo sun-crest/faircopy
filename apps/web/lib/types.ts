@@ -66,6 +66,14 @@ export type PageItem = {
   authorName: string;
 };
 
+export type GroupItem = {
+  nodeId: string;
+  title: string;
+  slug: string;
+  visibility: string;
+  published: boolean;
+};
+
 export type VersionPages = {
   id: string;
   label: string;
@@ -73,17 +81,67 @@ export type VersionPages = {
   latest: boolean;
   access: "draft" | "published";
   pages: PageItem[];
+  groups: GroupItem[];
 };
 
 export type DraftPage = PageItem;
+
+export type SpecOperation = {
+  method: string;
+  path: string;
+  operationId: string | null;
+  summary: string | null;
+  description: string | null;
+  tags: string[];
+};
+
+export type ParsedSpec = {
+  label: string;
+  operations: SpecOperation[];
+};
+
+export type SpecGroup = {
+  nodeId: string;
+  tag: string | null;
+  title: string;
+  slug: string;
+};
+
+export type ImportedSpec = {
+  specId: string;
+  label: string;
+  operationCount: number;
+  groups: SpecGroup[];
+};
+
+export type SpecSummary = {
+  specId: string;
+  label: string;
+  operationCount: number;
+};
+
+export type PortalOperation = SpecOperation;
+
+export type PortalPage = {
+  title: string;
+  slug: string;
+  body: string;
+};
+
+export type PortalGroup = {
+  title: string;
+  slug: string;
+  operations: PortalOperation[];
+};
 
 export type PortalDocument = {
   displayName: string;
   primaryColor: string | null;
   version: string;
   versions: string[];
-  pages: { title: string; slug: string }[];
-  page: { title: string; slug: string; body: string };
+  nav: { title: string; slug: string }[];
+  page: PortalPage | null;
+  group: PortalGroup | null;
 };
 
 export function canWrite(role: string | null): boolean {

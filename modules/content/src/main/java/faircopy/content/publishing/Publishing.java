@@ -140,7 +140,6 @@ public final class Publishing {
             .and(Columns.uuid("project_id").eq(projectId))
             .and(Columns.uuid("version_id").eq(versionId))
             .and(Columns.uuid("id").eq(nodeId))
-            .and(Columns.text("kind").eq("page"))
             .execute();
     if (updated != 1) {
       throw DomainException.notFound();
