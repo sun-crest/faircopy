@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import type { CSSProperties } from "react";
 import { api, ApiError } from "@/lib/api";
 import type { PortalDocument } from "@/lib/types";
 import { MarkdownView } from "./markdown-view";
@@ -36,13 +37,23 @@ export function PortalScreen({ version, slug }: { version?: string; slug?: strin
   if (missing) return <Missing />;
   if (!doc) return <main className="shell">正在打开…</main>;
 
+  const theme = {
+    "--portal-primary": doc.primaryColor ?? "#1c1917",
+  } as CSSProperties;
+
   return (
-    <main className="shell">
-      <header
-        className="portal-head"
-        style={{ borderTopColor: doc.primaryColor ?? "#1c1917" }}
-      >
-        <h1>{doc.displayName}</h1>
+    <main className="shell portal" style={theme}>
+      <header className="portal-head">
+        <div className="portal-brand">
+          {doc.logoUrl ? (
+            <img
+              className="portal-logo"
+              src={doc.logoUrl}
+              alt={`${doc.displayName} Logo`}
+            />
+          ) : null}
+          <h1>{doc.displayName}</h1>
+        </div>
         <nav className="row">
           {doc.versions.map((label) => (
             <Link key={label} href={`/v/${encodeURIComponent(label)}`}>
@@ -68,7 +79,7 @@ export function PortalScreen({ version, slug }: { version?: string; slug?: strin
           {doc.page ? (
             <>
               <h2>{doc.page.title}</h2>
-              <MarkdownView source={doc.page.body} />
+              <MarkdownView source={doc.page.body} linkTargets={doc.linkTargets} />
             </>
           ) : doc.group ? (
             <>
@@ -78,14 +89,17 @@ export function PortalScreen({ version, slug }: { version?: string; slug?: strin
               ) : (
                 <ul className="list">
                   {doc.group.operations.map((operation) => (
-                    <li key={`${operation.method} ${operation.path}`}>
+                    <li key={`${operation.method} ${operation.path}`} id={operation.anchor}>
                       <code>{operation.method}</code> {operation.path}
                       {operation.summary ? (
                         <div>{operation.summary}</div>
                       ) : null}
                       {operation.description ? (
                         <div className="muted">
-                          <MarkdownView source={operation.description} />
+                          <MarkdownView
+                            source={operation.description}
+                            linkTargets={doc.linkTargets}
+                          />
                         </div>
                       ) : null}
                     </li>

@@ -10,10 +10,13 @@ import faircopy.content.workspace.WorkspaceReading;
 import faircopy.identity.ActiveSession;
 import faircopy.identity.DomainException;
 import faircopy.org.Accounts;
+import faircopy.project.PortalSettings;
 import faircopy.project.ProjectDetail;
 import faircopy.project.ProjectSummary;
 import faircopy.project.Projects;
 import faircopy.project.VersionState;
+import faircopy.spec.links.LinkTargets;
+import faircopy.spec.links.WorkspaceLinks;
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.List;
 import java.util.UUID;
@@ -35,18 +38,24 @@ class ProjectController {
   private final DraftDocuments drafts;
   private final Publishing publishing;
   private final WorkspaceReading reading;
+  private final PortalSettings portalSettings;
+  private final WorkspaceLinks links;
 
   ProjectController(
       Accounts accounts,
       Projects projects,
       DraftDocuments drafts,
       Publishing publishing,
-      WorkspaceReading reading) {
+      WorkspaceReading reading,
+      PortalSettings portalSettings,
+      WorkspaceLinks links) {
     this.accounts = accounts;
     this.projects = projects;
     this.drafts = drafts;
     this.publishing = publishing;
     this.reading = reading;
+    this.portalSettings = portalSettings;
+    this.links = links;
   }
 
   @GetMapping("/api/projects")
@@ -135,6 +144,26 @@ class ProjectController {
     return reading.openDraft(session.orgId(), session.userId(), projectId, versionId, nodeId);
   }
 
+  @PutMapping("/api/projects/{projectId}/portal")
+  PortalSettings.PortalConfig portal(
+      @PathVariable UUID projectId, @RequestBody PortalRequest body, HttpServletRequest request) {
+    ActiveSession session = current(request);
+    return portalSettings.update(
+        session.orgId(),
+        session.userId(),
+        projectId,
+        body.displayName(),
+        optionalId(body.logoAttachmentId()),
+        body.primaryColor());
+  }
+
+  @GetMapping("/api/projects/{projectId}/versions/{versionId}/link-targets")
+  LinkTargets linkTargets(
+      @PathVariable UUID projectId, @PathVariable UUID versionId, HttpServletRequest request) {
+    ActiveSession session = current(request);
+    return links.workspace(session.orgId(), session.userId(), projectId, versionId);
+  }
+
   @PutMapping("/api/projects/{projectId}/nav-policy")
   ResponseEntity<Void> navPolicy(
       @PathVariable UUID projectId,
@@ -192,6 +221,17 @@ class ProjectController {
     }
   }
 
+  private static UUID optionalId(String raw) {
+    if (raw == null || raw.isBlank()) {
+      return null;
+    }
+    try {
+      return UUID.fromString(raw);
+    } catch (IllegalArgumentException error) {
+      throw DomainException.invalid("Logo 必须属于同一组织");
+    }
+  }
+
   record CreateProject(String name, String hostLabel) {}
 
   record CreateVersion(String label) {}
@@ -199,6 +239,8 @@ class ProjectController {
   record LatestRequest(String versionId) {}
 
   record NavPolicyRequest(String policy) {}
+
+  record PortalRequest(String displayName, String logoAttachmentId, String primaryColor) {}
 
   record PageRequest(String title, String slug, String body) {}
 

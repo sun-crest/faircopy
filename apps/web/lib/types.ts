@@ -53,7 +53,25 @@ export type ProjectDetail = {
   displayName: string;
   hostLabel: string;
   role: string | null;
+  primaryColor: string | null;
+  logoAttachmentId: string | null;
   versions: VersionState[];
+};
+
+export type PortalConfig = {
+  displayName: string;
+  logoAttachmentId: string | null;
+  primaryColor: string | null;
+};
+
+export type UploadedAttachment = {
+  id: string;
+  url: string;
+};
+
+export type LinkTargets = {
+  pages: Record<string, string>;
+  operations: Record<string, string>;
 };
 
 export type PageItem = {
@@ -120,7 +138,9 @@ export type SpecSummary = {
   operationCount: number;
 };
 
-export type PortalOperation = SpecOperation;
+export type PortalOperation = SpecOperation & {
+  anchor: string;
+};
 
 export type PortalPage = {
   title: string;
@@ -137,9 +157,11 @@ export type PortalGroup = {
 export type PortalDocument = {
   displayName: string;
   primaryColor: string | null;
+  logoUrl: string | null;
   version: string;
   versions: string[];
   nav: { title: string; slug: string }[];
+  linkTargets: LinkTargets;
   page: PortalPage | null;
   group: PortalGroup | null;
 };

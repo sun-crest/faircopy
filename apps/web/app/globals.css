@@ -131,10 +131,39 @@ textarea {
   text-align: center;
 }
 
+.portal {
+  --portal-primary: #1c1917;
+}
+
+.portal a {
+  color: var(--portal-primary);
+}
+
+.portal article h2 {
+  color: var(--portal-primary);
+}
+
 .portal-head {
-  border-top: 4px solid #1c1917;
+  border-top: 4px solid var(--portal-primary);
   padding-top: 1rem;
   margin-bottom: 1.5rem;
+}
+
+.portal-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.portal-logo {
+  max-height: 3rem;
+  max-width: 10rem;
+  object-fit: contain;
+}
+
+.unavailable-link {
+  color: #78716c;
 }
 
 .layout {

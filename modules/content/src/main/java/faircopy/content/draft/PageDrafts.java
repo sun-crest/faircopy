@@ -48,6 +48,7 @@ public final class PageDrafts implements DraftDocuments {
           if (!projects.versionExists(tx, orgId, projectId, versionId)) {
             throw DomainException.notFound();
           }
+          AttachmentReferences.requireInOrg(tx, orgId, keptBody, "正文引用了不属于本组织的附件");
           Integer max =
               tx.select(org.jooq.impl.DSL.max(Columns.integer("sort")))
                   .from(Columns.table("node_draft"))
@@ -137,6 +138,7 @@ public final class PageDrafts implements DraftDocuments {
             // 分组草稿的标题、路径、正文由导入维护，页面更新接口不能改写。
             throw DomainException.notFound();
           }
+          AttachmentReferences.requireInOrg(tx, orgId, keptBody, "正文引用了不属于本组织的附件");
           int updated;
           try {
             updated =

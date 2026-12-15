@@ -1,5 +1,6 @@
 package faircopy.spec.importapp;
 
+import faircopy.content.draft.AttachmentReferences;
 import faircopy.content.draft.MarkdownPlainText;
 import faircopy.identity.Columns;
 import faircopy.identity.DomainException;
@@ -343,8 +344,7 @@ public final class SpecImports {
   }
 
   /**
-   * 分组 slug 用 tag 派生。中文等无法 slug 化的 tag 落到固定后备值；占用冲突由 availableSlug
-   * 加后缀。标题同样随 tag 或规格名更新，不保留手工改名。
+   * 分组 slug 用 tag 派生。中文等无法 slug 化的 tag 落到固定后备值；占用冲突由 availableSlug 加后缀。标题同样随 tag 或规格名更新，不保留手工改名。
    */
   private static String slugOf(String navPolicy, String key, String label) {
     if ("whole_spec".equals(navPolicy)) {
@@ -415,6 +415,11 @@ public final class SpecImports {
         throw new OpenApiRejectedException(
             List.of("操作没有落到分组: " + operation.method() + " " + operation.path()));
       }
+      AttachmentReferences.requireInOrg(
+          tx,
+          orgId,
+          operation.description(),
+          "操作 " + operation.method() + " " + operation.path() + " 的描述引用了不属于本组织的附件");
       try {
         tx.insertInto(Columns.table("operation_draft"))
             .columns(

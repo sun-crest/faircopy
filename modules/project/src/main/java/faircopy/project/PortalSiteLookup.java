@@ -28,6 +28,7 @@ public final class PortalSiteLookup implements PortalSites {
                 Columns.uuid("project", "org_id"),
                 Columns.uuid("project", "id"),
                 Columns.text("project_portal", "display_name"),
+                Columns.uuid("project_portal", "logo_attachment_id"),
                 Columns.text("project_portal", "primary_color"),
                 Columns.uuid("product_version", "id"),
                 Columns.text("product_version", "label"),
@@ -62,6 +63,7 @@ public final class PortalSiteLookup implements PortalSites {
             new OrgId(row.get(Columns.uuid("project", "org_id"))),
             row.get(Columns.uuid("project", "id")),
             row.get(Columns.text("project_portal", "display_name")),
+            row.get(Columns.uuid("project_portal", "logo_attachment_id")),
             row.get(Columns.text("project_portal", "primary_color")),
             latestId,
             latestLabel));

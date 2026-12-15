@@ -12,6 +12,7 @@ import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
 
 @RestControllerAdvice
 @Profile("api")
@@ -46,6 +47,11 @@ class ApiExceptionHandler {
     body.put("message", error.getMessage());
     body.put("errors", error.errors());
     return ResponseEntity.badRequest().body(body);
+  }
+
+  @ExceptionHandler(MaxUploadSizeExceededException.class)
+  ResponseEntity<Map<String, String>> tooLarge(MaxUploadSizeExceededException error) {
+    return ResponseEntity.badRequest().body(Map.of("error", "invalid", "message", "文件太大"));
   }
 
   @ExceptionHandler({

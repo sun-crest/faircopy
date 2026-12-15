@@ -716,7 +716,8 @@ class SpecImportTest {
                 "select title from node_draft where node_id = ?", String.class, group))
         .isEqualTo(title);
     assertThat(
-            jdbc.queryForObject("select slug from node_draft where node_id = ?", String.class, group))
+            jdbc.queryForObject(
+                "select slug from node_draft where node_id = ?", String.class, group))
         .isEqualTo(slug);
   }
 

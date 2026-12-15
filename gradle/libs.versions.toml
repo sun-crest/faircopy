@@ -9,6 +9,7 @@ swaggerParser = "2.1.34"
 dbScheduler = "17.3.0"
 testcontainers = "2.0.5"
 jooq = "3.21.9"
+awsSdk = "2.60.4"
 
 [libraries]
 archunit-junit5 = { module = "com.tngtech.archunit:archunit-junit5", version.ref = "archunit" }
@@ -19,6 +20,8 @@ db-scheduler = { module = "com.github.kagkarlsson:db-scheduler", version.ref = "
 testcontainers-bom = { module = "org.testcontainers:testcontainers-bom", version.ref = "testcontainers" }
 spring-boot-dependencies = { module = "org.springframework.boot:spring-boot-dependencies", version.ref = "springBoot" }
 jooq = { module = "org.jooq:jooq", version.ref = "jooq" }
+aws-s3 = { module = "software.amazon.awssdk:s3", version.ref = "awsSdk" }
+aws-apache5-client = { module = "software.amazon.awssdk:apache5-client", version.ref = "awsSdk" }
 
 [plugins]
 spring-boot = { id = "org.springframework.boot", version.ref = "springBoot" }

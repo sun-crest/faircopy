@@ -2,8 +2,16 @@
 
 import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
+import type { ChangeEvent } from "react";
 import { api, ApiError } from "@/lib/api";
-import type { Member, ProjectDetail, Session, VersionState } from "@/lib/types";
+import type {
+  Member,
+  PortalConfig,
+  ProjectDetail,
+  Session,
+  UploadedAttachment,
+  VersionState,
+} from "@/lib/types";
 import { canAssignProjectRoles, canManageMembers, isAdmin, roleLabel } from "@/lib/types";
 import { Missing } from "./missing";
 
@@ -13,6 +21,11 @@ export function ProjectScreen({ projectId }: { projectId: string }) {
   const [members, setMembers] = useState<Member[]>([]);
   const [missing, setMissing] = useState(false);
   const [error, setError] = useState("");
+  const [displayName, setDisplayName] = useState("");
+  const [primaryColor, setPrimaryColor] = useState("");
+  const [logoAttachmentId, setLogoAttachmentId] = useState<string | null>(null);
+  const [portalError, setPortalError] = useState("");
+  const [portalNotice, setPortalNotice] = useState("");
 
   useEffect(() => {
     Promise.all([
@@ -24,6 +37,9 @@ export function ProjectScreen({ projectId }: { projectId: string }) {
         setProject(nextProject);
         setSession(nextSession);
         setMembers(nextMembers);
+        setDisplayName(nextProject.displayName);
+        setPrimaryColor(nextProject.primaryColor ?? "");
+        setLogoAttachmentId(nextProject.logoAttachmentId);
       })
       .catch((caught: unknown) => {
         if (caught instanceof ApiError && caught.status === 401) {
@@ -99,6 +115,62 @@ export function ProjectScreen({ projectId }: { projectId: string }) {
     }
   }
 
+  async function savePortal(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setPortalError("");
+    setPortalNotice("");
+    try {
+      const next = await api<PortalConfig>(`/api/projects/${projectId}/portal`, {
+        method: "PUT",
+        body: JSON.stringify({
+          displayName,
+          logoAttachmentId,
+          primaryColor: primaryColor.trim() || null,
+        }),
+      });
+      setProject((current) =>
+        current
+          ? {
+              ...current,
+              displayName: next.displayName,
+              primaryColor: next.primaryColor,
+              logoAttachmentId: next.logoAttachmentId,
+            }
+          : current,
+      );
+      setPrimaryColor(next.primaryColor ?? "");
+      setLogoAttachmentId(next.logoAttachmentId);
+      setPortalNotice("门户外观已保存。");
+    } catch (caught) {
+      setPortalError(
+        caught instanceof ApiError && caught.message ? caught.message : "没有保存门户外观",
+      );
+    }
+  }
+
+  async function uploadLogo(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+    setPortalError("");
+    setPortalNotice("");
+    const body = new FormData();
+    body.set("projectId", projectId);
+    body.set("file", file);
+    try {
+      const uploaded = await api<UploadedAttachment>("/api/attachments", {
+        method: "POST",
+        body,
+      });
+      setLogoAttachmentId(uploaded.id);
+      setPortalNotice("Logo 已上传。保存门户外观后生效。");
+    } catch (caught) {
+      setPortalError(
+        caught instanceof ApiError && caught.message ? caught.message : "没有上传 Logo",
+      );
+    }
+  }
+
   async function makeLatest(versionId: string) {
     setError("");
     try {
@@ -131,6 +203,51 @@ export function ProjectScreen({ projectId }: { projectId: string }) {
       <p className="muted">
         主机标签 {project.hostLabel}，创建后不能修改。你的角色是 {roleLabel(project.role)}。
       </p>
+      {isAdmin(project.role) ? (
+        <section className="stack">
+          <h2>门户外观</h2>
+          <form className="stack" onSubmit={savePortal}>
+            <label>
+              门户项目名
+              <input
+                value={displayName}
+                onChange={(event) => setDisplayName(event.target.value)}
+                required
+                maxLength={80}
+              />
+            </label>
+            <label>
+              主色
+              <input
+                value={primaryColor}
+                onChange={(event) => setPrimaryColor(event.target.value)}
+                placeholder="#1c1917"
+                pattern="^#[0-9A-Fa-f]{6}$"
+              />
+            </label>
+            <label>
+              Logo
+              <input type="file" accept="image/*" onChange={uploadLogo} />
+            </label>
+            {logoAttachmentId ? (
+              <div className="row">
+                <img
+                  className="portal-logo"
+                  src={`/api/attachments/${logoAttachmentId}`}
+                  alt="当前 Logo"
+                />
+                <button type="button" onClick={() => setLogoAttachmentId(null)}>
+                  移除 Logo
+                </button>
+              </div>
+            ) : null}
+            {portalError ? <p className="error">{portalError}</p> : null}
+            {portalNotice ? <p>{portalNotice}</p> : null}
+            <button type="submit">保存门户外观</button>
+          </form>
+          <p className="muted">主色留空则用默认色；Logo 必须是本组织的附件。</p>
+        </section>
+      ) : null}
       {isAdmin(project.role) ? (
         <form className="stack" onSubmit={addVersion}>
           <label>

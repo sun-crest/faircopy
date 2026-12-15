@@ -52,6 +52,16 @@ public final class ProjectAccess {
         .isPresent();
   }
 
+  /** 组织内任一项目的写权限。附件读取用它判断能否看本组织全部附件。 */
+  public boolean isWriterInAnyProject(OrgId orgId, UserId userId) {
+    return dsl.fetchExists(
+        dsl.selectOne()
+            .from(Columns.table("project_membership"))
+            .where(Columns.uuid("org_id").eq(orgId.value()))
+            .and(Columns.uuid("user_id").eq(userId.value()))
+            .and(Columns.text("role").in("project_admin", "editor")));
+  }
+
   public void requireMember(OrgId orgId, UserId userId) {
     if (orgRole(orgId, userId).isEmpty()) {
       throw DomainException.notFound();

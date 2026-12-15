@@ -2,7 +2,9 @@ package faircopy.server;
 
 import faircopy.content.draft.DraftDocuments;
 import faircopy.content.draft.PageDrafts;
+import faircopy.content.published.PublishedAttachments;
 import faircopy.content.published.PublishedDocuments;
+import faircopy.content.published.SnapshotAttachments;
 import faircopy.content.published.SnapshotDocuments;
 import faircopy.content.publishing.Publishing;
 import faircopy.content.workspace.WorkspaceReading;
@@ -14,12 +16,15 @@ import faircopy.identity.Users;
 import faircopy.org.Accounts;
 import faircopy.org.Memberships;
 import faircopy.portal.PortalReadModel;
+import faircopy.project.PortalSettings;
 import faircopy.project.PortalSiteLookup;
 import faircopy.project.PortalSites;
 import faircopy.project.ProjectAccess;
 import faircopy.project.Projects;
 import faircopy.search.published.PublishedSearch;
 import faircopy.spec.importapp.SpecImports;
+import faircopy.spec.links.PortalLinks;
+import faircopy.spec.links.WorkspaceLinks;
 import faircopy.spec.published.PublishedSpecs;
 import faircopy.spec.published.SnapshotSpecs;
 import org.jooq.DSLContext;
@@ -79,6 +84,11 @@ class DomainConfig {
   }
 
   @Bean
+  PortalSettings portalSettings(DSLContext dsl, ProjectAccess access) {
+    return new PortalSettings(dsl, access);
+  }
+
+  @Bean
   DraftDocuments draftDocuments(DSLContext dsl, ProjectAccess access, Projects projects) {
     return new PageDrafts(dsl, access, projects);
   }
@@ -86,6 +96,11 @@ class DomainConfig {
   @Bean
   PublishedDocuments publishedDocuments(DSLContext dsl) {
     return new SnapshotDocuments(dsl);
+  }
+
+  @Bean
+  PublishedAttachments publishedAttachments(DSLContext dsl) {
+    return new SnapshotAttachments(dsl);
   }
 
   @Bean
@@ -118,11 +133,27 @@ class DomainConfig {
   }
 
   @Bean
+  PortalLinks portalLinks(DSLContext dsl, PublishedDocuments published) {
+    return new PortalLinks(dsl, published);
+  }
+
+  @Bean
+  WorkspaceLinks workspaceLinks(
+      DSLContext dsl,
+      ProjectAccess access,
+      Projects projects,
+      DraftDocuments drafts,
+      PublishedDocuments published) {
+    return new WorkspaceLinks(dsl, access, projects, drafts, published);
+  }
+
+  @Bean
   PortalReadModel portalReadModel(
       PortalSites sites,
       PublishedDocuments documents,
       PublishedSpecs specs,
-      PublishedSearch search) {
-    return new PortalReadModel(sites, documents, specs, search);
+      PublishedSearch search,
+      PortalLinks links) {
+    return new PortalReadModel(sites, documents, specs, search, links);
   }
 }

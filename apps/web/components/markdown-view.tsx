@@ -1,20 +1,26 @@
 "use client";
 
-import { renderMarkdown } from "@faircopy/render";
+import { renderMarkdown, type LinkTargets } from "@faircopy/render";
 import { useEffect, useState } from "react";
 
-export function MarkdownView({ source }: { source: string }) {
+export function MarkdownView({
+  source,
+  linkTargets,
+}: {
+  source: string;
+  linkTargets?: LinkTargets;
+}) {
   const [html, setHtml] = useState("");
 
   useEffect(() => {
     let live = true;
-    renderMarkdown(source).then((next) => {
+    renderMarkdown(source, { linkTargets }).then((next) => {
       if (live) setHtml(next);
     });
     return () => {
       live = false;
     };
-  }, [source]);
+  }, [source, linkTargets]);
 
   return <div className="prose" dangerouslySetInnerHTML={{ __html: html }} />;
 }

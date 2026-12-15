@@ -1,5 +1,6 @@
 package faircopy.portal;
 
+import faircopy.attachment.Attachments;
 import faircopy.content.published.PublishedDocuments;
 import faircopy.content.published.PublishedGroup;
 import faircopy.content.published.PublishedPage;
@@ -7,6 +8,10 @@ import faircopy.project.PortalSite;
 import faircopy.project.PortalSites;
 import faircopy.project.PortalVersion;
 import faircopy.search.published.PublishedSearch;
+import faircopy.spec.links.LinkTargets;
+import faircopy.spec.links.OperationAnchors;
+import faircopy.spec.links.PortalLinks;
+import faircopy.spec.published.PublishedOperation;
 import faircopy.spec.published.PublishedSpecs;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -21,16 +26,19 @@ public final class PortalReadModel {
   private final PublishedDocuments documents;
   private final PublishedSpecs specs;
   private final PublishedSearch search;
+  private final PortalLinks links;
 
   public PortalReadModel(
       PortalSites sites,
       PublishedDocuments documents,
       PublishedSpecs specs,
-      PublishedSearch search) {
+      PublishedSearch search,
+      PortalLinks links) {
     this.sites = sites;
     this.documents = documents;
     this.specs = specs;
     this.search = search;
+    this.links = links;
   }
 
   public Optional<PortalDocument> open(String hostLabel, String versionLabel, String slug) {
@@ -51,6 +59,8 @@ public final class PortalReadModel {
     if (nav.isEmpty()) {
       return Optional.empty();
     }
+    LinkTargets linkTargets =
+        links.portal(site.orgId(), projectId, versionId, version.get().label());
     String target = (slug == null || slug.isBlank()) ? nav.getFirst().slug() : slug;
     PublishedPage selectedPage = selectPage(pages, target);
     if (selectedPage != null) {
@@ -58,9 +68,11 @@ public final class PortalReadModel {
           new PortalDocument(
               site.displayName(),
               site.primaryColor(),
+              logoUrl(site),
               version.get().label(),
               versionLabels(site),
               nav,
+              linkTargets,
               new PortalPage(selectedPage.title(), selectedPage.slug(), selectedPage.body()),
               null));
     }
@@ -72,14 +84,37 @@ public final class PortalReadModel {
         new PortalDocument(
             site.displayName(),
             site.primaryColor(),
+            logoUrl(site),
             version.get().label(),
             versionLabels(site),
             nav,
+            linkTargets,
             null,
             new PortalGroup(
                 selectedGroup.title(),
                 selectedGroup.slug(),
-                specs.operations(site.orgId(), projectId, versionId, selectedGroup.nodeId()))));
+                specs
+                    .operations(site.orgId(), projectId, versionId, selectedGroup.nodeId())
+                    .stream()
+                    .map(PortalReadModel::operation)
+                    .toList())));
+  }
+
+  private static PortalOperation operation(PublishedOperation operation) {
+    return new PortalOperation(
+        operation.method(),
+        operation.path(),
+        operation.operationId(),
+        operation.summary(),
+        operation.description(),
+        operation.tags(),
+        OperationAnchors.of(operation.method(), operation.path()));
+  }
+
+  private static String logoUrl(PortalSite site) {
+    return site.logoAttachmentId() == null
+        ? null
+        : Attachments.canonicalUrl(site.logoAttachmentId());
   }
 
   private static List<PortalNavItem> mergedNav(

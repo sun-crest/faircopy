@@ -42,8 +42,7 @@ public final class OpenApiParser {
 
   private static List<ParsedOperation> operationsOf(String path, PathItem item) {
     if (item.get$ref() != null) {
-      throw new OpenApiRejectedException(
-          List.of("不支持引用外部文件，请粘贴一份已展开的 OpenAPI 文档"));
+      throw new OpenApiRejectedException(List.of("不支持引用外部文件，请粘贴一份已展开的 OpenAPI 文档"));
     }
     List<ParsedOperation> operations = new ArrayList<>();
     item.readOperationsMap()
@@ -56,9 +55,7 @@ public final class OpenApiParser {
     List<String> tags =
         operation.getTags() == null
             ? List.of()
-            : operation.getTags().stream()
-                .filter(tag -> tag != null && !tag.isBlank())
-                .toList();
+            : operation.getTags().stream().filter(tag -> tag != null && !tag.isBlank()).toList();
     return new ParsedOperation(
         method,
         path,
