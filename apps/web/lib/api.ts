@@ -12,7 +12,7 @@ export class ApiError extends Error {
 export async function api<T>(path: string, init?: RequestInit): Promise<T> {
   const headers = new Headers(init?.headers);
   headers.set("accept", "application/json");
-  if (init?.body != null) {
+  if (init?.body != null && !(init.body instanceof FormData)) {
     headers.set("content-type", "application/json");
   }
   const response = await fetch(path, { ...init, headers });

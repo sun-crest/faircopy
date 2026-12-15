@@ -196,7 +196,7 @@ export function VersionScreen({
       <h2>API 分组</h2>
       <ul className="list">
         {version.groups.map((group) => (
-          <li key={group.nodeId}>
+          <li key={group.nodeId} id={`group-${group.nodeId}`}>
             {group.title}
             <span className="muted">
               {" "}

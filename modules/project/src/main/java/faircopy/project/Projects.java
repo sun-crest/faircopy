@@ -102,7 +102,9 @@ public final class Projects {
                 Columns.uuid("project", "id"),
                 Columns.text("project_portal", "display_name"),
                 Columns.text("project", "host_label"),
-                Columns.text("project_membership", "role"))
+                Columns.text("project_membership", "role"),
+                Columns.text("project_portal", "primary_color"),
+                Columns.uuid("project_portal", "logo_attachment_id"))
             .from(Columns.table("project"))
             .join(Columns.table("project_portal"))
             .on(Columns.uuid("project_portal", "project_id").eq(Columns.uuid("project", "id")))
@@ -125,6 +127,8 @@ public final class Projects {
         row.get(Columns.text("project_portal", "display_name")),
         row.get(Columns.text("project", "host_label")),
         role,
+        row.get(Columns.text("project_portal", "primary_color")),
+        row.get(Columns.uuid("project_portal", "logo_attachment_id")),
         versions(orgId, projectId, !writer));
   }
 

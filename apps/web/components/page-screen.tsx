@@ -2,9 +2,16 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
+import type { ChangeEvent } from "react";
 import { api, ApiError } from "@/lib/api";
-import type { DraftPage, ProjectDetail, VersionPages } from "@/lib/types";
+import type {
+  DraftPage,
+  LinkTargets,
+  ProjectDetail,
+  UploadedAttachment,
+  VersionPages,
+} from "@/lib/types";
 import { isAdmin } from "@/lib/types";
 import { MarkdownView } from "./markdown-view";
 import { Missing } from "./missing";
@@ -30,12 +37,22 @@ export function PageScreen({
   const [slug, setSlug] = useState("");
   const [body, setBody] = useState("");
   const [visibility, setVisibility] = useState("internal");
+  const [linkTargets, setLinkTargets] = useState<LinkTargets>({ pages: {}, operations: {} });
   const [missing, setMissing] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [uploading, setUploading] = useState(false);
+  const insertAtCursor = useRef<((text: string) => void) | null>(null);
 
   useEffect(() => {
     let live = true;
+    api<LinkTargets>(`/api/projects/${projectId}/versions/${versionId}/link-targets`)
+      .then((next) => {
+        if (live) setLinkTargets(next);
+      })
+      .catch(() => {
+        // 页面本身会按角色报错；这里保持空映射，相对链接显示为不可用。
+      });
     api<ProjectDetail>(`/api/projects/${projectId}`)
       .then(async (nextProject) => {
         if (!live) return;
@@ -101,6 +118,37 @@ export function PageScreen({
     }
   }
 
+  async function uploadAttachment(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+    setError("");
+    setNotice("");
+    setUploading(true);
+    const form = new FormData();
+    form.set("projectId", projectId);
+    form.set("file", file);
+    try {
+      const uploaded = await api<UploadedAttachment>("/api/attachments", {
+        method: "POST",
+        body: form,
+      });
+      const label = markdownLabel(file.name || "附件");
+      const image = file.type.startsWith("image/");
+      const markdown = `${image ? "!" : ""}[${label}](/api/attachments/${uploaded.id})\n`;
+      if (!insertAtCursor.current) {
+        setError("编辑器还没有就绪，请稍后再试");
+        return;
+      }
+      insertAtCursor.current(markdown);
+      setNotice("附件已上传并插入正文。保存草稿后写入这一版。");
+    } catch (caught) {
+      setError(caught instanceof ApiError && caught.message ? caught.message : "附件上传失败");
+    } finally {
+      setUploading(false);
+    }
+  }
+
   async function saveVisibility(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
@@ -143,7 +191,7 @@ export function PageScreen({
         </p>
         <h1>{published.title}</h1>
         <p className="muted">作者 {published.authorName}</p>
-        <MarkdownView source={published.body} />
+        <MarkdownView source={published.body} linkTargets={linkTargets} />
       </main>
     );
   }
@@ -164,7 +212,18 @@ export function PageScreen({
           路径
           <input value={slug} onChange={(event) => setSlug(event.target.value)} required />
         </label>
-        <MarkdownEditor initial={draft?.body ?? ""} onChange={setBody} />
+        <MarkdownEditor
+          initial={draft?.body ?? ""}
+          onChange={setBody}
+          onReady={(insert) => {
+            insertAtCursor.current = insert;
+          }}
+        />
+        <label>
+          上传附件
+          <input type="file" onChange={uploadAttachment} disabled={uploading} />
+        </label>
+        <p className="muted">图片插入为图片语法，其他文件插入为链接。</p>
         <button type="submit">保存草稿</button>
       </form>
       {isAdmin(project.role) ? (
@@ -187,7 +246,17 @@ export function PageScreen({
       {error ? <p className="error">{error}</p> : null}
       {notice ? <p>{notice}</p> : null}
       <h2>预览</h2>
-      <MarkdownView source={body} />
+      <MarkdownView source={body} linkTargets={linkTargets} />
     </main>
   );
+}
+
+function markdownLabel(name: string): string {
+  const label = name
+    .replace(/\\/g, "\\\\")
+    .replace(/\[/g, "\\[")
+    .replace(/\]/g, "\\]")
+    .replace(/\r?\n/g, " ")
+    .trim();
+  return label || "附件";
 }
