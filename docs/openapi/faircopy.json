@@ -1,0 +1,3163 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Faircopy API",
+    "description": "当前项目（Faircopy）服务端 HTTP API 的 OpenAPI 3 描述。\n\nAPI 按 Host 分成两个面：\n- **工作区**：平台主机（本地为 `localhost:8088`），提供账号、组织、项目、页面、规格导入、搜索与附件上传。\n- **公开门户**：项目子域名 `{hostLabel}.平台域名`，匿名读取已发布且公开的内容，未知或不可见内容统一返回 404。\n\n工作区接口使用 `fc_session` HttpOnly Cookie 认证，登录或注册成功后由响应 `Set-Cookie` 写入。\n",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8088",
+      "description": "工作区（平台主机）"
+    }
+  ],
+  "tags": [
+    {
+      "name": "account",
+      "description": "账号与会话"
+    },
+    {
+      "name": "members",
+      "description": "组织与成员"
+    },
+    {
+      "name": "projects",
+      "description": "项目与版本"
+    },
+    {
+      "name": "pages",
+      "description": "页面、可见性与发布"
+    },
+    {
+      "name": "specs",
+      "description": "OpenAPI 规格导入"
+    },
+    {
+      "name": "search",
+      "description": "搜索"
+    },
+    {
+      "name": "attachments",
+      "description": "附件"
+    },
+    {
+      "name": "portal",
+      "description": "公开门户"
+    }
+  ],
+  "security": [
+    {
+      "cookieAuth": []
+    }
+  ],
+  "paths": {
+    "/api/register": {
+      "post": {
+        "tags": [
+          "account"
+        ],
+        "operationId": "register",
+        "summary": "注册并创建组织，或通过邀请注册",
+        "description": "提供 `invitationId` 时接受邀请并加入对应组织；否则创建新组织，创建者成为 `owner`。\n成功后写入会话 Cookie `fc_session`。\n",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterRequest"
+              },
+              "example": {
+                "email": "owner@example.com",
+                "password": "password123",
+                "displayName": "张三",
+                "organizationName": "示例团队"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "注册成功并建立会话",
+            "headers": {
+              "Set-Cookie": {
+                "description": "会话 Cookie `fc_session`",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionView"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          }
+        }
+      }
+    },
+    "/api/login": {
+      "post": {
+        "tags": [
+          "account"
+        ],
+        "operationId": "login",
+        "summary": "登录",
+        "description": "使用邮箱和密码登录，成功后写入会话 Cookie `fc_session`，默认进入排序最靠前的组织。",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              },
+              "example": {
+                "email": "owner@example.com",
+                "password": "password123"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "登录成功并建立会话",
+            "headers": {
+              "Set-Cookie": {
+                "description": "会话 Cookie `fc_session`",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionView"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          }
+        }
+      }
+    },
+    "/api/logout": {
+      "post": {
+        "tags": [
+          "account"
+        ],
+        "operationId": "logout",
+        "summary": "退出登录",
+        "description": "删除当前会话并清空会话 Cookie。",
+        "responses": {
+          "204": {
+            "description": "已退出登录"
+          }
+        }
+      }
+    },
+    "/api/me": {
+      "get": {
+        "tags": [
+          "account"
+        ],
+        "operationId": "getMe",
+        "summary": "当前会话信息",
+        "responses": {
+          "200": {
+            "description": "当前用户、当前组织与可切换组织列表",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionView"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          }
+        }
+      }
+    },
+    "/api/surface": {
+      "get": {
+        "tags": [
+          "account"
+        ],
+        "operationId": "getSurface",
+        "summary": "当前主机面",
+        "description": "根据请求 Host 判断当前访问的是工作区还是公开门户。",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "主机面",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SurfaceResponse"
+                },
+                "example": {
+                  "surface": "workspace"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/attachments": {
+      "post": {
+        "tags": [
+          "attachments"
+        ],
+        "operationId": "uploadAttachment",
+        "summary": "上传附件",
+        "description": "仅编辑者与项目管理员可调用；上传后返回站内读取地址。",
+        "parameters": [
+          {
+            "name": "projectId",
+            "in": "query",
+            "required": true,
+            "description": "附件所属项目 ID",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "file"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "附件文件"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "上传成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UploadedAttachment"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/api/attachments/{attachmentId}": {
+      "get": {
+        "tags": [
+          "attachments"
+        ],
+        "operationId": "downloadAttachment",
+        "summary": "读取附件",
+        "description": "按 Host 分流：工作区主机需要有效会话并校验组织成员身份；\n门户主机匿名可读，仅当附件被该门户已发布且公开的内容引用，否则返回 404。\n",
+        "security": [],
+        "servers": [
+          {
+            "url": "http://localhost:8088",
+            "description": "工作区（需会话）"
+          },
+          {
+            "url": "http://{hostLabel}.localhost:8088",
+            "description": "公开门户（匿名可读）",
+            "variables": {
+              "hostLabel": {
+                "default": "docs",
+                "description": "项目主机标签"
+              }
+            }
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/attachmentId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "附件字节流",
+            "headers": {
+              "Content-Disposition": {
+                "description": "安全编码的 inline 文件名",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Content-Type-Options": {
+                "schema": {
+                  "type": "string",
+                  "example": "nosniff"
+                }
+              },
+              "Content-Security-Policy": {
+                "schema": {
+                  "type": "string",
+                  "example": "sandbox; default-src 'none'"
+                }
+              }
+            },
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/api/health": {
+      "get": {
+        "operationId": "getHealth",
+        "summary": "健康检查",
+        "description": "无标签操作，返回服务状态。",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "服务健康",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                },
+                "example": {
+                  "status": "ok"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/organizations": {
+      "get": {
+        "tags": [
+          "members"
+        ],
+        "operationId": "listOrganizations",
+        "summary": "我的组织列表",
+        "responses": {
+          "200": {
+            "description": "当前用户加入的组织",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OrganizationSummary"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          }
+        }
+      }
+    },
+    "/api/session/organization": {
+      "post": {
+        "tags": [
+          "members"
+        ],
+        "operationId": "switchOrganization",
+        "summary": "切换当前组织",
+        "description": "将当前会话切换到指定组织，并返回新的会话信息与组织列表。",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SwitchRequest"
+              },
+              "example": {
+                "organizationId": "3f1c2a9e-7b64-4d5e-9c1a-2b8e6f4d0a11"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "切换后的会话信息",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionView"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/api/members": {
+      "get": {
+        "tags": [
+          "members"
+        ],
+        "operationId": "listMembers",
+        "summary": "组织成员列表",
+        "responses": {
+          "200": {
+            "description": "当前组织的成员",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MemberSummary"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/api/invitations": {
+      "post": {
+        "tags": [
+          "members"
+        ],
+        "operationId": "inviteMember",
+        "summary": "邀请成员加入组织",
+        "description": "已有账号的邮箱会直接加入组织（`joined=true`）；否则生成待接受的邀请链接。",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InviteRequest"
+              },
+              "example": {
+                "email": "member@example.com"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "邀请结果",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvitationResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          }
+        }
+      }
+    },
+    "/api/invitations/{invitationId}": {
+      "get": {
+        "tags": [
+          "members"
+        ],
+        "operationId": "getInvitation",
+        "summary": "查看邀请详情",
+        "description": "匿名可读，用于邀请注册页展示目标邮箱与组织名称。已接受、已删除或不存在时返回 404。",
+        "security": [],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/invitationId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "待接受的邀请",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvitationPreview"
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/api/members/{userId}": {
+      "delete": {
+        "tags": [
+          "members"
+        ],
+        "operationId": "removeMember",
+        "summary": "移除组织成员",
+        "description": "仅组织拥有者与组织管理员可调用；移除后该成员在该组织的会话立即失效，内容保留。",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/userId"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "已移除"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/api/organization/owner": {
+      "post": {
+        "tags": [
+          "members"
+        ],
+        "operationId": "transferOwnership",
+        "summary": "转让组织所有权",
+        "description": "仅组织拥有者可调用；原拥有者变为 `org_admin`，目标成员变为 `owner`。",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserRequest"
+              },
+              "example": {
+                "userId": "8a4d9c2b-1e3f-4a5b-9c6d-7e8f9a0b1c2d"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "已转让"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/api/projects/{projectId}/members": {
+      "get": {
+        "tags": [
+          "members"
+        ],
+        "operationId": "listProjectMembers",
+        "summary": "项目成员列表",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/projectId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "当前组织的成员及其在本项目的角色",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MemberSummary"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/api/projects/{projectId}/members/{userId}": {
+      "put": {
+        "tags": [
+          "members"
+        ],
+        "operationId": "assignProjectRole",
+        "summary": "指定项目角色",
+        "description": "项目管理员可指定；`reader` 会移除项目角色记录，目标保持组织成员身份。",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/projectId"
+          },
+          {
+            "$ref": "#/components/parameters/userId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RoleRequest"
+              },
+              "example": {
+                "role": "editor"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "已更新项目角色"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/api/portal": {
+      "get": {
+        "tags": [
+          "portal"
+        ],
+        "operationId": "getPortalHome",
+        "summary": "门户首页",
+        "description": "仅门户主机可读；返回当前可见版本的导航与首页内容。未指定版本或不存在时整体返回 404。",
+        "security": [],
+        "servers": [
+          {
+            "url": "http://{hostLabel}.localhost:8088",
+            "description": "公开门户（项目子域名）",
+            "variables": {
+              "hostLabel": {
+                "default": "docs",
+                "description": "项目主机标签"
+              }
+            }
+          }
+        ],
+        "parameters": [
+          {
+            "name": "version",
+            "in": "query",
+            "required": false,
+            "description": "已发布版本标签；省略时使用项目 latest 指向的已发布版本",
+            "schema": {
+              "type": "string",
+              "example": "v1"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "门户文档",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PortalDocument"
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/api/portal/pages/{slug}": {
+      "get": {
+        "tags": [
+          "portal"
+        ],
+        "operationId": "getPortalPage",
+        "summary": "门户页面",
+        "description": "仅门户主机可读；只渲染已发布且公开的节点，内部、草稿、其他组织与未知地址统一返回 404。",
+        "security": [],
+        "servers": [
+          {
+            "url": "http://{hostLabel}.localhost:8088",
+            "description": "公开门户（项目子域名）",
+            "variables": {
+              "hostLabel": {
+                "default": "docs",
+                "description": "项目主机标签"
+              }
+            }
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/slug"
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "required": false,
+            "description": "已发布版本标签；省略时使用项目 latest 指向的已发布版本",
+            "schema": {
+              "type": "string",
+              "example": "v1"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "门户页面或 API 分组文档",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PortalDocument"
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/api/projects": {
+      "get": {
+        "tags": [
+          "projects"
+        ],
+        "operationId": "listProjects",
+        "summary": "项目列表",
+        "responses": {
+          "200": {
+            "description": "当前组织内当前用户可见的项目",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ProjectSummary"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "projects"
+        ],
+        "operationId": "createProject",
+        "summary": "创建项目",
+        "description": "仅组织拥有者与组织管理员可调用；创建者成为该项目的 `project_admin`，默认导航策略为 `by_tag`。",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateProject"
+              },
+              "example": {
+                "name": "示例文档",
+                "hostLabel": "docs"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "创建成功的项目",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectSummary"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          }
+        }
+      }
+    },
+    "/api/projects/{projectId}": {
+      "get": {
+        "tags": [
+          "projects"
+        ],
+        "operationId": "getProject",
+        "summary": "项目详情",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/projectId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "项目详情与版本列表",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectDetail"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/api/projects/{projectId}/versions": {
+      "post": {
+        "tags": [
+          "projects"
+        ],
+        "operationId": "createVersion",
+        "summary": "创建版本",
+        "description": "仅项目管理员可调用；新版本尚未发布，不是 `latest`。",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/projectId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateVersion"
+              },
+              "example": {
+                "label": "v1"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "创建的版本",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VersionState"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/api/projects/{projectId}/latest": {
+      "post": {
+        "tags": [
+          "projects"
+        ],
+        "operationId": "setLatestVersion",
+        "summary": "指定对外默认版本 latest",
+        "description": "仅项目管理员可调用；只能指向已经发布过的版本，发布新版本不会自动切换 latest。",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/projectId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LatestRequest"
+              },
+              "example": {
+                "versionId": "1b2c3d4e-5f60-4718-9a2b-3c4d5e6f7081"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "已更新 latest"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/api/projects/{projectId}/versions/{versionId}": {
+      "get": {
+        "tags": [
+          "pages"
+        ],
+        "operationId": "getVersion",
+        "summary": "读取版本页面树",
+        "description": "写角色看到草稿视图（`access=draft`），内部读者看到已发布视图（`access=published`）。",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/projectId"
+          },
+          {
+            "$ref": "#/components/parameters/versionId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "版本页面与分组",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VersionPages"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/api/projects/{projectId}/versions/{versionId}/pages": {
+      "post": {
+        "tags": [
+          "pages"
+        ],
+        "operationId": "createPage",
+        "summary": "新建页面草稿",
+        "description": "仅编辑者与项目管理员可调用；新节点默认可见性为 `internal`。",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/projectId"
+          },
+          {
+            "$ref": "#/components/parameters/versionId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PageRequest"
+              },
+              "example": {
+                "title": "快速开始",
+                "slug": "quickstart",
+                "body": "# 快速开始\n\n欢迎使用 Faircopy。"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "新建的页面草稿",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DraftPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/api/projects/{projectId}/versions/{versionId}/pages/{nodeId}": {
+      "put": {
+        "tags": [
+          "pages"
+        ],
+        "operationId": "updatePage",
+        "summary": "更新页面草稿",
+        "description": "仅编辑者与项目管理员可调用；只写草稿，不改变已发布快照。",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/projectId"
+          },
+          {
+            "$ref": "#/components/parameters/versionId"
+          },
+          {
+            "$ref": "#/components/parameters/nodeId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PageRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "更新后的页面草稿",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DraftPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "pages"
+        ],
+        "operationId": "getPageDraft",
+        "summary": "预览页面草稿",
+        "description": "仅编辑者与项目管理员可调用，返回草稿正文。",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/projectId"
+          },
+          {
+            "$ref": "#/components/parameters/versionId"
+          },
+          {
+            "$ref": "#/components/parameters/nodeId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "页面草稿",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DraftPage"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/api/projects/{projectId}/versions/{versionId}/published/{nodeId}": {
+      "get": {
+        "tags": [
+          "pages"
+        ],
+        "operationId": "getPublishedPage",
+        "summary": "读取已发布节点快照",
+        "description": "组织成员可读取内部与公开的已发布快照；未发布或不存在返回 404。",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/projectId"
+          },
+          {
+            "$ref": "#/components/parameters/versionId"
+          },
+          {
+            "$ref": "#/components/parameters/nodeId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "已发布页面快照",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageItem"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/api/projects/{projectId}/portal": {
+      "put": {
+        "tags": [
+          "projects"
+        ],
+        "operationId": "updatePortalSettings",
+        "summary": "更新门户外观",
+        "description": "仅项目管理员可调用；只修改门户名称、Logo 附件与主色，不修改主机标签。",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/projectId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PortalRequest"
+              },
+              "example": {
+                "displayName": "示例文档",
+                "logoAttachmentId": null,
+                "primaryColor": "#4f46e5"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "更新后的门户配置",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PortalConfig"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/api/projects/{projectId}/versions/{versionId}/link-targets": {
+      "get": {
+        "tags": [
+          "pages"
+        ],
+        "operationId": "getLinkTargets",
+        "summary": "当前版本的文档链接目标",
+        "description": "返回当前版本可解析的页面与 API 操作链接目标，供编辑器渲染与校验文档链接。",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/projectId"
+          },
+          {
+            "$ref": "#/components/parameters/versionId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "链接目标映射",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LinkTargets"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/api/projects/{projectId}/nav-policy": {
+      "put": {
+        "tags": [
+          "projects"
+        ],
+        "operationId": "updateNavPolicy",
+        "summary": "更新导航结构策略",
+        "description": "仅项目管理员可调用。决定后续 OpenAPI 导入按 tag 分组还是整份规格一组。",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/projectId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NavPolicyRequest"
+              },
+              "example": {
+                "policy": "by_tag"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "已更新导航结构策略"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/api/projects/{projectId}/versions/{versionId}/pages/{nodeId}/visibility": {
+      "put": {
+        "tags": [
+          "pages"
+        ],
+        "operationId": "setPageVisibility",
+        "summary": "设置节点可见性",
+        "description": "仅项目管理员可调用；`internal` 仅内部可见，`public` 在发布后进入公开门户。",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/projectId"
+          },
+          {
+            "$ref": "#/components/parameters/versionId"
+          },
+          {
+            "$ref": "#/components/parameters/nodeId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VisibilityRequest"
+              },
+              "example": {
+                "visibility": "public"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "已更新可见性"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/api/projects/{projectId}/versions/{versionId}/publish": {
+      "post": {
+        "tags": [
+          "pages"
+        ],
+        "operationId": "publishVersion",
+        "summary": "发布整个版本",
+        "description": "编辑者与项目管理员可调用；把该版本当前全部草稿提升为已发布快照，同时冻结规格副本。",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/projectId"
+          },
+          {
+            "$ref": "#/components/parameters/versionId"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "已发布"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/api/projects/{projectId}/versions/{versionId}/pages/{nodeId}/unpublish": {
+      "post": {
+        "tags": [
+          "pages"
+        ],
+        "operationId": "unpublishPage",
+        "summary": "下线节点",
+        "description": "仅项目管理员可调用；撤下已发布快照，节点回到草稿，正文保留。",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/projectId"
+          },
+          {
+            "$ref": "#/components/parameters/versionId"
+          },
+          {
+            "$ref": "#/components/parameters/nodeId"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "已下线"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/api/projects/{projectId}/search": {
+      "get": {
+        "tags": [
+          "search"
+        ],
+        "operationId": "searchWorkspace",
+        "summary": "工作区搜索",
+        "description": "限当前项目，仍受角色限制：编辑者与项目管理员可搜到草稿，内部读者只搜已发布内容。",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/projectId"
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "description": "搜索关键词",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "搜索结果",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchResults"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/api/portal/search": {
+      "get": {
+        "tags": [
+          "portal",
+          "search"
+        ],
+        "operationId": "searchPortal",
+        "summary": "门户搜索",
+        "description": "仅门户主机可读；限当前项目、当前可见版本中已发布且公开的正文与 API 操作。",
+        "security": [],
+        "servers": [
+          {
+            "url": "http://{hostLabel}.localhost:8088",
+            "description": "公开门户（项目子域名）",
+            "variables": {
+              "hostLabel": {
+                "default": "docs",
+                "description": "项目主机标签"
+              }
+            }
+          }
+        ],
+        "parameters": [
+          {
+            "name": "version",
+            "in": "query",
+            "required": false,
+            "description": "已发布版本标签；省略时使用项目 latest 指向的已发布版本",
+            "schema": {
+              "type": "string",
+              "example": "v1"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "description": "搜索关键词",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "门户搜索结果",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PortalSearch"
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/api/projects/{projectId}/versions/{versionId}/specs/preview": {
+      "post": {
+        "tags": [
+          "specs"
+        ],
+        "operationId": "previewSpec",
+        "summary": "解析预览 OpenAPI 规格",
+        "description": "只解析并返回标题与操作列表，不写库。",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/projectId"
+          },
+          {
+            "$ref": "#/components/parameters/versionId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpecImportRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "解析结果",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ParsedSpec"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/SpecRejected"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/api/projects/{projectId}/versions/{versionId}/specs": {
+      "post": {
+        "tags": [
+          "specs"
+        ],
+        "operationId": "importSpec",
+        "summary": "导入 OpenAPI 规格",
+        "description": "首次导入省略 `specId`；再次导入传入已有 `specId` 以覆盖该规格草稿。\n解析失败整次拒绝且不写入半份数据；成功导入只改草稿，不影响已发布副本。\n",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/projectId"
+          },
+          {
+            "$ref": "#/components/parameters/versionId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpecImportRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "导入结果与生成的草稿分组",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImportedSpec"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/SpecRejected"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "specs"
+        ],
+        "operationId": "listSpecs",
+        "summary": "版本下的规格列表",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/projectId"
+          },
+          {
+            "$ref": "#/components/parameters/versionId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "当前版本已导入的规格",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SpecSummary"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "cookieAuth": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "fc_session",
+        "description": "登录或注册后写入的 HttpOnly 会话 Cookie"
+      }
+    },
+    "parameters": {
+      "attachmentId": {
+        "name": "attachmentId",
+        "in": "path",
+        "required": true,
+        "description": "附件 ID",
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "invitationId": {
+        "name": "invitationId",
+        "in": "path",
+        "required": true,
+        "description": "邀请 ID",
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "userId": {
+        "name": "userId",
+        "in": "path",
+        "required": true,
+        "description": "用户 ID",
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "projectId": {
+        "name": "projectId",
+        "in": "path",
+        "required": true,
+        "description": "项目 ID",
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "slug": {
+        "name": "slug",
+        "in": "path",
+        "required": true,
+        "description": "页面或 API 分组的 slug",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "versionId": {
+        "name": "versionId",
+        "in": "path",
+        "required": true,
+        "description": "版本 ID",
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "nodeId": {
+        "name": "nodeId",
+        "in": "path",
+        "required": true,
+        "description": "节点 ID（页面或 API 分组）",
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    },
+    "responses": {
+      "BadRequest": {
+        "description": "请求参数不合法（`error` 为 `invalid`）",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "error": "invalid",
+              "message": "请填写项目名称"
+            }
+          }
+        }
+      },
+      "Unauthorized": {
+        "description": "未登录或会话失效",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "error": "unauthorized"
+            }
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "当前角色无权执行该操作",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "error": "forbidden"
+            }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "资源不存在或当前主体不可见",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "error": "not_found"
+            }
+          }
+        }
+      },
+      "Conflict": {
+        "description": "与现有数据冲突（例如主机标签已被占用、邮箱已是成员）",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "error": "conflict",
+              "message": "这个主机标签已经有人使用"
+            }
+          }
+        }
+      },
+      "SpecRejected": {
+        "description": "请求不合法或 OpenAPI 解析失败（解析失败时带 `errors` 列表）",
+        "content": {
+          "application/json": {
+            "schema": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Error"
+                },
+                {
+                  "$ref": "#/components/schemas/SpecRejection"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "string",
+            "enum": [
+              "invalid",
+              "unauthorized",
+              "forbidden",
+              "not_found",
+              "conflict",
+              "error"
+            ]
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "SpecRejection": {
+        "type": "object",
+        "required": [
+          "error",
+          "message",
+          "errors"
+        ],
+        "properties": {
+          "error": {
+            "type": "string",
+            "enum": [
+              "invalid"
+            ]
+          },
+          "message": {
+            "type": "string",
+            "example": "这份 OpenAPI 无法解析"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "SurfaceResponse": {
+        "type": "object",
+        "required": [
+          "surface"
+        ],
+        "properties": {
+          "surface": {
+            "type": "string",
+            "enum": [
+              "workspace",
+              "portal"
+            ]
+          }
+        }
+      },
+      "OrgRole": {
+        "type": "string",
+        "enum": [
+          "owner",
+          "org_admin",
+          "member"
+        ]
+      },
+      "ProjectRole": {
+        "type": "string",
+        "enum": [
+          "project_admin",
+          "editor",
+          "reader"
+        ]
+      },
+      "Visibility": {
+        "type": "string",
+        "enum": [
+          "internal",
+          "public"
+        ]
+      },
+      "RegisterRequest": {
+        "type": "object",
+        "required": [
+          "email",
+          "password",
+          "displayName"
+        ],
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "maxLength": 200
+          },
+          "password": {
+            "type": "string",
+            "format": "password",
+            "minLength": 8,
+            "maxLength": 72
+          },
+          "displayName": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "organizationName": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "未提供 `invitationId` 时必填"
+          },
+          "invitationId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true,
+            "description": "提供时接受邀请加入已有组织"
+          }
+        }
+      },
+      "SessionView": {
+        "type": "object",
+        "required": [
+          "email",
+          "displayName",
+          "organizationId",
+          "organizationName",
+          "orgRole",
+          "organizations"
+        ],
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "organizationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "organizationName": {
+            "type": "string"
+          },
+          "orgRole": {
+            "$ref": "#/components/schemas/OrgRole"
+          },
+          "organizations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrganizationView"
+            }
+          }
+        }
+      },
+      "LoginRequest": {
+        "type": "object",
+        "required": [
+          "email",
+          "password"
+        ],
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "password": {
+            "type": "string",
+            "format": "password"
+          }
+        }
+      },
+      "UploadedAttachment": {
+        "type": "object",
+        "required": [
+          "id",
+          "url"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "url": {
+            "type": "string",
+            "example": "/api/attachments/0f1e2d3c-4b5a-6978-8c9d-0e1f2a3b4c5d"
+          }
+        }
+      },
+      "HealthResponse": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok"
+            ]
+          }
+        }
+      },
+      "OrganizationSummary": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "role"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role": {
+            "$ref": "#/components/schemas/OrgRole"
+          }
+        }
+      },
+      "SwitchRequest": {
+        "type": "object",
+        "required": [
+          "organizationId"
+        ],
+        "properties": {
+          "organizationId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "MemberSummary": {
+        "type": "object",
+        "required": [
+          "userId",
+          "email",
+          "displayName",
+          "orgRole"
+        ],
+        "properties": {
+          "userId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "orgRole": {
+            "$ref": "#/components/schemas/OrgRole"
+          },
+          "projectRole": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ProjectRole"
+              }
+            ],
+            "description": "在本项目的角色；未加入项目时为 null"
+          }
+        }
+      },
+      "InviteRequest": {
+        "type": "object",
+        "required": [
+          "email"
+        ],
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email"
+          }
+        }
+      },
+      "InvitationResult": {
+        "type": "object",
+        "required": [
+          "id",
+          "email",
+          "joined"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "joined": {
+            "type": "boolean",
+            "description": "已有账号并直接加入组织时为 true"
+          }
+        }
+      },
+      "InvitationPreview": {
+        "type": "object",
+        "required": [
+          "id",
+          "email",
+          "organizationName"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "organizationName": {
+            "type": "string"
+          }
+        }
+      },
+      "UserRequest": {
+        "type": "object",
+        "required": [
+          "userId"
+        ],
+        "properties": {
+          "userId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "RoleRequest": {
+        "type": "object",
+        "required": [
+          "role"
+        ],
+        "properties": {
+          "role": {
+            "$ref": "#/components/schemas/ProjectRole"
+          }
+        }
+      },
+      "PortalDocument": {
+        "type": "object",
+        "required": [
+          "displayName",
+          "version",
+          "versions",
+          "nav",
+          "linkTargets"
+        ],
+        "properties": {
+          "displayName": {
+            "type": "string"
+          },
+          "primaryColor": {
+            "type": "string",
+            "nullable": true
+          },
+          "logoUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "version": {
+            "type": "string"
+          },
+          "versions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "nav": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PortalNavItem"
+            }
+          },
+          "linkTargets": {
+            "$ref": "#/components/schemas/LinkTargets"
+          },
+          "page": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PortalPage"
+              }
+            ]
+          },
+          "group": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PortalGroup"
+              }
+            ]
+          }
+        }
+      },
+      "ProjectSummary": {
+        "type": "object",
+        "required": [
+          "id",
+          "displayName",
+          "hostLabel",
+          "role"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "hostLabel": {
+            "type": "string",
+            "example": "docs"
+          },
+          "role": {
+            "$ref": "#/components/schemas/ProjectRole"
+          },
+          "latestVersionLabel": {
+            "type": "string",
+            "nullable": true,
+            "example": "v1"
+          }
+        }
+      },
+      "CreateProject": {
+        "type": "object",
+        "required": [
+          "name",
+          "hostLabel"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "hostLabel": {
+            "type": "string",
+            "pattern": "^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$",
+            "example": "docs"
+          }
+        }
+      },
+      "ProjectDetail": {
+        "type": "object",
+        "required": [
+          "id",
+          "displayName",
+          "hostLabel",
+          "role",
+          "versions"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "hostLabel": {
+            "type": "string"
+          },
+          "role": {
+            "$ref": "#/components/schemas/ProjectRole"
+          },
+          "primaryColor": {
+            "type": "string",
+            "nullable": true,
+            "example": "#4f46e5"
+          },
+          "logoAttachmentId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "versions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VersionState"
+            }
+          }
+        }
+      },
+      "CreateVersion": {
+        "type": "object",
+        "required": [
+          "label"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,39}$",
+            "example": "v1"
+          }
+        }
+      },
+      "VersionState": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "published",
+          "latest"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "label": {
+            "type": "string",
+            "example": "v1"
+          },
+          "published": {
+            "type": "boolean"
+          },
+          "publishedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "latest": {
+            "type": "boolean"
+          }
+        }
+      },
+      "LatestRequest": {
+        "type": "object",
+        "required": [
+          "versionId"
+        ],
+        "properties": {
+          "versionId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "VersionPages": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "published",
+          "latest",
+          "access",
+          "pages",
+          "groups"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "label": {
+            "type": "string"
+          },
+          "published": {
+            "type": "boolean"
+          },
+          "latest": {
+            "type": "boolean"
+          },
+          "access": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "published"
+            ]
+          },
+          "pages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PageItem"
+            }
+          },
+          "groups": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GroupItem"
+            }
+          }
+        }
+      },
+      "PageRequest": {
+        "type": "object",
+        "required": [
+          "title",
+          "slug"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "slug": {
+            "type": "string",
+            "maxLength": 80,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "body": {
+            "type": "string",
+            "maxLength": 200000,
+            "description": "Markdown 正文，缺省为空字符串"
+          }
+        }
+      },
+      "DraftPage": {
+        "type": "object",
+        "required": [
+          "nodeId",
+          "title",
+          "slug",
+          "body",
+          "sort",
+          "visibility",
+          "published"
+        ],
+        "properties": {
+          "nodeId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          },
+          "sort": {
+            "type": "integer"
+          },
+          "visibility": {
+            "$ref": "#/components/schemas/Visibility"
+          },
+          "published": {
+            "type": "boolean"
+          },
+          "authorName": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "PageItem": {
+        "type": "object",
+        "required": [
+          "nodeId",
+          "title",
+          "slug",
+          "body",
+          "visibility",
+          "published"
+        ],
+        "properties": {
+          "nodeId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          },
+          "visibility": {
+            "$ref": "#/components/schemas/Visibility"
+          },
+          "published": {
+            "type": "boolean"
+          },
+          "authorName": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "PortalRequest": {
+        "type": "object",
+        "required": [
+          "displayName"
+        ],
+        "properties": {
+          "displayName": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "logoAttachmentId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "primaryColor": {
+            "type": "string",
+            "nullable": true,
+            "pattern": "^#[0-9A-Fa-f]{6}$",
+            "example": "#4f46e5"
+          }
+        }
+      },
+      "PortalConfig": {
+        "type": "object",
+        "required": [
+          "displayName"
+        ],
+        "properties": {
+          "displayName": {
+            "type": "string"
+          },
+          "logoAttachmentId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "primaryColor": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "LinkTargets": {
+        "type": "object",
+        "required": [
+          "pages",
+          "operations"
+        ],
+        "properties": {
+          "pages": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "slug 到页面标题的映射"
+          },
+          "operations": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "specId/method/path 到操作标题的映射"
+          }
+        }
+      },
+      "NavPolicyRequest": {
+        "type": "object",
+        "required": [
+          "policy"
+        ],
+        "properties": {
+          "policy": {
+            "type": "string",
+            "enum": [
+              "by_tag",
+              "whole_spec"
+            ]
+          }
+        }
+      },
+      "VisibilityRequest": {
+        "type": "object",
+        "required": [
+          "visibility"
+        ],
+        "properties": {
+          "visibility": {
+            "$ref": "#/components/schemas/Visibility"
+          }
+        }
+      },
+      "SearchResults": {
+        "type": "object",
+        "required": [
+          "pages",
+          "operations",
+          "truncated"
+        ],
+        "properties": {
+          "pages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PageHit"
+            }
+          },
+          "operations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OperationHit"
+            }
+          },
+          "truncated": {
+            "type": "boolean"
+          }
+        }
+      },
+      "PortalSearch": {
+        "type": "object",
+        "required": [
+          "version",
+          "results"
+        ],
+        "properties": {
+          "version": {
+            "type": "string",
+            "description": "解析后的版本标签，不是客户端原样参数"
+          },
+          "results": {
+            "$ref": "#/components/schemas/SearchResults"
+          }
+        }
+      },
+      "SpecImportRequest": {
+        "type": "object",
+        "required": [
+          "document"
+        ],
+        "properties": {
+          "document": {
+            "type": "string",
+            "maxLength": 1000000,
+            "description": "OpenAPI 3 文档正文（JSON 或 YAML）"
+          },
+          "specId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true,
+            "description": "提供时覆盖已有规格草稿，省略时新建规格"
+          }
+        }
+      },
+      "ParsedSpec": {
+        "type": "object",
+        "required": [
+          "label",
+          "operations"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "description": "来自 OpenAPI info.title"
+          },
+          "operations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ParsedOperation"
+            }
+          }
+        }
+      },
+      "ImportedSpec": {
+        "type": "object",
+        "required": [
+          "specId",
+          "label",
+          "operationCount",
+          "groups"
+        ],
+        "properties": {
+          "specId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "label": {
+            "type": "string"
+          },
+          "operationCount": {
+            "type": "integer"
+          },
+          "groups": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SpecGroup"
+            }
+          }
+        }
+      },
+      "SpecSummary": {
+        "type": "object",
+        "required": [
+          "specId",
+          "label",
+          "operationCount"
+        ],
+        "properties": {
+          "specId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "label": {
+            "type": "string"
+          },
+          "operationCount": {
+            "type": "integer"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "OrganizationView": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "role"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role": {
+            "$ref": "#/components/schemas/OrgRole"
+          }
+        }
+      },
+      "PortalNavItem": {
+        "type": "object",
+        "required": [
+          "title",
+          "slug"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          }
+        }
+      },
+      "PortalPage": {
+        "type": "object",
+        "required": [
+          "title",
+          "slug",
+          "body"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          }
+        }
+      },
+      "PortalGroup": {
+        "type": "object",
+        "required": [
+          "title",
+          "slug",
+          "operations"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "operations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PortalOperation"
+            }
+          }
+        }
+      },
+      "GroupItem": {
+        "type": "object",
+        "required": [
+          "nodeId",
+          "title",
+          "slug",
+          "visibility",
+          "published"
+        ],
+        "properties": {
+          "nodeId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "visibility": {
+            "$ref": "#/components/schemas/Visibility"
+          },
+          "published": {
+            "type": "boolean"
+          }
+        }
+      },
+      "PageHit": {
+        "type": "object",
+        "required": [
+          "nodeId",
+          "title",
+          "slug",
+          "versionId",
+          "versionLabel",
+          "snippet",
+          "source",
+          "url"
+        ],
+        "properties": {
+          "nodeId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "versionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "versionLabel": {
+            "type": "string"
+          },
+          "snippet": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "published"
+            ]
+          },
+          "url": {
+            "type": "string"
+          }
+        }
+      },
+      "OperationHit": {
+        "type": "object",
+        "required": [
+          "specId",
+          "method",
+          "path",
+          "groupNodeId",
+          "groupTitle",
+          "groupSlug",
+          "versionId",
+          "versionLabel",
+          "snippet",
+          "source",
+          "url"
+        ],
+        "properties": {
+          "specId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "method": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "operationId": {
+            "type": "string",
+            "nullable": true
+          },
+          "summary": {
+            "type": "string",
+            "nullable": true
+          },
+          "groupNodeId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "groupTitle": {
+            "type": "string"
+          },
+          "groupSlug": {
+            "type": "string"
+          },
+          "versionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "versionLabel": {
+            "type": "string"
+          },
+          "snippet": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "published"
+            ]
+          },
+          "url": {
+            "type": "string"
+          }
+        }
+      },
+      "ParsedOperation": {
+        "type": "object",
+        "required": [
+          "method",
+          "path",
+          "tags"
+        ],
+        "properties": {
+          "method": {
+            "type": "string",
+            "enum": [
+              "GET",
+              "POST",
+              "PUT",
+              "PATCH",
+              "DELETE",
+              "OPTIONS",
+              "HEAD",
+              "TRACE"
+            ]
+          },
+          "path": {
+            "type": "string"
+          },
+          "operationId": {
+            "type": "string",
+            "nullable": true
+          },
+          "summary": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "SpecGroup": {
+        "type": "object",
+        "required": [
+          "nodeId",
+          "title",
+          "slug"
+        ],
+        "properties": {
+          "nodeId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "tag": {
+            "type": "string",
+            "nullable": true,
+            "description": "未分组为空串，整份规格一组时为 null"
+          },
+          "title": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          }
+        }
+      },
+      "PortalOperation": {
+        "type": "object",
+        "required": [
+          "method",
+          "path",
+          "tags",
+          "anchor"
+        ],
+        "properties": {
+          "method": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "operationId": {
+            "type": "string",
+            "nullable": true
+          },
+          "summary": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "anchor": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
