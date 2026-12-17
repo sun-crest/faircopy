@@ -1,0 +1,199 @@
+/* ==========================================================================
+   Faircopy — Markdown 正文排版
+   与 packages/render 输出保持一致：.prose、.unavailable-link、标准
+   Markdown 代码块、表格与引用。
+   ========================================================================== */
+
+/* ---------- 正文排版 ---------- */
+
+.prose {
+  font-size: 15.5px;
+  line-height: 1.75;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+.portal .prose {
+  font-size: 16px;
+  margin-top: 28px;
+}
+
+.portal .endpoint-desc .prose {
+  margin-top: 0;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.portal .endpoint-desc .prose p {
+  margin: 8px 0;
+}
+
+.portal .endpoint-desc .prose > :first-child {
+  margin-top: 0;
+}
+
+.portal .endpoint-desc .prose > :last-child {
+  margin-bottom: 0;
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose h1 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 38px;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin: 0 0 14px;
+}
+
+.prose h2 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 29px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 42px 0 12px;
+  scroll-margin-top: 84px;
+}
+
+.prose h3 {
+  font-size: 17.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 30px 0 10px;
+  scroll-margin-top: 84px;
+}
+
+.prose p {
+  margin: 14px 0;
+}
+
+.prose a {
+  color: var(--portal-primary, var(--accent));
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--portal-primary, var(--accent)) 35%, transparent);
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--dur) var(--ease);
+}
+
+.prose a:hover {
+  text-decoration-color: currentColor;
+}
+
+.prose strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.prose ul,
+.prose ol {
+  margin: 14px 0;
+  padding-left: 1.35em;
+  display: grid;
+  gap: 7px;
+}
+
+.prose li::marker {
+  color: var(--faint);
+}
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: var(--surface-sunken);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 0.12em 0.38em;
+  color: var(--ink);
+}
+
+/* packages/render 输出标准 Markdown <pre><code> 代码块 */
+.prose pre {
+  margin: 20px 0;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  box-shadow: 0 12px 30px -20px rgba(0, 0, 0, 0.5);
+  color: var(--code-text);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.7;
+  tab-size: 2;
+}
+
+.prose pre code {
+  font-family: inherit;
+  font-size: inherit;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  color: inherit;
+}
+
+.prose blockquote {
+  margin: 20px 0;
+  padding: 2px 0 2px 18px;
+  border-left: 2px solid var(--portal-primary, var(--accent));
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.prose hr {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 34px 0;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  margin: 20px 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.prose th {
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--surface-sunken);
+  padding: 10px 13px;
+  border-bottom: 1px solid var(--line);
+}
+
+.prose td {
+  padding: 10px 13px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.prose tr:last-child td {
+  border-bottom: none;
+}
+
+.prose img {
+  max-width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  margin: 18px 0;
+}
+
+.prose .unavailable-link,
+.unavailable-link {
+  color: var(--faint);
+  border-bottom: 1px dashed var(--line-strong);
+}

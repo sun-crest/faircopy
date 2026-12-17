@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>快速开始 · 云杉支付 API</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="assets/theme.js"></script>
+    <link rel="stylesheet" href="assets/styles.css" />
+    <link rel="stylesheet" href="assets/themes.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#portal-main">跳到正文</a>
+    <div class="portal">
+      <header class="portal-header">
+        <div class="portal-header-inner">
+          <button
+            class="btn btn-icon portal-menu-btn"
+            type="button"
+            data-portal-nav-toggle
+            aria-label="打开文档导航"
+          >
+            <svg class="icon"><use href="#i-menu" /></svg>
+          </button>
+          <a class="portal-brand" href="portal.html">
+            <span class="portal-logo">云</span>
+            <span class="portal-brand-name">云杉支付 API</span>
+          </a>
+          <nav class="portal-topnav" aria-label="主导航">
+            <a href="portal.html" class="active">指南</a>
+            <a href="portal-api.html">API 参考</a>
+          </nav>
+          <div class="portal-header-spacer"></div>
+          <div class="portal-header-actions">
+            <div class="version-wrap">
+              <button
+                class="version-btn"
+                type="button"
+                data-version-toggle
+                aria-controls="version-menu"
+                aria-expanded="false"
+              >
+                v2.1
+                <span class="latest">latest</span>
+                <svg class="icon icon-sm"><use href="#i-chevron-down" /></svg>
+              </button>
+              <div class="version-menu" id="version-menu" role="menu">
+                <div class="version-menu-label">选择版本</div>
+                <a class="version-option" href="portal.html" role="menuitem">
+                  <span class="v">v2.1</span>
+                  <span class="tag">latest</span>
+                  <span class="muted" style="font-size: 12px; margin-left: auto">当前</span>
+                  <svg class="icon icon-sm check"><use href="#i-check" /></svg>
+                </a>
+                <a class="version-option" href="portal.html" role="menuitem">
+                  <span class="v">v2.0</span>
+                  <span class="muted" style="font-size: 12px; margin-left: auto">2026-10-02</span>
+                </a>
+                <a class="version-option" href="portal.html" role="menuitem">
+                  <span class="v">v1.8</span>
+                  <span class="muted" style="font-size: 12px; margin-left: auto">2026-08-19</span>
+                </a>
+                <div class="version-menu-note">只列出已发布版本。每个版本的文档与 API 参考互相独立。</div>
+              </div>
+            </div>
+            <button
+              class="portal-search-trigger"
+              type="button"
+              data-open-portal-search
+              aria-label="搜索文档"
+            >
+              <svg class="icon icon-sm"><use href="#i-search" /></svg>
+              <span class="search-text">搜索文档</span>
+              <span class="kbd">⌘K</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="portal-layout">
+        <aside class="portal-sidebar" aria-label="文档导航">
+          <div class="portal-nav-section">
+            <div class="portal-nav-label">指南</div>
+            <nav class="portal-nav">
+              <a href="portal.html" class="active" aria-current="page">
+                <svg class="icon"><use href="#i-file" /></svg>
+                快速开始
+              </a>
+              <a href="portal.html">
+                <svg class="icon"><use href="#i-file" /></svg>
+                身份认证
+              </a>
+              <a href="portal.html">
+                <svg class="icon"><use href="#i-file" /></svg>
+                Webhook 签名校验
+              </a>
+              <a href="portal.html">
+                <svg class="icon"><use href="#i-file" /></svg>
+                错误码参考
+              </a>
+            </nav>
+          </div>
+          <div class="portal-nav-section">
+            <div class="portal-nav-label">API 参考</div>
+            <nav class="portal-nav">
+              <div class="portal-nav-group open">
+                <div class="portal-nav-group-head">
+                  <a href="portal-api.html">
+                    <svg class="icon"><use href="#i-braces" /></svg>
+                    支付 API
+                  </a>
+                  <button
+                    class="portal-nav-toggle"
+                    type="button"
+                    aria-label="收起或展开 支付 API"
+                    aria-expanded="true"
+                  >
+                    <svg class="icon"><use href="#i-chevron-right" /></svg>
+                  </button>
+                </div>
+                <div class="portal-nav-sub">
+                  <a href="portal-api.html#create-payment"><span class="m">POST</span>创建支付单</a>
+                  <a href="portal-api.html#get-payment"><span class="m">GET</span>查询支付单</a>
+                  <a href="portal-api.html#capture"><span class="m">POST</span>确认收款</a>
+                </div>
+              </div>
+              <div class="portal-nav-group">
+                <div class="portal-nav-group-head">
+                  <a href="portal-api.html#group-refunds">
+                    <svg class="icon"><use href="#i-braces" /></svg>
+                    退款 API
+                  </a>
+                  <button
+                    class="portal-nav-toggle"
+                    type="button"
+                    aria-label="收起或展开 退款 API"
+                    aria-expanded="false"
+                  >
+                    <svg class="icon"><use href="#i-chevron-right" /></svg>
+                  </button>
+                </div>
+                <div class="portal-nav-sub">
+                  <a href="portal-api.html#create-refund"><span class="m">POST</span>创建退款</a>
+                  <a href="portal-api.html#get-refund"><span class="m">GET</span>查询退款</a>
+                </div>
+              </div>
+            </nav>
+          </div>
+        </aside>
+        <div class="portal-sidebar-scrim"></div>
+
+        <main class="portal-main" id="portal-main">
+          <div class="portal-breadcrumb">
+            <a href="portal.html">指南</a>
+            <span class="sep">/</span>
+            <span>快速开始</span>
+          </div>
+          <article class="portal-article">
+            <h1 class="portal-title">快速开始</h1>
+            <p class="portal-lead">
+              在五分钟内完成第一笔支付：创建支付单、确认收款，并正确处理异步回调。
+            </p>
+            <div class="portal-meta">
+              <span class="tag">指南</span>
+              <span>更新于 2026-12-14</span>
+              <span class="sep">·</span>
+              <span>阅读约 5 分钟</span>
+              <span class="sep">·</span>
+              <span>版本 v2.1</span>
+            </div>
+
+            <div class="prose">
+              <p>
+                欢迎使用云杉支付 API。本指南将带你在<strong>五分钟内</strong>完成第一笔支付：创建支付单、确认收款，并处理异步回调。下面所有示例默认使用测试环境。
+              </p>
+
+              <div class="callout">
+                <svg class="icon"><use href="#i-info" /></svg>
+                <div>
+                  <strong>测试环境</strong>
+                  <p>
+                    测试环境的基础地址是 <code>https://api-sandbox.yunshan.dev</code>。测试密钥以
+                    <code>sk_test_</code> 开头，不会产生真实资金流转。
+                  </p>
+                </div>
+              </div>
+
+              <h2 id="preparation">准备工作</h2>
+              <p>开始之前，请确认你已经在控制台创建应用，并取得测试环境的 API Key：</p>
+              <ul>
+                <li><strong>应用 ID</strong>：<code>app_test_7f3a</code></li>
+                <li><strong>API Key</strong>：在「开发者 → 密钥」中创建，只显示一次</li>
+                <li><strong>回调地址</strong>：用于接收支付事件通知的 HTTPS 地址</li>
+              </ul>
+
+              <h2 id="create-payment">第一步：创建支付单</h2>
+              <p>
+                调用 <code>POST /v2/payments</code> 创建支付单。金额以<strong>分</strong>为单位，并使用
+                <code>Idempotency-Key</code> 防止重复下单。
+              </p>
+
+              <div class="code-block" data-code-tabs>
+                <div class="code-head">
+                  <div class="code-tabs" role="tablist" aria-label="示例语言">
+                    <button class="code-tab" type="button" role="tab" data-code-tab="curl" aria-selected="true">cURL</button>
+                    <button class="code-tab" type="button" role="tab" data-code-tab="node" aria-selected="false">Node.js</button>
+                    <button class="code-tab" type="button" role="tab" data-code-tab="python" aria-selected="false">Python</button>
+                  </div>
+                  <button class="copy-btn" type="button">
+                    <svg class="icon"><use href="#i-copy" /></svg>复制
+                  </button>
+                </div>
+                <div class="code-panel" data-code-panel="curl">
+                  <pre><code><span class="tok-f">curl</span> https://api-sandbox.yunshan.dev/v2/payments \
+  -H <span class="tok-s">"Authorization: Bearer sk_test_xxx"</span> \
+  -H <span class="tok-s">"Idempotency-Key: 8f1c2a-001"</span> \
+  -H <span class="tok-s">"Content-Type: application/json"</span> \
+  -d <span class="tok-s">'{
+    "amount": 12800,
+    "currency": "CNY",
+    "description": "年度会员"
+  }'</span></code></pre>
+                </div>
+                <div class="code-panel" data-code-panel="node" hidden>
+                  <pre><code><span class="tok-k">const</span> res = <span class="tok-k">await</span> <span class="tok-f">fetch</span>(<span class="tok-s">"https://api-sandbox.yunshan.dev/v2/payments"</span>, {
+  method: <span class="tok-s">"POST"</span>,
+  headers: {
+    Authorization: <span class="tok-s">`Bearer ${process.env.YUNSHAN_KEY}`</span>,
+    <span class="tok-s">"Idempotency-Key"</span>: <span class="tok-s">"8f1c2a-001"</span>,
+    <span class="tok-s">"Content-Type"</span>: <span class="tok-s">"application/json"</span>,
+  },
+  body: <span class="tok-f">JSON.stringify</span>({
+    amount: <span class="tok-n">12800</span>,
+    currency: <span class="tok-s">"CNY"</span>,
+    description: <span class="tok-s">"年度会员"</span>,
+  }),
+});
+
+<span class="tok-k">const</span> payment = <span class="tok-k">await</span> res.<span class="tok-f">json</span>();</code></pre>
+                </div>
+                <div class="code-panel" data-code-panel="python" hidden>
+                  <pre><code><span class="tok-k">import</span> os, requests
+
+res = requests.<span class="tok-f">post</span>(
+    <span class="tok-s">"https://api-sandbox.yunshan.dev/v2/payments"</span>,
+    headers={
+        <span class="tok-s">"Authorization"</span>: <span class="tok-s">f"Bearer {os.environ['YUNSHAN_KEY']}"</span>,
+        <span class="tok-s">"Idempotency-Key"</span>: <span class="tok-s">"8f1c2a-001"</span>,
+    },
+    json={<span class="tok-s">"amount"</span>: <span class="tok-n">12800</span>, <span class="tok-s">"currency"</span>: <span class="tok-s">"CNY"</span>},
+)
+payment = res.<span class="tok-f">json</span>()</code></pre>
+                </div>
+              </div>
+
+              <p>接口会返回支付单对象，其中 <code>client_secret</code> 用于唤起收银台：</p>
+
+              <div class="code-block">
+                <div class="code-head">
+                  <span class="code-lang">JSON · 响应</span>
+                  <button class="copy-btn" type="button">
+                    <svg class="icon"><use href="#i-copy" /></svg>复制
+                  </button>
+                </div>
+                <pre><code>{
+  <span class="tok-f">"id"</span>: <span class="tok-s">"pay_8f1c2a9d"</span>,
+  <span class="tok-f">"status"</span>: <span class="tok-s">"pending"</span>,
+  <span class="tok-f">"amount"</span>: <span class="tok-n">12800</span>,
+  <span class="tok-f">"currency"</span>: <span class="tok-s">"CNY"</span>,
+  <span class="tok-f">"client_secret"</span>: <span class="tok-s">"cs_live_9a2f..."</span>
+}</code></pre>
+              </div>
+
+              <h2 id="confirm">第二步：确认收款</h2>
+              <p>
+                用户完成支付后，你可以通过 <code>GET /v2/payments/{payment_id}</code> 查询最新状态，或在手动捕获模式下确认收款。支付单的主要状态如下：
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>状态</th>
+                    <th>说明</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>pending</code></td>
+                    <td>等待用户付款</td>
+                  </tr>
+                  <tr>
+                    <td><code>succeeded</code></td>
+                    <td>收款成功，可以发起退款</td>
+                  </tr>
+                  <tr>
+                    <td><code>failed</code></td>
+                    <td>支付失败，可重新创建支付单</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="callout warn">
+                <svg class="icon"><use href="#i-alert" /></svg>
+                <div>
+                  <strong>幂等提醒</strong>
+                  <p>
+                    同一笔订单重试时请复用同一个 <code>Idempotency-Key</code>，避免创建重复的支付单。
+                  </p>
+                </div>
+              </div>
+
+              <h2 id="webhook">第三步：处理回调</h2>
+              <p>
+                在「开发者 → Webhook」中配置回调地址后，支付状态变化会以事件形式推送。请务必校验签名，并验证时间戳避免重放，详见
+                <a href="portal.html">Webhook 签名校验</a>。
+              </p>
+
+              <div class="callout">
+                <svg class="icon"><use href="#i-info" /></svg>
+                <div>
+                  <strong>安全提示</strong>
+                  <p>
+                    不要在客户端代码中保存 API Key。所有请求都应从你的服务端发起，回调地址使用 HTTPS。
+                  </p>
+                </div>
+              </div>
+
+              <h2 id="next">下一步</h2>
+              <ul>
+                <li><a href="portal.html">身份认证</a>：了解测试与生产密钥的差异</li>
+                <li><a href="portal.html">Webhook 签名校验</a>：使用 HMAC-SHA256 验证回调</li>
+                <li><a href="portal-api.html">支付 API 参考</a>：查看完整参数与错误码</li>
+              </ul>
+            </div>
+
+            <nav class="pager" aria-label="文档翻页">
+              <span></span>
+              <a class="next" href="portal.html">
+                <span class="dir">下一篇 <svg class="icon icon-sm"><use href="#i-arrow-right" /></svg></span>
+                <span class="name">身份认证</span>
+              </a>
+            </nav>
+          </article>
+        </main>
+
+        <aside class="portal-toc" aria-label="本页目录">
+          <div class="toc-title">本页目录</div>
+          <nav class="toc-list">
+            <a href="#preparation">准备工作</a>
+            <a href="#create-payment">第一步：创建支付单</a>
+            <a href="#confirm">第二步：确认收款</a>
+            <a href="#webhook">第三步：处理回调</a>
+            <a href="#next">下一步</a>
+          </nav>
+        </aside>
+      </div>
+
+      <footer class="portal-footer">
+        <div class="left">
+          <span class="brand-dot">云</span>
+          <span>© 2026 云杉科技 · 云杉支付 API 文档</span>
+        </div>
+        <div style="display: flex; gap: 16px; flex-wrap: wrap">
+          <span>版本 v2.1</span>
+          <span>由 <a href="index.html" class="link">Faircopy</a> 提供文档托管</span>
+        </div>
+      </footer>
+    </div>
+
+    <!-- 搜索 -->
+    <dialog id="search-dialog" class="search-dialog" aria-labelledby="search-title">
+      <div class="dialog-card">
+        <h2 id="search-title" class="sr-only">搜索当前版本文档</h2>
+        <div class="search-dialog-body">
+          <div class="search-input-row">
+            <svg class="icon"><use href="#i-search" /></svg>
+            <input
+              type="text"
+              data-search-input
+              placeholder="搜索页面正文或 API 操作…"
+              aria-label="搜索当前版本文档"
+              autocomplete="off"
+            />
+            <span class="kbd">Esc</span>
+          </div>
+          <div class="search-scope">
+            <svg class="icon icon-sm"><use href="#i-layers" /></svg>
+            <span data-search-count>仅在当前版本（v2.1）的已发布公开内容中搜索</span>
+          </div>
+          <div class="search-results" data-search-results role="listbox"></div>
+          <div class="search-foot">
+            <span class="hint"><span class="kbd">↑</span><span class="kbd">↓</span> 选择</span>
+            <span class="hint"><span class="kbd">↵</span> 打开</span>
+            <span class="hint"><span class="kbd">Esc</span> 关闭</span>
+            <span class="hint right">范围：云杉支付 API · v2.1</span>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <script type="application/json" id="portal-search-data">
+      [
+        { "type": "page", "title": "快速开始", "badge": "指南", "sub": "更新于 2026-12-14 · 5 分钟阅读", "href": "portal.html", "keywords": "支付 五分钟 创建支付单 确认收款 回调 测试环境 幂等" },
+        { "type": "page", "title": "身份认证", "badge": "指南", "sub": "API Key · 测试与生产环境", "href": "portal.html", "keywords": "api key 密钥 认证 bearer 签名" },
+        { "type": "page", "title": "Webhook 签名校验", "badge": "指南", "sub": "HMAC-SHA256 · 事件推送", "href": "portal.html", "keywords": "webhook 回调 签名 事件 重放 支付" },
+        { "type": "page", "title": "错误码参考", "badge": "指南", "sub": "常见错误与处理建议", "href": "portal.html", "keywords": "错误 错误码 异常 失败 支付" },
+        { "type": "operation", "method": "POST", "path": "/v2/payments", "title": "创建支付单", "sub": "支付 API", "href": "portal-api.html#create-payment", "keywords": "支付 创建 下单 幂等" },
+        { "type": "operation", "method": "GET", "path": "/v2/payments/{payment_id}", "title": "查询支付单", "sub": "支付 API", "href": "portal-api.html#get-payment", "keywords": "支付 查询 状态" },
+        { "type": "operation", "method": "POST", "path": "/v2/payments/{payment_id}/capture", "title": "确认收款", "sub": "支付 API", "href": "portal-api.html#capture", "keywords": "支付 收款 捕获 capture" },
+        { "type": "operation", "method": "POST", "path": "/v2/refunds", "title": "创建退款", "sub": "退款 API", "href": "portal-api.html#create-refund", "keywords": "退款 支付 金额" },
+        { "type": "operation", "method": "GET", "path": "/v2/refunds/{refund_id}", "title": "查询退款", "sub": "退款 API", "href": "portal-api.html#get-refund", "keywords": "退款 查询 状态" }
+      ]
+    </script>
+
+    <script src="assets/prototype.js"></script>
+    <script>
+      (function () {
+        // 目录 scrollspy
+        const links = Array.from(document.querySelectorAll(".toc-list a"));
+        const targets = links
+          .map((a) => document.querySelector(a.getAttribute("href")))
+          .filter(Boolean);
+        function setActive(id) {
+          links.forEach((a) =>
+            a.classList.toggle("active", a.getAttribute("href") === "#" + id)
+          );
+        }
+        if ("IntersectionObserver" in window && targets.length) {
+          const obs = new IntersectionObserver(
+            (entries) => {
+              const visible = entries.filter((e) => e.isIntersecting);
+              if (visible.length) setActive(visible[0].target.id);
+            },
+            { rootMargin: "-90px 0px -70% 0px", threshold: 0 }
+          );
+          targets.forEach((t) => obs.observe(t));
+        }
+        links.forEach((a) => a.addEventListener("click", () => setActive(a.getAttribute("href").slice(1))));
+      })();
+    </script>
+  </body>
+</html>

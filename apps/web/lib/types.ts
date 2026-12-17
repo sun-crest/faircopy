@@ -45,6 +45,7 @@ export type VersionState = {
   id: string;
   label: string;
   published: boolean;
+  publishedAt: string | null;
   latest: boolean;
 };
 
@@ -174,6 +175,7 @@ export type SpecSummary = {
   specId: string;
   label: string;
   operationCount: number;
+  updatedAt: string;
 };
 
 export type PortalOperation = SpecOperation & {

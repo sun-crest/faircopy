@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>项目 · Faircopy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="assets/theme.js"></script>
+    <link rel="stylesheet" href="assets/styles.css" />
+    <link rel="stylesheet" href="assets/themes.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <div class="app">
+      <aside class="sidebar" aria-label="工作区导航">
+        <div class="sidebar-brand">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="9" class="bm-bg" />
+            <path
+              d="M10 8.5h8.2L22 12.2V23a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 9 23V10a1.5 1.5 0 0 1 1-1.5Z"
+              class="bm-paper"
+            />
+            <path d="M18 8.5v4h4" class="bm-fold" />
+            <path
+              d="M12.5 16h6M12.5 19h4"
+              class="bm-line"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              fill="none"
+            />
+          </svg>
+          <span class="brand-word">Fair<em>copy</em></span>
+        </div>
+
+        <button class="org-switch" type="button" title="切换组织（原型）">
+          <span class="org-avatar">云</span>
+          <span class="org-switch-text">
+            <span class="org-switch-name">云杉科技</span>
+            <span class="org-switch-role">拥有者 · 2 个组织</span>
+          </span>
+          <svg class="icon icon-sm"><use href="#i-chevron-down" /></svg>
+        </button>
+
+        <div class="side-section">
+          <div class="side-label">工作区</div>
+          <nav class="side-nav" aria-label="组织">
+            <a class="side-link active" href="index.html" aria-current="page">
+              <svg class="icon"><use href="#i-grid" /></svg>
+              项目
+              <span class="count">3</span>
+            </a>
+            <a class="side-link" href="#members">
+              <svg class="icon"><use href="#i-users" /></svg>
+              成员
+              <span class="count">5</span>
+            </a>
+            <a class="side-link" href="audit.html">
+              <svg class="icon"><use href="#i-audit" /></svg>
+              审计日志
+            </a>
+          </nav>
+        </div>
+
+        <div class="side-section">
+          <div class="side-label">项目</div>
+          <div class="side-projects">
+            <a class="side-project" href="project.html">
+              <span class="pdot" style="background: #2e8b6b"></span>
+              云杉支付 API
+              <span class="tag">v2.1</span>
+            </a>
+            <a class="side-project" href="project.html">
+              <span class="pdot" style="background: #5c7bf0"></span>
+              订阅计费 API
+              <span class="tag">v1.4</span>
+            </a>
+            <a class="side-project" href="project.html">
+              <span class="pdot" style="background: #c08a4a"></span>
+              开放平台指南
+              <span class="tag">草稿</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="sidebar-foot">
+          <div class="user-card">
+            <span class="avatar avatar-sm av-terra">林</span>
+            <span class="user-card-text">
+              <span class="user-card-name">林知远</span>
+              <span class="user-card-mail">zhiyuan@yunshan.dev</span>
+            </span>
+          </div>
+          <a class="btn btn-icon" href="auth.html" aria-label="退出登录" title="退出登录">
+            <svg class="icon"><use href="#i-logout" /></svg>
+          </a>
+        </div>
+      </aside>
+      <div class="sidebar-scrim" data-sidebar-close></div>
+
+      <div class="app-main">
+        <header class="topbar">
+          <button
+            class="btn btn-icon menu-btn"
+            type="button"
+            data-sidebar-toggle
+            aria-label="打开导航"
+          >
+            <svg class="icon"><use href="#i-menu" /></svg>
+          </button>
+          <nav class="breadcrumbs" aria-label="面包屑">
+            <a href="index.html">云杉科技</a>
+            <span class="sep">/</span>
+            <span class="current">项目</span>
+          </nav>
+          <div class="topbar-spacer"></div>
+          <button class="topbar-search" type="button" data-open-quick-search>
+            <svg class="icon icon-sm"><use href="#i-search" /></svg>
+            <span class="label">搜索项目、成员…</span>
+            <span class="kbd">⌘K</span>
+          </button>
+          <a class="topbar-link" href="portal.html">
+            <svg class="icon icon-sm"><use href="#i-globe" /></svg>
+            门户
+          </a>
+        </header>
+
+        <main class="page" id="main">
+          <div class="page-head">
+            <div class="page-head-main">
+              <div class="eyebrow">
+                <svg class="icon icon-sm"><use href="#i-home" /></svg>
+                工作区
+              </div>
+              <h1 class="page-title">项目</h1>
+              <p class="page-sub">
+                云杉科技有 3 个项目、5 位成员。选择项目继续编辑与发布，或新建一个公开文档门户。
+              </p>
+            </div>
+            <div class="page-actions">
+              <button
+                class="btn btn-primary"
+                type="button"
+                data-open-dialog="create-project-dialog"
+              >
+                <svg class="icon icon-sm"><use href="#i-plus" /></svg>
+                新建项目
+              </button>
+            </div>
+          </div>
+
+          <section aria-label="项目列表">
+            <div class="project-grid" id="project-grid">
+              <a class="project-card" href="project.html">
+                <span class="badge badge-role">项目管理员</span>
+                <div class="project-card-top">
+                  <span class="project-mark" style="--mark: #135c46">云</span>
+                  <div>
+                    <div class="project-name">云杉支付 API</div>
+                    <p class="project-desc">
+                      支付、退款与对账 API 的公开文档与接入指南。
+                    </p>
+                  </div>
+                </div>
+                <div>
+                  <span class="project-host">
+                    <svg class="icon icon-sm"><use href="#i-globe" /></svg>
+                    pay.faircopy.app
+                  </span>
+                </div>
+                <div class="project-card-foot">
+                  <span class="group">
+                    <span class="badge badge-latest">latest v2.1</span>
+                    <span class="dot-live">门户已上线</span>
+                  </span>
+                  <span class="project-arrow">
+                    <svg class="icon icon-sm"><use href="#i-arrow-right" /></svg>
+                  </span>
+                </div>
+              </a>
+
+              <a class="project-card" href="project.html">
+                <span class="badge badge-role">编辑者</span>
+                <div class="project-card-top">
+                  <span class="project-mark" style="--mark: #2b4ed9">订</span>
+                  <div>
+                    <div class="project-name">订阅计费 API</div>
+                    <p class="project-desc">
+                      订阅计划、用量计费与发票 API 参考。
+                    </p>
+                  </div>
+                </div>
+                <div>
+                  <span class="project-host">
+                    <svg class="icon icon-sm"><use href="#i-globe" /></svg>
+                    billing.faircopy.app
+                  </span>
+                </div>
+                <div class="project-card-foot">
+                  <span class="group">
+                    <span class="badge badge-latest">latest v1.4</span>
+                    <span class="dot-live">门户已上线</span>
+                  </span>
+                  <span class="project-arrow">
+                    <svg class="icon icon-sm"><use href="#i-arrow-right" /></svg>
+                  </span>
+                </div>
+              </a>
+
+              <a class="project-card" href="project.html">
+                <span class="badge badge-role">项目管理员</span>
+                <div class="project-card-top">
+                  <span class="project-mark" style="--mark: #8a5a2b">开</span>
+                  <div>
+                    <div class="project-name">开放平台指南</div>
+                    <p class="project-desc">
+                      面向合作伙伴的接入规范与最佳实践。
+                    </p>
+                  </div>
+                </div>
+                <div>
+                  <span class="project-host">
+                    <svg class="icon icon-sm"><use href="#i-globe" /></svg>
+                    guides.faircopy.app
+                  </span>
+                </div>
+                <div class="project-card-foot">
+                  <span class="group">
+                    <span class="badge badge-draft">尚未发布</span>
+                    <span class="muted">未指定 latest</span>
+                  </span>
+                  <span class="project-arrow">
+                    <svg class="icon icon-sm"><use href="#i-arrow-right" /></svg>
+                  </span>
+                </div>
+              </a>
+            </div>
+          </section>
+
+          <section class="section" id="members" aria-labelledby="members-title">
+            <div class="section-head">
+              <div>
+                <h2 class="section-title" id="members-title">
+                  成员
+                  <span class="count">5</span>
+                </h2>
+                <p class="section-sub">
+                  组织成员默认是内部读者；项目里的写权限与发布权限单独设置。
+                </p>
+              </div>
+              <a class="btn btn-sm" href="audit.html">
+                <svg class="icon icon-sm"><use href="#i-history" /></svg>
+                查看审计日志
+              </a>
+            </div>
+
+            <div class="split-side">
+              <div class="card card-flush">
+                <div class="table-wrap">
+                  <table class="table">
+                    <thead>
+                      <tr>
+                        <th>成员</th>
+                        <th>组织角色</th>
+                        <th style="text-align: right">操作</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>
+                          <div class="member-cell">
+                            <span class="avatar av-terra">林</span>
+                            <div>
+                              <div class="member-name">
+                                林知远 <span class="you-tag">你</span>
+                              </div>
+                              <div class="member-mail">zhiyuan@yunshan.dev</div>
+                            </div>
+                          </div>
+                        </td>
+                        <td><span class="badge badge-role">拥有者</span></td>
+                        <td>
+                          <div class="row-actions">
+                            <span class="muted" style="font-size: 12.5px"
+                              >可转让所有权</span
+                            >
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <div class="member-cell">
+                            <span class="avatar av-spruce">周</span>
+                            <div>
+                              <div class="member-name">周若溪</div>
+                              <div class="member-mail">ruoxi@yunshan.dev</div>
+                            </div>
+                          </div>
+                        </td>
+                        <td><span class="badge badge-role">组织管理员</span></td>
+                        <td>
+                          <div class="row-actions">
+                            <button
+                              class="btn btn-ghost btn-sm"
+                              type="button"
+                              data-demo-action="确定把所有权转让给周若溪？你将成为组织管理员。"
+                            >
+                              转让所有权
+                            </button>
+                            <button
+                              class="btn btn-ghost btn-sm"
+                              type="button"
+                              style="color: var(--red)"
+                              data-demo-action="确定移除周若溪？对方会立刻离开这个组织。"
+                            >
+                              移除
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <div class="member-cell">
+                            <span class="avatar av-blue">陈</span>
+                            <div>
+                              <div class="member-name">陈牧</div>
+                              <div class="member-mail">mu@yunshan.dev</div>
+                            </div>
+                          </div>
+                        </td>
+                        <td><span class="badge badge-role">组织管理员</span></td>
+                        <td>
+                          <div class="row-actions">
+                            <button
+                              class="btn btn-ghost btn-sm"
+                              type="button"
+                              data-demo-action="确定把所有权转让给陈牧？你将成为组织管理员。"
+                            >
+                              转让所有权
+                            </button>
+                            <button
+                              class="btn btn-ghost btn-sm"
+                              type="button"
+                              style="color: var(--red)"
+                              data-demo-action="确定移除陈牧？对方会立刻离开这个组织。"
+                            >
+                              移除
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <div class="member-cell">
+                            <span class="avatar av-plum">苏</span>
+                            <div>
+                              <div class="member-name">苏晚</div>
+                              <div class="member-mail">wan@yunshan.dev</div>
+                            </div>
+                          </div>
+                        </td>
+                        <td><span class="badge badge-role">内部读者</span></td>
+                        <td>
+                          <div class="row-actions">
+                            <button
+                              class="btn btn-ghost btn-sm"
+                              type="button"
+                              style="color: var(--red)"
+                              data-demo-action="确定移除苏晚？对方会立刻离开这个组织。"
+                            >
+                              移除
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <div class="member-cell">
+                            <span class="avatar av-amber">沈</span>
+                            <div>
+                              <div class="member-name">沈一舟</div>
+                              <div class="member-mail">yizhou@yunshan.dev</div>
+                            </div>
+                          </div>
+                        </td>
+                        <td><span class="badge badge-role">组织管理员</span></td>
+                        <td>
+                          <div class="row-actions">
+                            <button
+                              class="btn btn-ghost btn-sm"
+                              type="button"
+                              data-demo-action="确定把所有权转让给沈一舟？你将成为组织管理员。"
+                            >
+                              转让所有权
+                            </button>
+                            <button
+                              class="btn btn-ghost btn-sm"
+                              type="button"
+                              style="color: var(--red)"
+                              data-demo-action="确定移除沈一舟？对方会立刻离开这个组织。"
+                            >
+                              移除
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="card card-pad invite-card">
+                <h3 style="font-size: 15.5px; font-weight: 600">邀请成员</h3>
+                <p class="muted" style="font-size: 13px; margin-top: 4px">
+                  已有账号的成员会直接加入；否则会生成注册链接，注册后加入组织。
+                </p>
+                <form id="invite-form" style="display: grid; gap: 12px; margin-top: 16px">
+                  <div class="field">
+                    <label class="field-label" for="invite-email"
+                      >邮箱地址 <span class="req">*</span></label
+                    >
+                    <input
+                      class="input"
+                      id="invite-email"
+                      type="email"
+                      placeholder="teammate@example.com"
+                      required
+                    />
+                  </div>
+                  <button class="btn btn-dark btn-block" type="submit">
+                    <svg class="icon icon-sm"><use href="#i-mail" /></svg>
+                    发出邀请
+                  </button>
+                </form>
+                <div id="invite-result" hidden style="margin-top: 14px">
+                  <div class="banner banner-info" style="font-size: 12.5px">
+                    <svg class="icon icon-sm"><use href="#i-link" /></svg>
+                    <div class="grow">
+                      <strong>注册链接已生成</strong>
+                      <div
+                        class="mono"
+                        style="margin-top: 5px; overflow-wrap: anywhere"
+                        id="invite-link"
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+                <p class="field-hint" style="margin-top: 12px">
+                  被邀请人默认是内部读者。需要写权限时，在项目的成员页设为编辑者。
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <p class="muted" style="margin-top: 40px; font-size: 12px">
+            Faircopy Workspace · 原型演示，所有数据均为示例。
+          </p>
+        </main>
+      </div>
+    </div>
+
+    <!-- 新建项目 -->
+    <dialog id="create-project-dialog" aria-labelledby="create-project-title">
+      <form class="dialog-card" id="create-project-form">
+        <div class="dialog-head">
+          <div>
+            <h2 id="create-project-title">新建项目</h2>
+            <p class="sub">
+              项目创建后会获得一个独立子域名，公开门户将在这里提供已发布内容。
+            </p>
+          </div>
+          <button
+            class="dialog-close"
+            type="button"
+            data-close-dialog
+            aria-label="关闭"
+          >
+            <svg class="icon"><use href="#i-x" /></svg>
+          </button>
+        </div>
+        <div class="dialog-body">
+          <div class="field">
+            <label class="field-label" for="project-name-input"
+              >项目名称 <span class="req">*</span></label
+            >
+            <input
+              class="input"
+              id="project-name-input"
+              name="name"
+              type="text"
+              placeholder="例如：云杉支付 API"
+              required
+            />
+          </div>
+          <div class="field">
+            <label class="field-label" for="project-host-input"
+              >主机标签 <span class="req">*</span></label
+            >
+            <div class="input-affix">
+              <span class="affix">https://</span>
+              <input
+                class="input"
+                id="project-host-input"
+                name="hostLabel"
+                type="text"
+                placeholder="pay"
+                pattern="[A-Za-z0-9-]+"
+                required
+                style="border-radius: 0"
+              />
+              <span
+                class="affix"
+                style="border-left: none; border-right: 1px solid var(--line-strong); border-radius: 0 var(--radius-sm) var(--radius-sm) 0"
+                >.faircopy.app</span
+              >
+            </div>
+            <span class="field-hint"
+              >只能包含字母、数字与连字符。主机标签创建后不能修改。</span
+            >
+          </div>
+          <div class="banner" style="background: var(--surface-sunken)">
+            <svg class="icon icon-sm" style="color: var(--muted); margin-top: 2px">
+              <use href="#i-info" />
+            </svg>
+            <div class="grow">
+              创建后你将成为项目管理员。接下来可以创建版本、导入 OpenAPI
+              规格，并配置门户外观。
+            </div>
+          </div>
+        </div>
+        <div class="dialog-foot">
+          <button class="btn" type="button" data-close-dialog>取消</button>
+          <button class="btn btn-primary" type="submit">创建项目</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- 快搜 -->
+    <dialog id="quick-search-dialog" aria-labelledby="quick-search-label">
+      <div class="dialog-card search-dialog" style="width: min(560px, calc(100vw - 32px))">
+        <div class="dialog-head" style="padding-bottom: 14px">
+          <h2 id="quick-search-label" class="sr-only">快速搜索</h2>
+          <div class="search-input-row" style="flex: 1; padding: 0; border: none">
+            <svg class="icon"><use href="#i-search" /></svg>
+            <input
+              type="text"
+              placeholder="搜索项目、页面或成员…"
+              data-quick-input
+              aria-label="快速搜索"
+            />
+            <span class="kbd">Esc</span>
+          </div>
+        </div>
+        <div class="quick-links" style="border-top: 1px solid var(--line)">
+          <a class="quick-link" href="project.html" data-quick-link>
+            <span class="ql-icon" style="color: #135c46"><svg class="icon"><use href="#i-grid" /></svg></span>
+            <span class="ql-main">
+              <span class="ql-title">云杉支付 API</span>
+              <span class="ql-sub">项目 · 支付、退款与对账 API 文档 · latest v2.1</span>
+            </span>
+            <svg class="icon icon-sm"><use href="#i-chevron-right" /></svg>
+          </a>
+          <a class="quick-link" href="project.html" data-quick-link>
+            <span class="ql-icon" style="color: #2b4ed9"><svg class="icon"><use href="#i-grid" /></svg></span>
+            <span class="ql-main">
+              <span class="ql-title">订阅计费 API</span>
+              <span class="ql-sub">项目 · 订阅计划、用量计费与发票 API · latest v1.4</span>
+            </span>
+            <svg class="icon icon-sm"><use href="#i-chevron-right" /></svg>
+          </a>
+          <a class="quick-link" href="version.html" data-quick-link>
+            <span class="ql-icon"><svg class="icon"><use href="#i-layers" /></svg></span>
+            <span class="ql-main">
+              <span class="ql-title">云杉支付 API · v2.1</span>
+              <span class="ql-sub">版本工作区 · 4 个页面 · 2 个 API 分组</span>
+            </span>
+            <svg class="icon icon-sm"><use href="#i-chevron-right" /></svg>
+          </a>
+          <a class="quick-link" href="editor.html" data-quick-link>
+            <span class="ql-icon"><svg class="icon"><use href="#i-file" /></svg></span>
+            <span class="ql-main">
+              <span class="ql-title">快速开始</span>
+              <span class="ql-sub">页面草稿 · 云杉支付 API / v2.1</span>
+            </span>
+            <svg class="icon icon-sm"><use href="#i-chevron-right" /></svg>
+          </a>
+          <a class="quick-link" href="portal.html" data-quick-link>
+            <span class="ql-icon"><svg class="icon"><use href="#i-globe" /></svg></span>
+            <span class="ql-main">
+              <span class="ql-title">公开门户预览</span>
+              <span class="ql-sub">pay.faircopy.app · v2.1</span>
+            </span>
+            <svg class="icon icon-sm"><use href="#i-chevron-right" /></svg>
+          </a>
+          <a class="quick-link" href="audit.html" data-quick-link>
+            <span class="ql-icon"><svg class="icon"><use href="#i-history" /></svg></span>
+            <span class="ql-main">
+              <span class="ql-title">审计日志</span>
+              <span class="ql-sub">成员、发布、导入与下线记录</span>
+            </span>
+            <svg class="icon icon-sm"><use href="#i-chevron-right" /></svg>
+          </a>
+        </div>
+        <div class="search-foot">
+          <span class="hint"><span class="kbd">↑</span><span class="kbd">↓</span> 选择</span>
+          <span class="hint"><span class="kbd">↵</span> 打开</span>
+          <span class="hint right"><span class="kbd">Esc</span> 关闭</span>
+        </div>
+      </div>
+    </dialog>
+
+    <div class="toast-region" aria-live="polite"></div>
+    <script src="assets/prototype.js"></script>
+    <script>
+      (function () {
+        // 演示操作：成员管理提示
+        document.querySelectorAll("[data-demo-action]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            window.fcToast("原型演示：" + btn.getAttribute("data-demo-action"), {
+              warn: true,
+            });
+          });
+        });
+
+        // 新建项目 -> 追加卡片
+        const form = document.getElementById("create-project-form");
+        const grid = document.getElementById("project-grid");
+        let count = 3;
+        form.addEventListener("submit", (event) => {
+          event.preventDefault();
+          const name = form.querySelector('[name="name"]').value.trim();
+          const host = form.querySelector('[name="hostLabel"]').value.trim();
+          if (!name || !host) return;
+          count += 1;
+          const colors = ["#135c46", "#2b4ed9", "#8a5a2b", "#7a3b63"];
+          const color = colors[count % colors.length];
+          const card = document.createElement("a");
+          card.className = "project-card";
+          card.href = "project.html";
+          card.innerHTML = `
+            <span class="badge badge-role">项目管理员</span>
+            <div class="project-card-top">
+              <span class="project-mark" style="--mark: ${color}">${window.fcEscapeHtml(
+                name.slice(0, 1),
+              )}</span>
+              <div>
+                <div class="project-name">${window.fcEscapeHtml(name)}</div>
+                <p class="project-desc">还没有内容。先创建一个版本并导入 OpenAPI 规格。</p>
+              </div>
+            </div>
+            <div>
+              <span class="project-host">
+                <svg class="icon icon-sm"><use href="#i-globe" /></svg>
+                ${window.fcEscapeHtml(host)}.faircopy.app
+              </span>
+            </div>
+            <div class="project-card-foot">
+              <span class="group">
+                <span class="badge badge-draft">尚未发布</span>
+                <span class="muted">未指定 latest</span>
+              </span>
+              <span class="project-arrow">
+                <svg class="icon icon-sm"><use href="#i-arrow-right" /></svg>
+              </span>
+            </div>`;
+          grid.appendChild(card);
+          document
+            .getElementById("create-project-dialog")
+            .close();
+          form.reset();
+          window.fcToast(`项目「${name}」已创建 · ${host}.faircopy.app`);
+          card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+
+        // 邀请成员
+        const inviteForm = document.getElementById("invite-form");
+        inviteForm.addEventListener("submit", (event) => {
+          event.preventDefault();
+          const input = document.getElementById("invite-email");
+          const email = input.value.trim();
+          const result = document.getElementById("invite-result");
+          const link = document.getElementById("invite-link");
+          link.textContent = `https://app.faircopy.dev/?invitation=${btoa(
+            email,
+          )
+            .replace(/=/g, "")
+            .slice(0, 12)}`;
+          result.hidden = false;
+          input.value = "";
+          window.fcToast(`邀请已发出 · ${email}`);
+        });
+      })();
+    </script>
+  </body>
+</html>

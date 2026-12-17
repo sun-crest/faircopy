@@ -7,6 +7,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import jakarta.servlet.http.Cookie;
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
@@ -25,6 +26,8 @@ import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 import org.testcontainers.utility.DockerImageName;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 
 /** OpenAPI 导入：整次拒绝、只改该规格草稿、分组按导航策略生成、发布冻结副本、跨组织拒绝。 */
 @SpringBootTest
@@ -48,6 +51,8 @@ class SpecImportTest {
 
   @Autowired MockMvc mvc;
   @Autowired JdbcTemplate jdbc;
+
+  private static final ObjectMapper JSON = new ObjectMapper();
 
   private static final String PETS =
       """
@@ -791,6 +796,40 @@ class SpecImportTest {
   }
 
   @Test
+  void specsListExposesUpdatedAtAndReimportRefreshesIt() throws Exception {
+    String cookie = register("Zed", "Org Z");
+    String project = createProject(cookie, "Updated", "specs-updated");
+    String version = createVersion(cookie, project, "v1");
+    String specId = json(importSpec(cookie, project, version, PETS, null), "specId");
+
+    JsonNode listed = listSpecs(cookie, project, version);
+    assertThat(listed).hasSize(1);
+    String initialUpdatedAt = listed.get(0).path("updatedAt").asString();
+    assertThat(initialUpdatedAt).isNotBlank();
+    OffsetDateTime storedInitial =
+        jdbc.queryForObject(
+            "select updated_at from spec where id = ?", OffsetDateTime.class, uuid(specId));
+    assertThat(OffsetDateTime.parse(initialUpdatedAt).toInstant())
+        .isEqualTo(storedInitial.toInstant());
+
+    OffsetDateTime earlier = OffsetDateTime.parse("2024-01-01T00:00:00Z");
+    jdbc.update("update spec set updated_at = ? where id = ?", earlier, uuid(specId));
+    importSpec(cookie, project, version, PETS_V2, specId);
+
+    JsonNode refreshed = listSpecs(cookie, project, version);
+    assertThat(refreshed).hasSize(1);
+    String updatedAt = refreshed.get(0).path("updatedAt").asString();
+    assertThat(updatedAt).isNotBlank();
+    OffsetDateTime stored =
+        jdbc.queryForObject(
+            "select updated_at from spec where id = ?", OffsetDateTime.class, uuid(specId));
+    assertThat(OffsetDateTime.parse(updatedAt).toInstant()).isEqualTo(stored.toInstant());
+    assertThat(OffsetDateTime.parse(updatedAt)).isAfter(earlier);
+    assertThat(refreshed.get(0).path("label").asString()).isEqualTo("Pets 2");
+    assertThat(refreshed.get(0).path("operationCount").asInt()).isEqualTo(2);
+  }
+
+  @Test
   void switchingNavPolicyLeavesDraftsAloneUntilTheNextImportReappliesIt() throws Exception {
     String cookie = register("Yan", "Org Y");
     String project = createProject(cookie, "Policy", "policy-co");
@@ -883,6 +922,18 @@ class SpecImportTest {
                         + (specId == null ? "null" : "\"" + specId + "\"")
                         + "}"))
         .andReturn();
+  }
+
+  private JsonNode listSpecs(String cookie, String project, String version) throws Exception {
+    return JSON.readTree(
+        mvc.perform(
+                get("/api/projects/" + project + "/versions/" + version + "/specs")
+                    .cookie(session(cookie))
+                    .header("Host", "localhost"))
+            .andExpect(status().isOk())
+            .andReturn()
+            .getResponse()
+            .getContentAsString());
   }
 
   private UUID groupNode(UUID orgId, UUID specId, String tag) {
