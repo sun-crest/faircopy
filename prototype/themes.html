@@ -1,0 +1,1454 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>配色方案 · Faircopy 原型</title>
+    <script src="assets/theme.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/styles.css" />
+    <link rel="stylesheet" href="assets/themes.css" />
+    <style>
+      .themes-body {
+        background: var(--paper);
+      }
+
+      .themes-top {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: color-mix(in srgb, var(--paper) 88%, transparent);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid color-mix(in srgb, var(--line-strong) 65%, transparent);
+      }
+
+      .themes-top-inner {
+        max-width: 1160px;
+        margin: 0 auto;
+        padding: 13px 28px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+
+      .themes-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .themes-brand .brand-mark {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+      }
+
+      .themes-brand .brand-word {
+        color: var(--ink);
+        font-size: 23px;
+      }
+
+      .themes-brand .brand-word em {
+        color: var(--accent);
+      }
+
+      .themes-crumb {
+        font-size: 12px;
+        color: var(--muted);
+        padding-left: 10px;
+        border-left: 1px solid var(--line-strong);
+      }
+
+      .themes-top-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .themes-current {
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+
+      .themes-current strong {
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      .themes-page {
+        max-width: 1160px;
+        margin: 0 auto;
+        padding: 38px 28px 70px;
+      }
+
+      .themes-intro h1 {
+        font-family: var(--font-serif);
+        font-weight: 500;
+        font-size: clamp(36px, 4.5vw, 52px);
+        line-height: 1.08;
+        letter-spacing: -0.02em;
+        margin: 6px 0 12px;
+        color: var(--ink);
+      }
+
+      .themes-intro p {
+        color: var(--muted);
+        font-size: 15.5px;
+        line-height: 1.7;
+        max-width: 68ch;
+      }
+
+      .themes-hint {
+        margin-top: 16px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12.5px;
+        color: var(--muted);
+        flex-wrap: wrap;
+      }
+
+      .theme-grid {
+        margin-top: 30px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+        align-items: start;
+      }
+
+      .theme-card {
+        min-width: 0;
+        background: var(--surface-raised);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        box-shadow: var(--shadow-xs);
+        transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+      }
+
+      .theme-card.is-current {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 1px var(--accent), var(--shadow-sm);
+      }
+
+      .theme-kicker {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+
+      .theme-name {
+        font-family: var(--font-serif);
+        font-weight: 500;
+        font-size: 30px;
+        line-height: 1.15;
+        letter-spacing: -0.01em;
+        color: var(--ink);
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .theme-name span {
+        font-size: 0.78em;
+        font-style: italic;
+        color: var(--muted);
+      }
+
+      .theme-desc {
+        margin-top: 8px;
+        color: var(--muted);
+        font-size: 13.5px;
+        line-height: 1.7;
+        max-width: 58ch;
+      }
+
+      .theme-palette {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+      }
+
+      .pc {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 28px;
+        padding: 0 9px 0 6px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--surface-sunken);
+        font-size: 11.5px;
+        color: var(--ink-soft);
+      }
+
+      .pc i {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        border: 1px solid rgba(0, 0, 0, 0.1);
+      }
+
+      .pc b {
+        font-weight: 550;
+      }
+
+      .pc code {
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        color: var(--muted);
+      }
+
+      .theme-stage {
+        border-radius: 15px;
+        overflow: hidden;
+        min-width: 0;
+        max-width: 100%;
+      }
+
+      .theme-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .theme-active-tag {
+        margin-left: auto;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--accent);
+      }
+
+      .theme-active-tag .icon {
+        width: 14px;
+        height: 14px;
+        stroke-width: 2.2;
+      }
+
+      /* ---------- 迷你双栏预览 ---------- */
+
+      .tp-window {
+        display: grid;
+        grid-template-columns: 1.08fr 0.92fr;
+        height: 272px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        overflow: hidden;
+        background: var(--surface-raised);
+        box-shadow: var(--shadow-sm);
+        font-size: 11px;
+        pointer-events: none;
+        user-select: none;
+      }
+
+      .tp-ws {
+        display: grid;
+        grid-template-columns: 126px minmax(0, 1fr);
+        background: var(--paper);
+        border-right: 1px solid var(--line);
+        min-width: 0;
+      }
+
+      .tp-side {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        padding: 11px 9px;
+        color: var(--panel-text);
+        background: radial-gradient(
+            130% 55% at 0% 0%,
+            var(--panel-glow),
+            transparent 58%
+          ),
+          var(--ink-panel);
+        min-width: 0;
+      }
+
+      .tp-brand {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 0 2px 2px;
+      }
+
+      .tp-brand .brand-mark {
+        width: 20px;
+        height: 20px;
+        border-radius: 6px;
+      }
+
+      .tp-brand .brand-word {
+        font-family: var(--font-serif);
+        font-size: 16px;
+        line-height: 1;
+        color: var(--panel-text);
+      }
+
+      .tp-brand .brand-word em {
+        font-style: normal;
+        color: var(--brand-word-accent);
+      }
+
+      .tp-org {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        padding: 5px 6px;
+        border: 1px solid var(--panel-line);
+        border-radius: 8px;
+        background: var(--panel-card-bg);
+        font-size: 9px;
+        line-height: 1.3;
+      }
+
+      .tp-org-av {
+        width: 18px;
+        height: 18px;
+        border-radius: 5px;
+        display: grid;
+        place-items: center;
+        background: var(--panel-badge-bg);
+        color: var(--panel-badge-fg);
+        font-family: var(--font-serif);
+        font-size: 10px;
+        flex-shrink: 0;
+      }
+
+      .tp-org b {
+        display: block;
+        font-weight: 550;
+        color: var(--panel-text);
+      }
+
+      .tp-org em,
+      .tp-user em {
+        display: block;
+        font-style: normal;
+        color: var(--panel-muted);
+        font-size: 8px;
+      }
+
+      .tp-nav {
+        display: grid;
+        gap: 2px;
+      }
+
+      .tp-nav span {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        padding: 5px 6px;
+        border-radius: 6px;
+        color: var(--panel-muted);
+        font-size: 9.5px;
+      }
+
+      .tp-nav .icon {
+        width: 10px;
+        height: 10px;
+        color: var(--panel-icon);
+      }
+
+      .tp-nav span.active {
+        background: var(--panel-active-bg);
+        color: var(--panel-active-fg);
+      }
+
+      .tp-nav span.active .icon {
+        color: var(--panel-active-icon);
+      }
+
+      .tp-side-project {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        padding: 0 6px;
+        color: var(--panel-sub);
+        font-size: 9px;
+        white-space: nowrap;
+        overflow: hidden;
+      }
+
+      .tp-side-project i {
+        width: 5px;
+        height: 5px;
+        border-radius: 2px;
+        background: var(--brand-word-accent);
+        flex-shrink: 0;
+      }
+
+      .tp-side-project em {
+        margin-left: auto;
+        font-style: normal;
+        font-family: var(--font-mono);
+        font-size: 8px;
+        color: var(--panel-tag);
+      }
+
+      .tp-user {
+        margin-top: auto;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        padding-top: 8px;
+        border-top: 1px solid var(--panel-line);
+        font-size: 9px;
+        line-height: 1.3;
+      }
+
+      .tp-user .avatar {
+        width: 20px;
+        height: 20px;
+        font-size: 9px;
+        border-color: var(--ink-panel);
+        box-shadow: none;
+      }
+
+      .tp-user b {
+        display: block;
+        font-weight: 550;
+        color: var(--panel-text);
+      }
+
+      .tp-main {
+        padding: 9px 11px;
+        min-width: 0;
+        overflow: hidden;
+      }
+
+      .tp-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        font-size: 8.5px;
+        color: var(--muted);
+        margin-bottom: 9px;
+      }
+
+      .tp-topbar i {
+        font-style: normal;
+        color: var(--line-strong);
+        margin: 0 2px;
+      }
+
+      .tp-search {
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+        padding: 2px 6px;
+        border: 1px solid var(--line);
+        border-radius: 5px;
+        background: var(--surface);
+        font-size: 8px;
+        color: var(--muted);
+      }
+
+      .tp-search .icon {
+        width: 8px;
+        height: 8px;
+      }
+
+      .tp-eyebrow {
+        font-size: 7.5px;
+        font-weight: 650;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+
+      .tp-h1 {
+        font-family: var(--font-serif);
+        font-weight: 500;
+        font-size: 23px;
+        line-height: 1.1;
+        margin: 2px 0 8px;
+        color: var(--ink);
+      }
+
+      .tp-card {
+        display: flex;
+        align-items: flex-start;
+        gap: 7px;
+        padding: 8px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--surface-raised);
+        box-shadow: var(--shadow-xs);
+      }
+
+      .tp-card .project-mark {
+        width: 26px;
+        height: 26px;
+        border-radius: 7px;
+        font-size: 12px;
+      }
+
+      .tp-card-body {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .tp-card-body > b {
+        display: block;
+        font-size: 10px;
+        font-weight: 600;
+        color: var(--ink);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .tp-card-body > em {
+        display: block;
+        font-style: normal;
+        font-size: 8px;
+        color: var(--muted);
+        margin: 1px 0 5px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .tp-badges {
+        display: flex;
+        gap: 3px;
+        flex-wrap: wrap;
+      }
+
+      .tp-badges .badge,
+      .tp-pills .badge {
+        height: 16px;
+        padding: 0 5px;
+        font-size: 7.5px;
+        gap: 3px;
+      }
+
+      .tp-badges .badge .icon,
+      .tp-pills .badge .icon {
+        width: 8px;
+        height: 8px;
+      }
+
+      .tp-btn {
+        height: 21px;
+        padding: 0 7px;
+        font-size: 8.5px;
+        border-radius: 6px;
+        flex-shrink: 0;
+      }
+
+      .tp-pills {
+        display: flex;
+        gap: 4px;
+        margin-top: 8px;
+        flex-wrap: wrap;
+      }
+
+      .tp-pills .badge {
+        height: 18px;
+        font-size: 8px;
+      }
+
+      .tp-actions {
+        display: flex;
+        gap: 5px;
+        margin-top: 9px;
+      }
+
+      .tp-actions .btn {
+        height: 23px;
+        padding: 0 8px;
+        font-size: 8.5px;
+        border-radius: 6px;
+      }
+
+      .tp-portal {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        background: var(--portal-bg);
+        --portal-primary: var(--portal-default-primary);
+        --portal-primary-soft: var(--portal-default-primary-soft);
+        --portal-primary-ink: var(--portal-default-primary-ink);
+      }
+
+      .tp-portal-head {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        padding: 8px 9px;
+        border-bottom: 1px solid var(--line);
+        font-size: 9px;
+        color: var(--ink);
+        white-space: nowrap;
+        overflow: hidden;
+      }
+
+      .tp-portal-logo {
+        width: 18px;
+        height: 18px;
+        border-radius: 5px;
+        font-size: 10px;
+        flex-shrink: 0;
+      }
+
+      .tp-portal-head b {
+        font-weight: 600;
+        font-size: 9.5px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .tp-pnav {
+        font-size: 8px;
+        color: var(--muted);
+        padding: 2px 4px;
+        border-radius: 4px;
+        flex-shrink: 0;
+      }
+
+      .tp-pnav.active {
+        color: var(--portal-primary);
+        background: var(--portal-primary-soft);
+        font-weight: 550;
+      }
+
+      .tp-pver {
+        margin-left: auto;
+        font-family: var(--font-mono);
+        font-size: 7.5px;
+        color: var(--muted);
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        padding: 1px 4px;
+        flex-shrink: 0;
+      }
+
+      .tp-portal-body {
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: 82px minmax(0, 1fr);
+      }
+
+      .tp-pnav-list {
+        border-right: 1px solid var(--line);
+        padding: 9px 6px;
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+        font-size: 8px;
+        color: var(--muted);
+        overflow: hidden;
+      }
+
+      .tp-pnav-list span {
+        padding: 3px 5px;
+        border-radius: 4px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .tp-pnav-list span.active {
+        color: var(--portal-primary);
+        background: var(--portal-primary-soft);
+        font-weight: 550;
+      }
+
+      .tp-pnav-list em {
+        margin: 6px 0 2px;
+        padding: 0 5px;
+        font-style: normal;
+        font-size: 7px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--faint);
+      }
+
+      .tp-article {
+        padding: 11px 12px;
+        min-width: 0;
+        overflow: hidden;
+      }
+
+      .tp-peyebrow {
+        font-size: 7px;
+        font-weight: 650;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--portal-primary);
+      }
+
+      .tp-ptitle {
+        font-family: var(--font-serif);
+        font-weight: 500;
+        font-size: 21px;
+        line-height: 1.1;
+        color: var(--ink);
+        margin: 3px 0 8px;
+      }
+
+      .tp-pline {
+        height: 4px;
+        border-radius: 3px;
+        background: var(--line);
+        margin-bottom: 5px;
+      }
+
+      .tp-pline.w90 {
+        width: 90%;
+      }
+
+      .tp-pline.w65 {
+        width: 65%;
+      }
+
+      .tp-pline.w40 {
+        width: 40%;
+      }
+
+      .tp-pcode {
+        margin: 8px 0;
+        padding: 7px;
+        border-radius: 7px;
+        background: var(--code-bg);
+        display: grid;
+        gap: 4px;
+      }
+
+      .tp-pcode span {
+        height: 4px;
+        border-radius: 3px;
+        background: var(--code-surface);
+        width: 76%;
+      }
+
+      .tp-pcode span:first-child {
+        width: 32%;
+        background: var(--brand-word-accent);
+      }
+
+      .tp-pcode span:last-child {
+        width: 54%;
+        background: var(--green);
+      }
+
+      .tp-pcallout {
+        display: flex;
+        gap: 5px;
+        align-items: flex-start;
+        margin: 8px 0;
+        padding: 6px 7px;
+        border-radius: 7px;
+        border: 1px solid var(--portal-primary-soft);
+        background: color-mix(in srgb, var(--portal-primary) 5%, var(--portal-bg));
+      }
+
+      .tp-pcallout .icon {
+        width: 10px;
+        height: 10px;
+        color: var(--portal-primary);
+        margin-top: 1px;
+      }
+
+      .tp-pcallout b {
+        display: block;
+        font-size: 7.5px;
+        color: var(--ink);
+        margin-bottom: 3px;
+      }
+
+      .tp-pcallout span {
+        display: block;
+        height: 3px;
+        border-radius: 2px;
+        background: var(--line);
+        width: 100%;
+      }
+
+      .tp-pcallout span.short {
+        width: 60%;
+        margin-top: 3px;
+      }
+
+      .themes-note {
+        margin-top: 26px;
+        padding: 18px 20px;
+        border: 1px dashed var(--line-strong);
+        border-radius: 16px;
+        background: color-mix(in srgb, var(--surface) 60%, transparent);
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        color: var(--muted);
+        font-size: 13.5px;
+        line-height: 1.7;
+      }
+
+      .themes-note .icon {
+        color: var(--accent);
+        margin-top: 2px;
+      }
+
+      .themes-note strong {
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      .themes-foot {
+        margin-top: 40px;
+        font-size: 12px;
+        color: var(--muted);
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      @media (max-width: 1020px) {
+        .theme-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      @media (max-width: 760px) {
+        .themes-top-inner,
+        .themes-page {
+          padding-left: 18px;
+          padding-right: 18px;
+        }
+
+        .theme-card {
+          padding: 16px;
+        }
+
+        .themes-current {
+          display: none;
+        }
+
+        .theme-stage {
+          overflow-x: auto;
+          -webkit-overflow-scrolling: touch;
+        }
+
+        .tp-window {
+          min-width: 540px;
+        }
+      }
+    </style>
+  </head>
+  <body class="themes-body">
+    <a class="skip-link" href="#themes-main">跳到配色方案</a>
+
+    <header class="themes-top">
+      <div class="themes-top-inner">
+        <a class="themes-brand" href="themes.html">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="9" class="bm-bg" />
+            <path
+              d="M10 8.5h8.2L22 12.2V23a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 9 23V10a1.5 1.5 0 0 1 1-1.5Z"
+              class="bm-paper"
+            />
+            <path d="M18 8.5v4h4" class="bm-fold" />
+            <path
+              d="M12.5 16h6M12.5 19h4"
+              class="bm-line"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span class="brand-word">Fair<em>copy</em></span>
+          <span class="themes-crumb">配色方案</span>
+        </a>
+        <div class="themes-top-actions">
+          <span class="themes-current"
+            >当前原型：<strong id="current-theme-name">靛蓝 · Cobalt</strong></span
+          >
+          <a class="btn btn-sm" href="index.html">
+            打开工作区
+            <svg class="icon icon-sm"><use href="#i-arrow-right" /></svg>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="themes-page" id="themes-main">
+      <section class="themes-intro">
+        <div class="eyebrow">Design tokens · 4 个方向</div>
+        <h1>选一套色彩气质</h1>
+        <p>
+          版式、字体与组件结构保持不变，只替换色彩令牌。四套方案都完整覆盖工作区、公开门户、编辑器与状态色——在下面选中任意一套，即可在全部原型页面里切换预览。
+        </p>
+        <div class="themes-hint">
+          <span class="badge badge-neutral">提示</span>
+          每个页面右上角都有「配色」切换按钮，可随时在四套主题间即时切换；也可以点下面的「预览工作区 / 公开门户」在新标签页查看对应主题的完整页面，选择会保存在当前浏览器。
+        </div>
+      </section>
+
+      <section class="theme-grid" aria-label="四套配色方案">
+        <!-- 01 靛蓝 Cobalt -->
+        <article class="theme-card" id="theme-cobalt">
+          <div>
+            <div class="theme-kicker">01 · 冷调科技</div>
+            <h2 class="theme-name">靛蓝 <span>Cobalt</span></h2>
+            <p class="theme-desc">
+              冷白纸面、钴蓝强调、藏青侧栏。最接近成熟的开发者工具与 API 文档站：理性、清晰，对彩色状态标签和接口方法的包容度最高。
+            </p>
+          </div>
+          <div class="theme-palette">
+            <span class="pc"><i style="background: #f2f5fa"></i><b>纸底</b><code>#f2f5fa</code></span>
+            <span class="pc"><i style="background: #0d1a32"></i><b>侧栏</b><code>#0d1a32</code></span>
+            <span class="pc"><i style="background: #2350de"></i><b>主色</b><code>#2350de</code></span>
+            <span class="pc"><i style="background: #1f4fd8"></i><b>门户</b><code>#1f4fd8</code></span>
+            <span class="pc"><i style="background: #9db9ff"></i><b>辅助</b><code>#9db9ff</code></span>
+          </div>
+          <div class="theme-stage" data-theme="cobalt" aria-hidden="true">
+            <div class="tp-window">
+              <div class="tp-ws">
+                <div class="tp-side">
+                  <div class="tp-brand">
+                    <svg class="brand-mark" viewBox="0 0 32 32">
+                      <rect width="32" height="32" rx="9" class="bm-bg" />
+                      <path
+                        d="M10 8.5h8.2L22 12.2V23a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 9 23V10a1.5 1.5 0 0 1 1-1.5Z"
+                        class="bm-paper"
+                      />
+                      <path d="M18 8.5v4h4" class="bm-fold" />
+                      <path d="M12.5 16h6M12.5 19h4" class="bm-line" stroke-width="1.6" stroke-linecap="round" />
+                    </svg>
+                    <span class="brand-word">Fair<em>copy</em></span>
+                  </div>
+                  <div class="tp-org">
+                    <span class="tp-org-av">云</span>
+                    <div><b>云杉科技</b><em>拥有者</em></div>
+                  </div>
+                  <div class="tp-nav">
+                    <span class="active"><svg class="icon"><use href="#i-grid" /></svg>项目</span>
+                    <span><svg class="icon"><use href="#i-users" /></svg>成员</span>
+                    <span><svg class="icon"><use href="#i-audit" /></svg>审计日志</span>
+                  </div>
+                  <div class="tp-side-project"><i></i>云杉支付 API<em>v2.1</em></div>
+                  <div class="tp-user">
+                    <span class="avatar avatar-sm av-terra">林</span>
+                    <div><b>林知远</b><em>zhiyuan@yunshan.dev</em></div>
+                  </div>
+                </div>
+                <div class="tp-main">
+                  <div class="tp-topbar">
+                    <span>云杉科技 <i>/</i> 项目</span>
+                    <span class="tp-search"><svg class="icon"><use href="#i-search" /></svg>搜索</span>
+                  </div>
+                  <div class="tp-eyebrow">工作区</div>
+                  <div class="tp-h1">项目</div>
+                  <div class="tp-card">
+                    <span class="project-mark" style="--mark: var(--portal-default-primary)">云</span>
+                    <div class="tp-card-body">
+                      <b>云杉支付 API</b>
+                      <em>支付、退款与对账 API 文档</em>
+                      <div class="tp-badges">
+                        <span class="badge badge-latest">latest v2.1</span>
+                        <span class="badge badge-published">已发布</span>
+                      </div>
+                    </div>
+                    <span class="btn btn-primary tp-btn">打开</span>
+                  </div>
+                  <div class="tp-pills">
+                    <span class="badge badge-public"><svg class="icon"><use href="#i-globe" /></svg>公开</span>
+                    <span class="badge badge-internal"><svg class="icon"><use href="#i-lock" /></svg>内部</span>
+                    <span class="badge badge-draft">草稿有改动</span>
+                  </div>
+                  <div class="tp-actions">
+                    <span class="btn btn-primary">新建项目</span>
+                    <span class="btn">查看门户</span>
+                  </div>
+                </div>
+              </div>
+              <div class="tp-portal">
+                <div class="tp-portal-head">
+                  <span class="portal-logo tp-portal-logo">云</span>
+                  <b>云杉支付 API</b>
+                  <span class="tp-pnav active">指南</span>
+                  <span class="tp-pnav">API 参考</span>
+                  <span class="tp-pver">v2.1</span>
+                </div>
+                <div class="tp-portal-body">
+                  <div class="tp-pnav-list">
+                    <span class="active">快速开始</span>
+                    <span>身份认证</span>
+                    <span>Webhook 签名校验</span>
+                    <span>错误码参考</span>
+                    <em>API 参考</em>
+                    <span>支付 API</span>
+                    <span>退款 API</span>
+                  </div>
+                  <div class="tp-article">
+                    <div class="tp-peyebrow">指南</div>
+                    <div class="tp-ptitle">快速开始</div>
+                    <div class="tp-pline w90"></div>
+                    <div class="tp-pline"></div>
+                    <div class="tp-pline w65"></div>
+                    <div class="tp-pcode"><span></span><span></span><span></span></div>
+                    <div class="tp-pcallout">
+                      <svg class="icon"><use href="#i-info" /></svg>
+                      <div><b>测试环境</b><span></span><span class="short"></span></div>
+                    </div>
+                    <div class="tp-pline w40"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="theme-actions" data-theme="cobalt">
+            <a class="btn btn-primary" href="index.html?theme=cobalt" target="_blank" rel="noopener">
+              预览工作区
+              <svg class="icon icon-sm"><use href="#i-arrow-right" /></svg>
+            </a>
+            <a class="btn" href="portal.html?theme=cobalt" target="_blank" rel="noopener">
+              <svg class="icon icon-sm"><use href="#i-globe" /></svg>
+              公开门户
+            </a>
+            <span class="theme-active-tag" data-theme-current="cobalt" hidden>
+              <svg class="icon"><use href="#i-check" /></svg>当前使用
+            </span>
+          </div>
+        </article>
+
+        <!-- 02 松间 Spruce -->
+        <article class="theme-card" id="theme-spruce">
+          <div>
+            <div class="theme-kicker">02 · 自然编辑</div>
+            <h2 class="theme-name">松间 <span>Spruce</span></h2>
+            <p class="theme-desc">
+              雾绿纸面、森林绿主色、深松绿侧栏，再用一点暖金点亮品牌字与激活图标。安静、耐读，延续「清稿」的编辑气质，但比原版更清爽。
+            </p>
+          </div>
+          <div class="theme-palette">
+            <span class="pc"><i style="background: #f0f4ee"></i><b>纸底</b><code>#f0f4ee</code></span>
+            <span class="pc"><i style="background: #0e211a"></i><b>侧栏</b><code>#0e211a</code></span>
+            <span class="pc"><i style="background: #1c6b4f"></i><b>主色</b><code>#1c6b4f</code></span>
+            <span class="pc"><i style="background: #1c6b4f"></i><b>门户</b><code>#1c6b4f</code></span>
+            <span class="pc"><i style="background: #e6bb77"></i><b>辅助</b><code>#e6bb77</code></span>
+          </div>
+          <div class="theme-stage" data-theme="spruce" aria-hidden="true">
+            <div class="tp-window">
+              <div class="tp-ws">
+                <div class="tp-side">
+                  <div class="tp-brand">
+                    <svg class="brand-mark" viewBox="0 0 32 32">
+                      <rect width="32" height="32" rx="9" class="bm-bg" />
+                      <path
+                        d="M10 8.5h8.2L22 12.2V23a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 9 23V10a1.5 1.5 0 0 1 1-1.5Z"
+                        class="bm-paper"
+                      />
+                      <path d="M18 8.5v4h4" class="bm-fold" />
+                      <path d="M12.5 16h6M12.5 19h4" class="bm-line" stroke-width="1.6" stroke-linecap="round" />
+                    </svg>
+                    <span class="brand-word">Fair<em>copy</em></span>
+                  </div>
+                  <div class="tp-org">
+                    <span class="tp-org-av">云</span>
+                    <div><b>云杉科技</b><em>拥有者</em></div>
+                  </div>
+                  <div class="tp-nav">
+                    <span class="active"><svg class="icon"><use href="#i-grid" /></svg>项目</span>
+                    <span><svg class="icon"><use href="#i-users" /></svg>成员</span>
+                    <span><svg class="icon"><use href="#i-audit" /></svg>审计日志</span>
+                  </div>
+                  <div class="tp-side-project"><i></i>云杉支付 API<em>v2.1</em></div>
+                  <div class="tp-user">
+                    <span class="avatar avatar-sm av-terra">林</span>
+                    <div><b>林知远</b><em>zhiyuan@yunshan.dev</em></div>
+                  </div>
+                </div>
+                <div class="tp-main">
+                  <div class="tp-topbar">
+                    <span>云杉科技 <i>/</i> 项目</span>
+                    <span class="tp-search"><svg class="icon"><use href="#i-search" /></svg>搜索</span>
+                  </div>
+                  <div class="tp-eyebrow">工作区</div>
+                  <div class="tp-h1">项目</div>
+                  <div class="tp-card">
+                    <span class="project-mark" style="--mark: var(--portal-default-primary)">云</span>
+                    <div class="tp-card-body">
+                      <b>云杉支付 API</b>
+                      <em>支付、退款与对账 API 文档</em>
+                      <div class="tp-badges">
+                        <span class="badge badge-latest">latest v2.1</span>
+                        <span class="badge badge-published">已发布</span>
+                      </div>
+                    </div>
+                    <span class="btn btn-primary tp-btn">打开</span>
+                  </div>
+                  <div class="tp-pills">
+                    <span class="badge badge-public"><svg class="icon"><use href="#i-globe" /></svg>公开</span>
+                    <span class="badge badge-internal"><svg class="icon"><use href="#i-lock" /></svg>内部</span>
+                    <span class="badge badge-draft">草稿有改动</span>
+                  </div>
+                  <div class="tp-actions">
+                    <span class="btn btn-primary">新建项目</span>
+                    <span class="btn">查看门户</span>
+                  </div>
+                </div>
+              </div>
+              <div class="tp-portal">
+                <div class="tp-portal-head">
+                  <span class="portal-logo tp-portal-logo">云</span>
+                  <b>云杉支付 API</b>
+                  <span class="tp-pnav active">指南</span>
+                  <span class="tp-pnav">API 参考</span>
+                  <span class="tp-pver">v2.1</span>
+                </div>
+                <div class="tp-portal-body">
+                  <div class="tp-pnav-list">
+                    <span class="active">快速开始</span>
+                    <span>身份认证</span>
+                    <span>Webhook 签名校验</span>
+                    <span>错误码参考</span>
+                    <em>API 参考</em>
+                    <span>支付 API</span>
+                    <span>退款 API</span>
+                  </div>
+                  <div class="tp-article">
+                    <div class="tp-peyebrow">指南</div>
+                    <div class="tp-ptitle">快速开始</div>
+                    <div class="tp-pline w90"></div>
+                    <div class="tp-pline"></div>
+                    <div class="tp-pline w65"></div>
+                    <div class="tp-pcode"><span></span><span></span><span></span></div>
+                    <div class="tp-pcallout">
+                      <svg class="icon"><use href="#i-info" /></svg>
+                      <div><b>测试环境</b><span></span><span class="short"></span></div>
+                    </div>
+                    <div class="tp-pline w40"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="theme-actions" data-theme="spruce">
+            <a class="btn btn-primary" href="index.html?theme=spruce" target="_blank" rel="noopener">
+              预览工作区
+              <svg class="icon icon-sm"><use href="#i-arrow-right" /></svg>
+            </a>
+            <a class="btn" href="portal.html?theme=spruce" target="_blank" rel="noopener">
+              <svg class="icon icon-sm"><use href="#i-globe" /></svg>
+              公开门户
+            </a>
+            <span class="theme-active-tag" data-theme-current="spruce" hidden>
+              <svg class="icon"><use href="#i-check" /></svg>当前使用
+            </span>
+          </div>
+        </article>
+
+        <!-- 03 鸢尾 Iris -->
+        <article class="theme-card" id="theme-iris">
+          <div>
+            <div class="theme-kicker">03 · 现代创意</div>
+            <h2 class="theme-name">鸢尾 <span>Iris</span></h2>
+            <p class="theme-desc">
+              云白纸面带一点紫调，紫罗兰主色配夜紫侧栏。比蓝色更有辨识度，适合想让文档站显得更现代、更有设计感的产品团队。
+            </p>
+          </div>
+          <div class="theme-palette">
+            <span class="pc"><i style="background: #f4f2f9"></i><b>纸底</b><code>#f4f2f9</code></span>
+            <span class="pc"><i style="background: #151026"></i><b>侧栏</b><code>#151026</code></span>
+            <span class="pc"><i style="background: #5b3fd1"></i><b>主色</b><code>#5b3fd1</code></span>
+            <span class="pc"><i style="background: #5638c9"></i><b>门户</b><code>#5638c9</code></span>
+            <span class="pc"><i style="background: #c7b0ff"></i><b>辅助</b><code>#c7b0ff</code></span>
+          </div>
+          <div class="theme-stage" data-theme="iris" aria-hidden="true">
+            <div class="tp-window">
+              <div class="tp-ws">
+                <div class="tp-side">
+                  <div class="tp-brand">
+                    <svg class="brand-mark" viewBox="0 0 32 32">
+                      <rect width="32" height="32" rx="9" class="bm-bg" />
+                      <path
+                        d="M10 8.5h8.2L22 12.2V23a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 9 23V10a1.5 1.5 0 0 1 1-1.5Z"
+                        class="bm-paper"
+                      />
+                      <path d="M18 8.5v4h4" class="bm-fold" />
+                      <path d="M12.5 16h6M12.5 19h4" class="bm-line" stroke-width="1.6" stroke-linecap="round" />
+                    </svg>
+                    <span class="brand-word">Fair<em>copy</em></span>
+                  </div>
+                  <div class="tp-org">
+                    <span class="tp-org-av">云</span>
+                    <div><b>云杉科技</b><em>拥有者</em></div>
+                  </div>
+                  <div class="tp-nav">
+                    <span class="active"><svg class="icon"><use href="#i-grid" /></svg>项目</span>
+                    <span><svg class="icon"><use href="#i-users" /></svg>成员</span>
+                    <span><svg class="icon"><use href="#i-audit" /></svg>审计日志</span>
+                  </div>
+                  <div class="tp-side-project"><i></i>云杉支付 API<em>v2.1</em></div>
+                  <div class="tp-user">
+                    <span class="avatar avatar-sm av-terra">林</span>
+                    <div><b>林知远</b><em>zhiyuan@yunshan.dev</em></div>
+                  </div>
+                </div>
+                <div class="tp-main">
+                  <div class="tp-topbar">
+                    <span>云杉科技 <i>/</i> 项目</span>
+                    <span class="tp-search"><svg class="icon"><use href="#i-search" /></svg>搜索</span>
+                  </div>
+                  <div class="tp-eyebrow">工作区</div>
+                  <div class="tp-h1">项目</div>
+                  <div class="tp-card">
+                    <span class="project-mark" style="--mark: var(--portal-default-primary)">云</span>
+                    <div class="tp-card-body">
+                      <b>云杉支付 API</b>
+                      <em>支付、退款与对账 API 文档</em>
+                      <div class="tp-badges">
+                        <span class="badge badge-latest">latest v2.1</span>
+                        <span class="badge badge-published">已发布</span>
+                      </div>
+                    </div>
+                    <span class="btn btn-primary tp-btn">打开</span>
+                  </div>
+                  <div class="tp-pills">
+                    <span class="badge badge-public"><svg class="icon"><use href="#i-globe" /></svg>公开</span>
+                    <span class="badge badge-internal"><svg class="icon"><use href="#i-lock" /></svg>内部</span>
+                    <span class="badge badge-draft">草稿有改动</span>
+                  </div>
+                  <div class="tp-actions">
+                    <span class="btn btn-primary">新建项目</span>
+                    <span class="btn">查看门户</span>
+                  </div>
+                </div>
+              </div>
+              <div class="tp-portal">
+                <div class="tp-portal-head">
+                  <span class="portal-logo tp-portal-logo">云</span>
+                  <b>云杉支付 API</b>
+                  <span class="tp-pnav active">指南</span>
+                  <span class="tp-pnav">API 参考</span>
+                  <span class="tp-pver">v2.1</span>
+                </div>
+                <div class="tp-portal-body">
+                  <div class="tp-pnav-list">
+                    <span class="active">快速开始</span>
+                    <span>身份认证</span>
+                    <span>Webhook 签名校验</span>
+                    <span>错误码参考</span>
+                    <em>API 参考</em>
+                    <span>支付 API</span>
+                    <span>退款 API</span>
+                  </div>
+                  <div class="tp-article">
+                    <div class="tp-peyebrow">指南</div>
+                    <div class="tp-ptitle">快速开始</div>
+                    <div class="tp-pline w90"></div>
+                    <div class="tp-pline"></div>
+                    <div class="tp-pline w65"></div>
+                    <div class="tp-pcode"><span></span><span></span><span></span></div>
+                    <div class="tp-pcallout">
+                      <svg class="icon"><use href="#i-info" /></svg>
+                      <div><b>测试环境</b><span></span><span class="short"></span></div>
+                    </div>
+                    <div class="tp-pline w40"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="theme-actions" data-theme="iris">
+            <a class="btn btn-primary" href="index.html?theme=iris" target="_blank" rel="noopener">
+              预览工作区
+              <svg class="icon icon-sm"><use href="#i-arrow-right" /></svg>
+            </a>
+            <a class="btn" href="portal.html?theme=iris" target="_blank" rel="noopener">
+              <svg class="icon icon-sm"><use href="#i-globe" /></svg>
+              公开门户
+            </a>
+            <span class="theme-active-tag" data-theme-current="iris" hidden>
+              <svg class="icon"><use href="#i-check" /></svg>当前使用
+            </span>
+          </div>
+        </article>
+
+        <!-- 04 石墨 Graphite -->
+        <article class="theme-card" id="theme-graphite">
+          <div>
+            <div class="theme-kicker">04 · 极简锋芒</div>
+            <h2 class="theme-name">石墨 <span>Graphite</span></h2>
+            <p class="theme-desc">
+              中性灰白、纯黑侧栏与墨黑主按钮，把色彩让给内容；只用一抹青柠点亮品牌标、激活图标与微小高亮。最克制，也最有记忆点。
+            </p>
+          </div>
+          <div class="theme-palette">
+            <span class="pc"><i style="background: #f3f4f4"></i><b>纸底</b><code>#f3f4f4</code></span>
+            <span class="pc"><i style="background: #111111"></i><b>侧栏</b><code>#111111</code></span>
+            <span class="pc"><i style="background: #18181b"></i><b>主色</b><code>#18181b</code></span>
+            <span class="pc"><i style="background: #c9f24d"></i><b>青柠</b><code>#c9f24d</code></span>
+            <span class="pc"><i style="background: #e8f5bf"></i><b>高亮</b><code>#e8f5bf</code></span>
+          </div>
+          <div class="theme-stage" data-theme="graphite" aria-hidden="true">
+            <div class="tp-window">
+              <div class="tp-ws">
+                <div class="tp-side">
+                  <div class="tp-brand">
+                    <svg class="brand-mark" viewBox="0 0 32 32">
+                      <rect width="32" height="32" rx="9" class="bm-bg" />
+                      <path
+                        d="M10 8.5h8.2L22 12.2V23a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 9 23V10a1.5 1.5 0 0 1 1-1.5Z"
+                        class="bm-paper"
+                      />
+                      <path d="M18 8.5v4h4" class="bm-fold" />
+                      <path d="M12.5 16h6M12.5 19h4" class="bm-line" stroke-width="1.6" stroke-linecap="round" />
+                    </svg>
+                    <span class="brand-word">Fair<em>copy</em></span>
+                  </div>
+                  <div class="tp-org">
+                    <span class="tp-org-av">云</span>
+                    <div><b>云杉科技</b><em>拥有者</em></div>
+                  </div>
+                  <div class="tp-nav">
+                    <span class="active"><svg class="icon"><use href="#i-grid" /></svg>项目</span>
+                    <span><svg class="icon"><use href="#i-users" /></svg>成员</span>
+                    <span><svg class="icon"><use href="#i-audit" /></svg>审计日志</span>
+                  </div>
+                  <div class="tp-side-project"><i></i>云杉支付 API<em>v2.1</em></div>
+                  <div class="tp-user">
+                    <span class="avatar avatar-sm av-terra">林</span>
+                    <div><b>林知远</b><em>zhiyuan@yunshan.dev</em></div>
+                  </div>
+                </div>
+                <div class="tp-main">
+                  <div class="tp-topbar">
+                    <span>云杉科技 <i>/</i> 项目</span>
+                    <span class="tp-search"><svg class="icon"><use href="#i-search" /></svg>搜索</span>
+                  </div>
+                  <div class="tp-eyebrow">工作区</div>
+                  <div class="tp-h1">项目</div>
+                  <div class="tp-card">
+                    <span class="project-mark" style="--mark: var(--portal-default-primary)">云</span>
+                    <div class="tp-card-body">
+                      <b>云杉支付 API</b>
+                      <em>支付、退款与对账 API 文档</em>
+                      <div class="tp-badges">
+                        <span class="badge badge-latest">latest v2.1</span>
+                        <span class="badge badge-published">已发布</span>
+                      </div>
+                    </div>
+                    <span class="btn btn-primary tp-btn">打开</span>
+                  </div>
+                  <div class="tp-pills">
+                    <span class="badge badge-public"><svg class="icon"><use href="#i-globe" /></svg>公开</span>
+                    <span class="badge badge-internal"><svg class="icon"><use href="#i-lock" /></svg>内部</span>
+                    <span class="badge badge-draft">草稿有改动</span>
+                  </div>
+                  <div class="tp-actions">
+                    <span class="btn btn-primary">新建项目</span>
+                    <span class="btn">查看门户</span>
+                  </div>
+                </div>
+              </div>
+              <div class="tp-portal">
+                <div class="tp-portal-head">
+                  <span class="portal-logo tp-portal-logo">云</span>
+                  <b>云杉支付 API</b>
+                  <span class="tp-pnav active">指南</span>
+                  <span class="tp-pnav">API 参考</span>
+                  <span class="tp-pver">v2.1</span>
+                </div>
+                <div class="tp-portal-body">
+                  <div class="tp-pnav-list">
+                    <span class="active">快速开始</span>
+                    <span>身份认证</span>
+                    <span>Webhook 签名校验</span>
+                    <span>错误码参考</span>
+                    <em>API 参考</em>
+                    <span>支付 API</span>
+                    <span>退款 API</span>
+                  </div>
+                  <div class="tp-article">
+                    <div class="tp-peyebrow">指南</div>
+                    <div class="tp-ptitle">快速开始</div>
+                    <div class="tp-pline w90"></div>
+                    <div class="tp-pline"></div>
+                    <div class="tp-pline w65"></div>
+                    <div class="tp-pcode"><span></span><span></span><span></span></div>
+                    <div class="tp-pcallout">
+                      <svg class="icon"><use href="#i-info" /></svg>
+                      <div><b>测试环境</b><span></span><span class="short"></span></div>
+                    </div>
+                    <div class="tp-pline w40"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="theme-actions" data-theme="graphite">
+            <a class="btn btn-primary" href="index.html?theme=graphite" target="_blank" rel="noopener">
+              预览工作区
+              <svg class="icon icon-sm"><use href="#i-arrow-right" /></svg>
+            </a>
+            <a class="btn" href="portal.html?theme=graphite" target="_blank" rel="noopener">
+              <svg class="icon icon-sm"><use href="#i-globe" /></svg>
+              公开门户
+            </a>
+            <span class="theme-active-tag" data-theme-current="graphite" hidden>
+              <svg class="icon"><use href="#i-check" /></svg>当前使用
+            </span>
+          </div>
+        </article>
+      </section>
+
+      <div class="themes-note">
+        <svg class="icon"><use href="#i-info" /></svg>
+        <div>
+          <strong>可以混搭。</strong>
+          例如喜欢「松间」的纸底与侧栏，但想换成「鸢尾」的紫色主色；或采用「靛蓝」的冷白工作区，而公开门户保留自己的品牌色（门户主色本来就可以按项目单独配置）。确定大方向后，我可以按你的偏好微调出一套最终令牌。
+        </div>
+      </div>
+
+      <footer class="themes-foot">
+        <span>Faircopy 原型 · 配色提案 · 所有数据均为示例</span>
+        <span><a class="link" href="index.html">进入完整原型</a></span>
+      </footer>
+    </main>
+
+    <script src="assets/prototype.js"></script>
+    <script>
+      (function () {
+        const names = {
+          cobalt: "靛蓝 · Cobalt",
+          spruce: "松间 · Spruce",
+          iris: "鸢尾 · Iris",
+          graphite: "石墨 · Graphite",
+        };
+        const current = window.FC_THEME || "cobalt";
+        document.getElementById("current-theme-name").textContent =
+          names[current] || names.cobalt;
+        document.querySelectorAll("[data-theme-current]").forEach((tag) => {
+          const isCurrent = tag.getAttribute("data-theme-current") === current;
+          tag.hidden = !isCurrent;
+          const card = tag.closest(".theme-card");
+          if (card) card.classList.toggle("is-current", isCurrent);
+        });
+      })();
+    </script>
+  </body>
+</html>

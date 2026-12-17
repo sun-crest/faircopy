@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>注册 · Faircopy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="assets/theme.js"></script>
+    <link rel="stylesheet" href="assets/styles.css" />
+    <link rel="stylesheet" href="assets/themes.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#auth-form">跳到表单</a>
+    <div class="auth">
+      <aside class="auth-hero" aria-label="Faircopy 简介">
+        <div class="auth-brand">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="9" class="bm-bg" />
+            <path
+              d="M10 8.5h8.2L22 12.2V23a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 9 23V10a1.5 1.5 0 0 1 1-1.5Z"
+              class="bm-paper"
+            />
+            <path d="M18 8.5v4h4" class="bm-fold" />
+            <path
+              d="M12.5 16h6M12.5 19h4"
+              class="bm-line"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              fill="none"
+            />
+          </svg>
+          <span class="brand-word">Fair<em>copy</em></span>
+        </div>
+
+        <div class="auth-hero-body">
+          <h2 class="auth-quote">
+            把 API 写成<br /><em>一本清楚的书。</em>
+          </h2>
+          <p class="auth-hero-sub">
+            面向团队的 API 文档平台。草稿与发布快照彼此分离，每个版本互不影响，公开门户只呈现已经发布且公开的内容。
+          </p>
+          <div class="auth-points">
+            <span class="auth-point"
+              ><svg class="icon"><use href="#i-layers" /></svg
+              >版本化发布</span
+            >
+            <span class="auth-point"
+              ><svg class="icon"><use href="#i-braces" /></svg
+              >OpenAPI 导入</span
+            >
+            <span class="auth-point"
+              ><svg class="icon"><use href="#i-globe" /></svg
+              >公开文档门户</span
+            >
+            <span class="auth-point"
+              ><svg class="icon"><use href="#i-shield" /></svg
+              >组织隔离</span
+            >
+          </div>
+        </div>
+
+        <div class="auth-hero-foot">
+          <span>© 2026 Faircopy · 多租户文档平台</span>
+          <span class="auth-health">API 运行正常</span>
+        </div>
+      </aside>
+
+      <main class="auth-side">
+        <div class="auth-card">
+          <div class="auth-mobile-brand">
+            <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+              <rect width="32" height="32" rx="9" class="bm-bg" />
+              <path
+                d="M10 8.5h8.2L22 12.2V23a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 9 23V10a1.5 1.5 0 0 1 1-1.5Z"
+                class="bm-paper"
+              />
+              <path
+                d="M12.5 16h6M12.5 19h4"
+                class="bm-line"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                fill="none"
+              />
+            </svg>
+            <span class="brand-word">Faircopy</span>
+          </div>
+
+          <div class="auth-head">
+            <h1 data-auth-title>创建你的组织</h1>
+            <p data-auth-sub>
+              注册后你会成为组织拥有者，可以创建项目、邀请成员并发布文档。
+            </p>
+          </div>
+
+          <div class="auth-tabs" role="tablist" aria-label="注册或登录">
+            <button
+              type="button"
+              role="tab"
+              id="tab-register"
+              aria-selected="true"
+              aria-controls="auth-form"
+              data-auth-tab="register"
+            >
+              注册
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-login"
+              aria-selected="false"
+              aria-controls="auth-form"
+              data-auth-tab="login"
+            >
+              登录
+            </button>
+          </div>
+
+          <form id="auth-form" class="auth-form" novalidate>
+            <div class="field" data-register-only>
+              <label class="field-label" for="auth-name"
+                >显示名 <span class="req">*</span></label
+              >
+              <input
+                class="input"
+                id="auth-name"
+                name="displayName"
+                type="text"
+                autocomplete="name"
+                placeholder="例如：林知远"
+                required
+              />
+            </div>
+
+            <div class="field" data-register-only>
+              <label class="field-label" for="auth-org"
+                >组织名称 <span class="req">*</span></label
+              >
+              <input
+                class="input"
+                id="auth-org"
+                name="organizationName"
+                type="text"
+                autocomplete="organization"
+                placeholder="例如：云杉科技"
+                required
+              />
+              <span class="field-hint"
+                >组织是团队与数据的边界。创建后你将成为拥有者。</span
+              >
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="auth-email"
+                >邮箱 <span class="req">*</span></label
+              >
+              <input
+                class="input"
+                id="auth-email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                placeholder="you@example.com"
+                required
+              />
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="auth-password"
+                >密码 <span class="req">*</span></label
+              >
+              <div class="input-wrap">
+                <input
+                  class="input"
+                  id="auth-password"
+                  name="password"
+                  type="password"
+                  autocomplete="new-password"
+                  placeholder="至少 8 个字符"
+                  minlength="8"
+                  required
+                />
+                <button
+                  type="button"
+                  class="input-action"
+                  data-password-toggle
+                  aria-label="显示密码"
+                  aria-pressed="false"
+                >
+                  <svg class="icon"><use href="#i-eye" /></svg>
+                </button>
+              </div>
+              <span class="field-hint" data-password-hint
+                >至少 8 个字符。可以使用密码管理器生成并保存。</span
+              >
+            </div>
+
+            <p class="field-error" data-auth-error role="alert" hidden>
+              <svg class="icon icon-sm"><use href="#i-alert" /></svg>
+              <span></span>
+            </p>
+
+            <button class="btn btn-primary btn-block" type="submit" data-auth-submit>
+              注册并进入 Faircopy
+            </button>
+          </form>
+
+          <p class="auth-terms" data-register-only>
+            继续即表示你同意 Faircopy 的服务条款与隐私政策。邮箱邀请的成员可通过邀请链接直接加入组织。
+          </p>
+
+          <div class="auth-foot">
+            <span data-auth-foot-text>已有账号？</span>
+            <button type="button" class="link" style="border: none; background: none; padding: 0; font: inherit; cursor: pointer;" data-auth-switch>
+              直接登录
+            </button>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <div class="toast-region" aria-live="polite"></div>
+    <script src="assets/prototype.js"></script>
+    <script>
+      (function () {
+        const tabs = Array.from(document.querySelectorAll("[data-auth-tab]"));
+        const title = document.querySelector("[data-auth-title]");
+        const sub = document.querySelector("[data-auth-sub]");
+        const submit = document.querySelector("[data-auth-submit]");
+        const footText = document.querySelector("[data-auth-foot-text]");
+        const switcher = document.querySelector("[data-auth-switch]");
+        const password = document.querySelector("#auth-password");
+        const passwordHint = document.querySelector("[data-password-hint]");
+        const errorEl = document.querySelector("[data-auth-error]");
+        let mode = "register";
+
+        function setMode(next) {
+          mode = next;
+          tabs.forEach((tab) => {
+            tab.setAttribute(
+              "aria-selected",
+              tab.getAttribute("data-auth-tab") === mode ? "true" : "false",
+            );
+          });
+          document.querySelectorAll("[data-register-only]").forEach((el) => {
+            el.hidden = mode !== "register";
+          });
+          if (mode === "register") {
+            title.textContent = "创建你的组织";
+            sub.textContent =
+              "注册后你会成为组织拥有者，可以创建项目、邀请成员并发布文档。";
+            submit.textContent = "注册并进入 Faircopy";
+            footText.textContent = "已有账号？";
+            switcher.textContent = "直接登录";
+            password.setAttribute("autocomplete", "new-password");
+            passwordHint.textContent = "至少 8 个字符。可以使用密码管理器生成并保存。";
+            passwordHint.hidden = false;
+          } else {
+            title.textContent = "欢迎回来";
+            sub.textContent = "登录后进入你的组织工作区，继续编辑与发布文档。";
+            submit.textContent = "登录 Faircopy";
+            footText.textContent = "还没有账号？";
+            switcher.textContent = "创建一个组织";
+            password.setAttribute("autocomplete", "current-password");
+            passwordHint.hidden = true;
+          }
+          errorEl.hidden = true;
+          document.title =
+            (mode === "register" ? "注册" : "登录") + " · Faircopy";
+        }
+
+        tabs.forEach((tab) => {
+          tab.addEventListener("click", () =>
+            setMode(tab.getAttribute("data-auth-tab")),
+          );
+        });
+        switcher.addEventListener("click", () => {
+          setMode(mode === "register" ? "login" : "register");
+          document.querySelector("#auth-name")?.focus();
+        });
+
+        const pwToggle = document.querySelector("[data-password-toggle]");
+        pwToggle.addEventListener("click", () => {
+          const show = password.type === "password";
+          password.type = show ? "text" : "password";
+          pwToggle.setAttribute("aria-pressed", show ? "true" : "false");
+          pwToggle.setAttribute("aria-label", show ? "隐藏密码" : "显示密码");
+          pwToggle.innerHTML = `<svg class="icon"><use href="#${
+            show ? "i-eye-off" : "i-eye"
+          }"/></svg>`;
+          password.focus();
+        });
+
+        document
+          .querySelector("#auth-form")
+          .addEventListener("submit", (event) => {
+            event.preventDefault();
+            const form = event.currentTarget;
+            const required = Array.from(form.querySelectorAll("input[required]"))
+              .filter((el) => !el.closest("[hidden]"));
+            const missing = required.find((el) => !el.value.trim());
+            const errText = errorEl.querySelector("span");
+            if (missing) {
+              errText.textContent = "请先填写所有必填项。";
+              errorEl.hidden = false;
+              missing.focus();
+              return;
+            }
+            if (password.value.length < 8) {
+              errText.textContent = "密码至少需要 8 个字符。";
+              errorEl.hidden = false;
+              password.focus();
+              return;
+            }
+            errorEl.hidden = true;
+            window.location.href = "index.html";
+          });
+
+        // 演示：预填一次，方便直接体验
+        document.querySelector("#auth-email").value = "zhiyuan@yunshan.dev";
+        document.querySelector("#auth-password").value = "faircopy-demo";
+        document.querySelector("#auth-name").value = "林知远";
+        document.querySelector("#auth-org").value = "云杉科技";
+      })();
+    </script>
+  </body>
+</html>

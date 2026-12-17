@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>v2.1 · 云杉支付 API · Faircopy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="assets/theme.js"></script>
+    <link rel="stylesheet" href="assets/styles.css" />
+    <link rel="stylesheet" href="assets/themes.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <div class="app">
+      <aside class="sidebar" aria-label="工作区导航">
+        <div class="sidebar-brand">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="9" class="bm-bg" />
+            <path
+              d="M10 8.5h8.2L22 12.2V23a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 9 23V10a1.5 1.5 0 0 1 1-1.5Z"
+              class="bm-paper"
+            />
+            <path d="M18 8.5v4h4" class="bm-fold" />
+            <path
+              d="M12.5 16h6M12.5 19h4"
+              class="bm-line"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              fill="none"
+            />
+          </svg>
+          <span class="brand-word">Fair<em>copy</em></span>
+        </div>
+
+        <button class="org-switch" type="button" title="切换组织（原型）">
+          <span class="org-avatar">云</span>
+          <span class="org-switch-text">
+            <span class="org-switch-name">云杉科技</span>
+            <span class="org-switch-role">拥有者 · 2 个组织</span>
+          </span>
+          <svg class="icon icon-sm"><use href="#i-chevron-down" /></svg>
+        </button>
+
+        <div class="side-section">
+          <div class="side-label">工作区</div>
+          <nav class="side-nav" aria-label="组织">
+            <a class="side-link active" href="index.html">
+              <svg class="icon"><use href="#i-grid" /></svg>
+              项目
+              <span class="count">3</span>
+            </a>
+            <a class="side-link" href="index.html#members">
+              <svg class="icon"><use href="#i-users" /></svg>
+              成员
+              <span class="count">5</span>
+            </a>
+            <a class="side-link" href="audit.html">
+              <svg class="icon"><use href="#i-audit" /></svg>
+              审计日志
+            </a>
+          </nav>
+        </div>
+
+        <div class="side-section">
+          <div class="side-label">项目</div>
+          <div class="side-projects">
+            <a class="side-project active" href="project.html">
+              <span class="pdot" style="background: #2e8b6b"></span>
+              云杉支付 API
+              <span class="tag">v2.1</span>
+            </a>
+            <a class="side-project" href="project.html">
+              <span class="pdot" style="background: #5c7bf0"></span>
+              订阅计费 API
+              <span class="tag">v1.4</span>
+            </a>
+            <a class="side-project" href="project.html">
+              <span class="pdot" style="background: #c08a4a"></span>
+              开放平台指南
+              <span class="tag">草稿</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="sidebar-foot">
+          <div class="user-card">
+            <span class="avatar avatar-sm av-terra">林</span>
+            <span class="user-card-text">
+              <span class="user-card-name">林知远</span>
+              <span class="user-card-mail">zhiyuan@yunshan.dev</span>
+            </span>
+          </div>
+          <a class="btn btn-icon" href="auth.html" aria-label="退出登录" title="退出登录">
+            <svg class="icon"><use href="#i-logout" /></svg>
+          </a>
+        </div>
+      </aside>
+      <div class="sidebar-scrim" data-sidebar-close></div>
+
+      <div class="app-main">
+        <header class="topbar">
+          <button class="btn btn-icon menu-btn" type="button" data-sidebar-toggle aria-label="打开导航">
+            <svg class="icon"><use href="#i-menu" /></svg>
+          </button>
+          <nav class="breadcrumbs" aria-label="面包屑">
+            <a href="index.html">云杉科技</a>
+            <span class="sep">/</span>
+            <a href="project.html">云杉支付 API</a>
+            <span class="sep">/</span>
+            <span class="current">v2.1</span>
+          </nav>
+          <div class="topbar-spacer"></div>
+          <button class="topbar-search" type="button" data-open-quick-search>
+            <svg class="icon icon-sm"><use href="#i-search" /></svg>
+            <span class="label">搜索项目、成员…</span>
+            <span class="kbd">⌘K</span>
+          </button>
+          <a class="topbar-link" href="portal.html">
+            <svg class="icon icon-sm"><use href="#i-globe" /></svg>
+            门户
+          </a>
+        </header>
+
+        <main class="page" id="main">
+          <div class="version-hero">
+            <div>
+              <div class="eyebrow">
+                <svg class="icon icon-sm"><use href="#i-layers" /></svg>
+                版本工作区 · 草稿
+              </div>
+              <h1>
+                v2.1
+                <span class="badge badge-published">已发布</span>
+                <span class="badge badge-latest">latest</span>
+              </h1>
+              <p class="desc">
+                云杉支付 API · 支付、退款与对账文档 · 最近发布于 2026-12-14 10:32
+              </p>
+            </div>
+            <div class="page-actions">
+              <a class="btn" href="portal.html">
+                <svg class="icon icon-sm"><use href="#i-external" /></svg>
+                在门户查看
+              </a>
+              <button class="btn btn-primary" type="button" data-open-dialog="publish-dialog">
+                <svg class="icon icon-sm"><use href="#i-upload" /></svg>
+                发布这一版
+              </button>
+            </div>
+          </div>
+
+          <div class="banner banner-warn" id="version-banner">
+            <svg class="icon"><use href="#i-alert" /></svg>
+            <div class="grow">
+              <strong>有 3 项草稿变更尚未发布。</strong>
+              发布后，这一版所有草稿会写成新快照；可见性保持不变；latest 不会自动切换。
+            </div>
+            <button class="btn btn-sm" type="button" data-open-dialog="publish-dialog" style="border-color: var(--amber-line); background: rgba(255,255,255,.5)">
+              查看发布说明
+            </button>
+          </div>
+
+          <div class="version-grid">
+            <div>
+              <!-- 页面 -->
+              <section class="content-card" aria-labelledby="pages-title">
+                <div class="content-card-head">
+                  <h2 id="pages-title">
+                    页面
+                    <span class="badge badge-neutral">4</span>
+                  </h2>
+                  <a class="btn btn-sm" href="editor.html">
+                    <svg class="icon icon-sm"><use href="#i-plus" /></svg>
+                    新建页面
+                  </a>
+                </div>
+                <div>
+                  <div class="content-row">
+                    <span class="grip" aria-hidden="true"><svg class="icon"><use href="#i-grip" /></svg></span>
+                    <span class="content-icon"><svg class="icon"><use href="#i-file" /></svg></span>
+                    <div class="content-main">
+                      <div class="content-title-row">
+                        <a class="content-title" href="editor.html">快速开始</a>
+                        <span class="content-slug">/getting-started</span>
+                      </div>
+                      <div class="content-sub">
+                        <span class="badge badge-public"><svg class="icon"><use href="#i-globe" /></svg>公开</span>
+                        <span class="badge badge-draft" data-pending-badge>草稿有改动</span>
+                        <span class="sep">·</span>
+                        <span>林知远 · 12 分钟前修改</span>
+                      </div>
+                    </div>
+                    <div class="content-actions">
+                      <a class="btn btn-sm btn-ghost" href="editor.html">
+                        <svg class="icon icon-sm"><use href="#i-pencil" /></svg>
+                        编辑
+                      </a>
+                    </div>
+                  </div>
+
+                  <div class="content-row">
+                    <span class="grip" aria-hidden="true"><svg class="icon"><use href="#i-grip" /></svg></span>
+                    <span class="content-icon"><svg class="icon"><use href="#i-file" /></svg></span>
+                    <div class="content-main">
+                      <div class="content-title-row">
+                        <a class="content-title" href="editor.html">身份认证</a>
+                        <span class="content-slug">/authentication</span>
+                      </div>
+                      <div class="content-sub">
+                        <span class="badge badge-public"><svg class="icon"><use href="#i-globe" /></svg>公开</span>
+                        <span class="badge badge-published">已同步</span>
+                        <span class="sep">·</span>
+                        <span>陈牧 · 3 天前修改</span>
+                      </div>
+                    </div>
+                    <div class="content-actions">
+                      <a class="btn btn-sm btn-ghost" href="editor.html">
+                        <svg class="icon icon-sm"><use href="#i-pencil" /></svg>
+                        编辑
+                      </a>
+                    </div>
+                  </div>
+
+                  <div class="content-row">
+                    <span class="grip" aria-hidden="true"><svg class="icon"><use href="#i-grip" /></svg></span>
+                    <span class="content-icon"><svg class="icon"><use href="#i-file" /></svg></span>
+                    <div class="content-main">
+                      <div class="content-title-row">
+                        <a class="content-title" href="editor.html">Webhook 签名校验</a>
+                        <span class="content-slug">/webhooks</span>
+                      </div>
+                      <div class="content-sub">
+                        <span class="badge badge-public"><svg class="icon"><use href="#i-globe" /></svg>公开</span>
+                        <span class="badge badge-draft" data-pending-badge>草稿有改动</span>
+                        <span class="sep">·</span>
+                        <span>周若溪 · 昨天修改</span>
+                      </div>
+                    </div>
+                    <div class="content-actions">
+                      <a class="btn btn-sm btn-ghost" href="editor.html">
+                        <svg class="icon icon-sm"><use href="#i-pencil" /></svg>
+                        编辑
+                      </a>
+                    </div>
+                  </div>
+
+                  <div class="content-row">
+                    <span class="grip" aria-hidden="true"><svg class="icon"><use href="#i-grip" /></svg></span>
+                    <span class="content-icon"><svg class="icon"><use href="#i-file" /></svg></span>
+                    <div class="content-main">
+                      <div class="content-title-row">
+                        <a class="content-title" href="editor.html">错误码参考</a>
+                        <span class="content-slug">/errors</span>
+                      </div>
+                      <div class="content-sub">
+                        <span class="badge badge-internal"><svg class="icon"><use href="#i-lock" /></svg>内部</span>
+                        <span class="badge badge-published">已同步</span>
+                        <span class="sep">·</span>
+                        <span>陈牧 · 5 天前修改</span>
+                      </div>
+                    </div>
+                    <div class="content-actions">
+                      <a class="btn btn-sm btn-ghost" href="editor.html">
+                        <svg class="icon icon-sm"><use href="#i-pencil" /></svg>
+                        编辑
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- API 分组 -->
+              <section class="content-card" aria-labelledby="groups-title">
+                <div class="content-card-head">
+                  <div>
+                    <h2 id="groups-title">
+                      API 分组
+                      <span class="badge badge-neutral">2</span>
+                    </h2>
+                    <p class="section-sub" style="margin-top: 3px">
+                      分组由导入的 OpenAPI tag 生成，操作来自规格草稿。
+                    </p>
+                  </div>
+                  <button class="btn btn-sm" type="button" data-open-dialog="import-dialog">
+                    <svg class="icon icon-sm"><use href="#i-upload" /></svg>
+                    导入规格
+                  </button>
+                </div>
+                <div>
+                  <div class="content-row" id="group-payments">
+                    <span class="content-icon api"><svg class="icon"><use href="#i-braces" /></svg></span>
+                    <div class="content-main">
+                      <div class="content-title-row">
+                        <span class="content-title">支付 API</span>
+                        <span class="content-slug">/payments</span>
+                      </div>
+                      <div class="content-sub">
+                        <span class="badge badge-public" data-visibility-badge><svg class="icon"><use href="#i-globe" /></svg>公开</span>
+                        <span class="badge badge-published">已同步</span>
+                        <span class="sep">·</span>
+                        <span>4 个操作</span>
+                        <span class="sep">·</span>
+                        <span>支付开放 API v2</span>
+                      </div>
+                    </div>
+                    <div class="content-actions">
+                      <button class="btn btn-sm btn-ghost" type="button" data-toggle-visibility>改为内部</button>
+                      <button class="btn btn-sm btn-ghost" type="button" style="color: var(--red)" data-unpublish="支付 API">下线</button>
+                    </div>
+                  </div>
+
+                  <div class="content-row" id="group-refunds">
+                    <span class="content-icon api"><svg class="icon"><use href="#i-braces" /></svg></span>
+                    <div class="content-main">
+                      <div class="content-title-row">
+                        <span class="content-title">退款 API</span>
+                        <span class="content-slug">/refunds</span>
+                      </div>
+                      <div class="content-sub">
+                        <span class="badge badge-public" data-visibility-badge><svg class="icon"><use href="#i-globe" /></svg>公开</span>
+                        <span class="badge badge-draft" data-pending-badge>草稿有改动</span>
+                        <span class="sep">·</span>
+                        <span>2 个操作</span>
+                        <span class="sep">·</span>
+                        <span>支付开放 API v2</span>
+                      </div>
+                    </div>
+                    <div class="content-actions">
+                      <button class="btn btn-sm btn-ghost" type="button" data-toggle-visibility>改为内部</button>
+                      <button class="btn btn-sm btn-ghost" type="button" style="color: var(--red)" data-unpublish="退款 API">下线</button>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <p class="muted" style="font-size: 12.5px">
+                只有项目管理员可以修改可见性与下线；编辑者可以编辑草稿、导入规格并发布整个版本。
+              </p>
+            </div>
+
+            <!-- 右侧栏 -->
+            <aside class="rail" aria-label="发布与规格">
+              <section class="rail-card">
+                <div class="rail-head">
+                  <h3>发布状态</h3>
+                  <span class="badge badge-draft" id="release-badge">3 项待发布</span>
+                </div>
+                <div class="rail-body">
+                  <div class="release-state">
+                    <span class="status-dot draft" id="release-dot"></span>
+                    <span id="release-label">草稿领先已发布快照</span>
+                  </div>
+                  <div class="change-list" id="change-list">
+                    <div class="change-item">
+                      <span class="kind">页面</span>
+                      <span class="label">快速开始 · 正文更新</span>
+                    </div>
+                    <div class="change-item">
+                      <span class="kind">页面</span>
+                      <span class="label">Webhook 签名校验 · 正文更新</span>
+                    </div>
+                    <div class="change-item">
+                      <span class="kind">分组</span>
+                      <span class="label">退款 API · 可见性改为公开</span>
+                    </div>
+                  </div>
+                  <button class="btn btn-primary btn-block" type="button" data-open-dialog="publish-dialog" id="rail-publish-btn">
+                    <svg class="icon icon-sm"><use href="#i-upload" /></svg>
+                    发布 v2.1
+                  </button>
+                  <p class="rail-note">
+                    发布把本版全部草稿提升为已发布快照。可见性保持节点上已有的值；latest 不会自动切换。
+                  </p>
+                </div>
+              </section>
+
+              <section class="rail-card">
+                <div class="rail-head">
+                  <h3>OpenAPI 规格</h3>
+                  <button class="btn btn-sm btn-ghost" type="button" data-open-dialog="import-dialog">
+                    <svg class="icon icon-sm"><use href="#i-plus" /></svg>
+                    导入
+                  </button>
+                </div>
+                <div class="rail-body">
+                  <div class="spec-list">
+                    <div class="spec-item">
+                      <svg class="icon"><use href="#i-braces" /></svg>
+                      <div class="meta">
+                        <div class="name">支付开放 API v2</div>
+                        <div class="sub">6 个操作 · 草稿保存于 12-13</div>
+                      </div>
+                      <span class="badge badge-draft" data-pending-badge>草稿</span>
+                    </div>
+                    <div class="spec-item">
+                      <svg class="icon"><use href="#i-braces" /></svg>
+                      <div class="meta">
+                        <div class="name">Webhook 事件 v2</div>
+                        <div class="sub">3 个操作 · 草稿保存于 12-10</div>
+                      </div>
+                      <span class="badge badge-published">已同步</span>
+                    </div>
+                  </div>
+                  <p class="rail-note">
+                    再次导入相同规格只覆盖草稿，不影响已发布副本；解析失败会整次拒绝，不写入半份数据。
+                  </p>
+                </div>
+              </section>
+
+              <section class="rail-card">
+                <div class="rail-head">
+                  <h3>导出</h3>
+                </div>
+                <div class="rail-body" style="grid-template-columns: 1fr 1fr; display: grid; gap: 8px">
+                  <button class="btn btn-sm" type="button" data-demo-toast="已导出 Markdown 压缩包（原型演示）">
+                    <svg class="icon icon-sm"><use href="#i-download" /></svg>
+                    Markdown
+                  </button>
+                  <button class="btn btn-sm" type="button" data-demo-toast="已导出 OpenAPI 规格（原型演示）">
+                    <svg class="icon icon-sm"><use href="#i-download" /></svg>
+                    OpenAPI
+                  </button>
+                </div>
+              </section>
+            </aside>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- 发布确认 -->
+    <dialog id="publish-dialog" aria-labelledby="publish-title">
+      <div class="dialog-card">
+        <div class="dialog-head">
+          <div>
+            <h2 id="publish-title">发布 v2.1</h2>
+            <p class="sub">以下草稿变更将写成这一版的已发布快照，门户会立即按新快照读取。</p>
+          </div>
+          <button class="dialog-close" type="button" data-close-dialog aria-label="关闭">
+            <svg class="icon"><use href="#i-x" /></svg>
+          </button>
+        </div>
+        <div class="dialog-body">
+          <ul class="summary-list">
+            <li>
+              <svg class="icon icon-sm"><use href="#i-check-circle" /></svg>
+              <span>3 项草稿变更：快速开始、Webhook 签名校验、退款 API</span>
+            </li>
+            <li>
+              <svg class="icon icon-sm"><use href="#i-check-circle" /></svg>
+              <span>可见性保持不变：公开 4 项、内部 2 项</span>
+            </li>
+            <li>
+              <svg class="icon icon-sm"><use href="#i-check-circle" /></svg>
+              <span>草稿规格冻结为这一版的已发布副本</span>
+            </li>
+            <li>
+              <svg class="icon icon-sm warn"><use href="#i-alert" /></svg>
+              <span>latest 仍指向 v2.1，<strong>不会自动切换</strong>；其它版本的内容不受影响</span>
+            </li>
+          </ul>
+          <div class="banner" style="background: var(--surface-sunken)">
+            <svg class="icon icon-sm" style="color: var(--muted); margin-top: 2px"><use href="#i-info" /></svg>
+            <div class="grow">
+              发布只影响已发布快照，草稿仍保留。下线是单独的节点级操作，仅项目管理员可以执行。
+            </div>
+          </div>
+        </div>
+        <div class="dialog-foot">
+          <span class="left">v2.1 · 云杉支付 API</span>
+          <button class="btn" type="button" data-close-dialog>取消</button>
+          <button class="btn btn-primary" type="button" id="confirm-publish">
+            <svg class="icon icon-sm"><use href="#i-upload" /></svg>
+            确认发布 v2.1
+          </button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- 导入规格 -->
+    <dialog id="import-dialog" aria-labelledby="import-title">
+      <div class="dialog-card wide">
+        <div class="dialog-head">
+          <div>
+            <h2 id="import-title">导入 OpenAPI 规格</h2>
+            <p class="sub">解析预览后保存为当前版本的草稿，不会改动已发布副本。</p>
+          </div>
+          <button class="dialog-close" type="button" data-close-dialog aria-label="关闭">
+            <svg class="icon"><use href="#i-x" /></svg>
+          </button>
+        </div>
+
+        <!-- 第一步：输入 -->
+        <div class="dialog-body" id="import-step-1">
+          <div class="segmented" role="tablist" aria-label="导入方式" id="import-mode-tabs">
+            <button type="button" role="tab" aria-selected="true" data-import-mode="paste">粘贴文档</button>
+            <button type="button" role="tab" aria-selected="false" data-import-mode="file">上传文件</button>
+          </div>
+
+          <div data-import-panel="paste">
+            <div class="field">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px">
+                <label class="field-label" for="import-document">OpenAPI 3 文档（JSON 或 YAML）</label>
+                <button class="btn btn-ghost btn-sm" type="button" id="fill-sample">填入示例</button>
+              </div>
+              <textarea
+                class="textarea spec-textarea"
+                id="import-document"
+                rows="8"
+                placeholder="openapi: 3.0.3&#10;info:&#10;  title: 云杉支付开放 API v2&#10;  version: 2.1.0&#10;paths:&#10;  /v2/payments:&#10;    post:&#10;      summary: 创建支付单"
+              ></textarea>
+              <span class="field-hint">只接受 OpenAPI 3（JSON 或 YAML）。规格无法解析时整次拒绝。</span>
+            </div>
+          </div>
+
+          <div data-import-panel="file" hidden>
+            <label class="dropzone" for="import-file">
+              <svg class="icon"><use href="#i-upload" /></svg>
+              <span><strong>选择文件</strong> 或把 OpenAPI 文件拖到这里</span>
+              <span style="font-size: 12px">支持 .yaml / .yml / .json，最大 5 MB</span>
+            </label>
+            <input
+              id="import-file"
+              type="file"
+              accept=".yaml,.yml,.json"
+              class="sr-only"
+            />
+            <p class="field-hint" id="import-file-name" style="margin-top: 8px; text-align: center">
+              还没有选择文件
+            </p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="import-replace">替换已有规格（可选）</label>
+            <select class="select" id="import-replace">
+              <option value="">作为新规格导入</option>
+              <option value="pay-v2">支付开放 API v2 · 6 个操作</option>
+              <option value="webhook-v2">Webhook 事件 v2 · 3 个操作</option>
+            </select>
+            <span class="field-hint">选择已有规格会覆盖它的草稿，不改动已发布副本。</span>
+          </div>
+          <p class="field-error" id="import-error" role="alert" hidden>
+            <svg class="icon icon-sm"><use href="#i-alert" /></svg>
+            <span>请先粘贴 OpenAPI 文档或选择文件。</span>
+          </p>
+        </div>
+
+        <!-- 第二步：预览 -->
+        <div class="dialog-body" id="import-step-2" hidden>
+          <div class="preview-box">
+            <div class="preview-box-head">
+              <span>
+                <strong>云杉支付开放 API v2</strong>
+                <span class="muted" style="margin-left: 6px">2.1.0 · OpenAPI 3.0.3</span>
+              </span>
+              <span class="badge badge-published">可导入 · 6 个操作</span>
+            </div>
+            <div class="op-list">
+              <div class="op-row">
+                <span class="method method-post">POST</span>
+                <span class="path">/v2/payments</span>
+                <span class="sum">创建支付单 · 支付 API</span>
+              </div>
+              <div class="op-row">
+                <span class="method method-get">GET</span>
+                <span class="path">/v2/payments/{payment_id}</span>
+                <span class="sum">查询支付单 · 支付 API</span>
+              </div>
+              <div class="op-row">
+                <span class="method method-post">POST</span>
+                <span class="path">/v2/payments/{payment_id}/capture</span>
+                <span class="sum">确认收款 · 支付 API</span>
+              </div>
+              <div class="op-row">
+                <span class="method method-post">POST</span>
+                <span class="path">/v2/refunds</span>
+                <span class="sum">创建退款 · 退款 API</span>
+              </div>
+              <div class="op-row">
+                <span class="method method-get">GET</span>
+                <span class="path">/v2/refunds/{refund_id}</span>
+                <span class="sum">查询退款 · 退款 API</span>
+              </div>
+              <div class="op-row">
+                <span class="method method-post">POST</span>
+                <span class="path">/v2/webhook-test</span>
+                <span class="sum">发送测试事件 · 事件</span>
+              </div>
+            </div>
+          </div>
+          <div class="banner banner-info">
+            <svg class="icon"><use href="#i-info" /></svg>
+            <div class="grow">
+              将生成 <strong>3 个 API 分组</strong>（支付 API、退款 API、事件），默认可见性为<strong>内部</strong>。门户只有在项目管理员把分组改为公开并发布这一版后才会显示。
+            </div>
+          </div>
+        </div>
+
+        <!-- 第三步：成功 -->
+        <div class="dialog-body" id="import-step-3" hidden>
+          <div class="import-success">
+            <span class="ok-ring"><svg class="icon"><use href="#i-check" /></svg></span>
+            <h3>已保存为草稿</h3>
+            <p>
+              支付开放 API v2（6 个操作，3 个分组）已写入 v2.1 的草稿。已发布快照没有变化，门户在下次发布前不受影响。
+            </p>
+            <span class="badge badge-draft">草稿 · 等待发布</span>
+          </div>
+        </div>
+
+        <div class="dialog-foot">
+          <span class="left" id="import-foot-note">第 1 步，共 2 步</span>
+          <button class="btn" type="button" data-close-dialog id="import-cancel">取消</button>
+          <button class="btn btn-primary" type="button" id="parse-spec">解析预览</button>
+          <button class="btn btn-primary" type="button" id="save-spec" hidden>保存草稿</button>
+          <button class="btn btn-primary" type="button" data-close-dialog id="import-done" hidden>完成</button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- 快搜 -->
+    <dialog id="quick-search-dialog" aria-labelledby="quick-search-label">
+      <div class="dialog-card search-dialog" style="width: min(560px, calc(100vw - 32px))">
+        <div class="dialog-head" style="padding-bottom: 14px">
+          <h2 id="quick-search-label" class="sr-only">快速搜索</h2>
+          <div class="search-input-row" style="flex: 1; padding: 0; border: none">
+            <svg class="icon"><use href="#i-search" /></svg>
+            <input type="text" placeholder="搜索项目、页面或成员…" data-quick-input aria-label="快速搜索" />
+            <span class="kbd">Esc</span>
+          </div>
+        </div>
+        <div class="quick-links" style="border-top: 1px solid var(--line)">
+          <a class="quick-link" href="project.html#versions" data-quick-link>
+            <span class="ql-icon"><svg class="icon"><use href="#i-grid" /></svg></span>
+            <span class="ql-main"><span class="ql-title">项目设置 · 云杉支付 API</span><span class="ql-sub">版本、门户外观、成员与搜索</span></span>
+            <svg class="icon icon-sm"><use href="#i-chevron-right" /></svg>
+          </a>
+          <a class="quick-link" href="editor.html" data-quick-link>
+            <span class="ql-icon"><svg class="icon"><use href="#i-file" /></svg></span>
+            <span class="ql-main"><span class="ql-title">快速开始</span><span class="ql-sub">页面草稿 · v2.1</span></span>
+            <svg class="icon icon-sm"><use href="#i-chevron-right" /></svg>
+          </a>
+          <a class="quick-link" href="portal.html" data-quick-link>
+            <span class="ql-icon"><svg class="icon"><use href="#i-globe" /></svg></span>
+            <span class="ql-main"><span class="ql-title">公开门户 · 快速开始</span><span class="ql-sub">pay.faircopy.app/v2.1</span></span>
+            <svg class="icon icon-sm"><use href="#i-chevron-right" /></svg>
+          </a>
+          <a class="quick-link" href="portal-api.html" data-quick-link>
+            <span class="ql-icon"><svg class="icon"><use href="#i-braces" /></svg></span>
+            <span class="ql-main"><span class="ql-title">公开门户 · 支付 API</span><span class="ql-sub">API 参考分组</span></span>
+            <svg class="icon icon-sm"><use href="#i-chevron-right" /></svg>
+          </a>
+          <a class="quick-link" href="audit.html" data-quick-link>
+            <span class="ql-icon"><svg class="icon"><use href="#i-history" /></svg></span>
+            <span class="ql-main"><span class="ql-title">审计日志</span><span class="ql-sub">发布、导入、成员变更</span></span>
+            <svg class="icon icon-sm"><use href="#i-chevron-right" /></svg>
+          </a>
+        </div>
+        <div class="search-foot">
+          <span class="hint"><span class="kbd">↑</span><span class="kbd">↓</span> 选择</span>
+          <span class="hint"><span class="kbd">↵</span> 打开</span>
+          <span class="hint right"><span class="kbd">Esc</span> 关闭</span>
+        </div>
+      </div>
+    </dialog>
+
+    <div class="toast-region" aria-live="polite"></div>
+    <script src="assets/prototype.js"></script>
+    <script>
+      (function () {
+        const $ = (s) => document.querySelector(s);
+        const $$ = (s) => Array.from(document.querySelectorAll(s));
+
+        // 演示 toast
+        $$("[data-demo-toast]").forEach((btn) => {
+          btn.addEventListener("click", () => window.fcToast(btn.getAttribute("data-demo-toast")));
+        });
+
+        // 分组可见性 & 下线
+        $$("[data-toggle-visibility]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const row = btn.closest(".content-row");
+            const badge = row.querySelector("[data-visibility-badge]");
+            const isPublic = badge.classList.contains("badge-public");
+            badge.className = "badge " + (isPublic ? "badge-internal" : "badge-public");
+            badge.innerHTML = isPublic
+              ? '<svg class="icon"><use href="#i-lock"/></svg>内部'
+              : '<svg class="icon"><use href="#i-globe"/></svg>公开';
+            btn.textContent = isPublic ? "改为公开" : "改为内部";
+            window.fcToast(
+              isPublic
+                ? "已改为内部。保存后门户下次读取会按新可见性过滤。"
+                : "已改为公开。发布这一版后门户才会显示。"
+            );
+          });
+        });
+        $$("[data-unpublish]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            window.fcToast(`原型演示：下线「${btn.getAttribute("data-unpublish")}」。已发布快照撤下，草稿保留。`, { warn: true });
+          });
+        });
+
+        // 发布
+        function publish() {
+          document.getElementById("publish-dialog").close();
+          const banner = $("#version-banner");
+          banner.className = "banner banner-success";
+          banner.innerHTML = `
+            <svg class="icon"><use href="#i-check-circle"/></svg>
+            <div class="grow"><strong>已发布 v2.1。</strong>草稿与已发布快照已同步；latest 保持不变。</div>`;
+          $$("[data-pending-badge]").forEach((badge) => {
+            badge.className = "badge badge-published";
+            badge.textContent = "已同步";
+            badge.removeAttribute("data-pending-badge");
+          });
+          const releaseBadge = $("#release-badge");
+          releaseBadge.className = "badge badge-published";
+          releaseBadge.textContent = "已同步";
+          const dot = $("#release-dot");
+          dot.className = "status-dot synced";
+          $("#release-label").textContent = "草稿与已发布快照一致";
+          $$("#change-list .change-item").forEach((item) => {
+            item.classList.add("done");
+            item.querySelector(".kind").textContent = "已发布";
+          });
+          $$("button[data-open-dialog='publish-dialog']").forEach((btn) => {
+            btn.disabled = true;
+            btn.innerHTML =
+              btn.id === "rail-publish-btn"
+                ? '<svg class="icon icon-sm"><use href="#i-check"/></svg>已同步'
+                : '<svg class="icon icon-sm"><use href="#i-check"/></svg>已发布';
+          });
+          window.fcToast("v2.1 已发布 · 3 项草稿变更已成为快照，latest 保持不变");
+        }
+        $("#confirm-publish").addEventListener("click", publish);
+
+        // 导入规格
+        const dialog = document.getElementById("import-dialog");
+        const step1 = document.getElementById("import-step-1");
+        const step2 = document.getElementById("import-step-2");
+        const step3 = document.getElementById("import-step-3");
+        const parseBtn = document.getElementById("parse-spec");
+        const saveBtn = document.getElementById("save-spec");
+        const cancelBtn = document.getElementById("import-cancel");
+        const doneBtn = document.getElementById("import-done");
+        const footNote = document.getElementById("import-foot-note");
+        const docArea = document.getElementById("import-document");
+        const errorEl = document.getElementById("import-error");
+        const fileInput = document.getElementById("import-file");
+        const fileName = document.getElementById("import-file-name");
+        let mode = "paste";
+
+        function setStep(step) {
+          step1.hidden = step !== 1;
+          step2.hidden = step !== 2;
+          step3.hidden = step !== 3;
+          parseBtn.hidden = step !== 1;
+          saveBtn.hidden = step !== 2;
+          doneBtn.hidden = step !== 3;
+          cancelBtn.hidden = step === 3;
+          footNote.textContent =
+            step === 1 ? "第 1 步，共 2 步 · 解析预览" : step === 2 ? "第 2 步，共 2 步 · 确认保存" : "导入完成";
+        }
+        function resetImport() {
+          setStep(1);
+          errorEl.hidden = true;
+          docArea.value = "";
+          fileInput.value = "";
+          fileName.textContent = "还没有选择文件";
+          document.getElementById("import-replace").value = "";
+          document
+            .querySelectorAll("[data-import-mode]")
+            .forEach((b) =>
+              b.setAttribute("aria-selected", b.getAttribute("data-import-mode") === "paste" ? "true" : "false")
+            );
+          $$("[data-import-panel]").forEach((p) => {
+            p.hidden = p.getAttribute("data-import-panel") !== "paste";
+          });
+          mode = "paste";
+        }
+        dialog.addEventListener("close", resetImport);
+
+        $$("[data-import-mode]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            mode = btn.getAttribute("data-import-mode");
+            $$("[data-import-mode]").forEach((b) =>
+              b.setAttribute("aria-selected", b === btn ? "true" : "false")
+            );
+            $$("[data-import-panel]").forEach((p) => {
+              p.hidden = p.getAttribute("data-import-panel") !== mode;
+            });
+            errorEl.hidden = true;
+          });
+        });
+
+        document.getElementById("fill-sample").addEventListener("click", () => {
+          docArea.value = `openapi: 3.0.3
+info:
+  title: 云杉支付开放 API v2
+  version: 2.1.0
+servers:
+  - url: https://api.yunshan.dev
+tags:
+  - name: 支付 API
+  - name: 退款 API
+  - name: 事件
+paths:
+  /v2/payments:
+    post:
+      tags: [支付 API]
+      summary: 创建支付单
+  /v2/refunds:
+    post:
+      tags: [退款 API]
+      summary: 创建退款`;
+          errorEl.hidden = true;
+        });
+
+        fileInput.addEventListener("change", () => {
+          const file = fileInput.files && fileInput.files[0];
+          fileName.textContent = file ? `已选择 ${file.name}（${Math.max(1, Math.round(file.size / 1024))} KB）` : "还没有选择文件";
+          errorEl.hidden = true;
+        });
+
+        parseBtn.addEventListener("click", () => {
+          if (mode === "paste" && !docArea.value.trim()) {
+            errorEl.hidden = false;
+            errorEl.querySelector("span").textContent = "请先粘贴 OpenAPI 文档，或点击「填入示例」。";
+            return;
+          }
+          if (mode === "file" && !(fileInput.files && fileInput.files[0])) {
+            errorEl.hidden = false;
+            errorEl.querySelector("span").textContent = "请先选择一个 OpenAPI 文件。";
+            return;
+          }
+          errorEl.hidden = true;
+          setStep(2);
+        });
+        saveBtn.addEventListener("click", () => setStep(3));
+
+        // 初始
+        setStep(1);
+      })();
+    </script>
+  </body>
+</html>

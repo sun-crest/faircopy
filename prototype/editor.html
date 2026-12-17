@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>快速开始 · 编辑草稿 · Faircopy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="assets/theme.js"></script>
+    <link rel="stylesheet" href="assets/styles.css" />
+    <link rel="stylesheet" href="assets/themes.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#markdown-input">跳到编辑器</a>
+    <div class="editor-app">
+      <header class="editor-top">
+        <a class="editor-back" href="version.html">
+          <svg class="icon icon-sm"><use href="#i-arrow-left" /></svg>
+          <span class="hide-sm">返回</span> v2.1
+        </a>
+        <span class="sep" style="color: var(--line-strong)">/</span>
+        <nav class="editor-crumb" aria-label="面包屑">
+          <span class="hide-sm">云杉支付 API</span>
+          <span class="sep hide-sm">/</span>
+          <span class="doc-name">快速开始</span>
+        </nav>
+        <span class="editor-state" id="save-state">
+          <span class="status-dot"></span>
+          <span class="hide-sm" id="save-state-text">草稿有改动</span>
+        </span>
+        <div class="editor-actions">
+          <button class="btn btn-sm only-narrow" type="button" id="toggle-preview-btn">
+            <svg class="icon icon-sm"><use href="#i-eye" /></svg>
+            <span class="hide-sm" id="toggle-preview-label">预览</span>
+          </button>
+          <button
+            class="btn btn-ghost btn-icon"
+            type="button"
+            aria-label="更多操作"
+            title="更多操作"
+            data-demo-toast="导出当前页面、查看历史版本等操作在原型中略过。"
+          >
+            <svg class="icon"><use href="#i-more" /></svg>
+          </button>
+          <button class="btn btn-primary btn-sm" type="button" id="save-btn">
+            <svg class="icon icon-sm"><use href="#i-check" /></svg>
+            保存草稿
+          </button>
+        </div>
+      </header>
+
+      <div class="editor-meta">
+        <div class="meta-slug">
+          <span class="prefix">/v2.1/</span>
+          <input
+            type="text"
+            value="getting-started"
+            aria-label="页面路径"
+            id="slug-input"
+            spellcheck="false"
+          />
+        </div>
+        <span class="badge badge-public" id="visibility-badge">
+          <svg class="icon"><use href="#i-globe" /></svg>公开
+        </span>
+        <span class="badge badge-draft" id="draft-badge">草稿有改动</span>
+        <label
+          style="display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; margin-left: 2px"
+        >
+          可见性
+          <select
+            class="select select-sm"
+            id="visibility-select"
+            aria-label="页面可见性"
+            style="width: 86px"
+          >
+            <option value="public" selected>公开</option>
+            <option value="internal">内部</option>
+          </select>
+        </label>
+        <span class="meta-spacer"></span>
+        <span>作者 林知远</span>
+        <span>·</span>
+        <span>已发布快照 12-14 10:32</span>
+      </div>
+
+      <div class="editor-split" id="editor-split">
+        <!-- 编辑区 -->
+        <section class="editor-pane" aria-label="Markdown 编辑器">
+          <div class="pane-head">
+            <span class="pane-title">Markdown</span>
+            <div class="toolbar" role="toolbar" aria-label="格式工具栏">
+              <button class="tool-btn" type="button" data-insert="bold" title="加粗" aria-label="加粗">
+                <strong>B</strong>
+              </button>
+              <button class="tool-btn" type="button" data-insert="italic" title="斜体" aria-label="斜体">
+                <em style="font-family: var(--font-serif)">I</em>
+              </button>
+              <span class="tool-sep"></span>
+              <button class="tool-btn" type="button" data-insert="heading" title="二级标题" aria-label="二级标题">
+                H
+              </button>
+              <button class="tool-btn" type="button" data-insert="link" title="文档链接" aria-label="插入文档链接">
+                <svg class="icon icon-sm"><use href="#i-link" /></svg>
+              </button>
+              <button class="tool-btn" type="button" data-insert="code" title="行内代码" aria-label="行内代码">
+                <svg class="icon icon-sm"><use href="#i-code" /></svg>
+              </button>
+              <span class="tool-sep"></span>
+              <button class="tool-btn" type="button" data-insert="list" title="无序列表" aria-label="无序列表">
+                <svg class="icon icon-sm"><use href="#i-list" /></svg>
+              </button>
+              <button class="tool-btn" type="button" data-insert="quote" title="提示块" aria-label="提示块">
+                <span style="font-family: var(--font-serif); font-size: 17px; line-height: 1">“</span>
+              </button>
+              <span class="tool-sep"></span>
+              <button class="tool-btn" type="button" data-insert="image" title="上传并插入图片" aria-label="上传并插入图片">
+                <svg class="icon icon-sm"><use href="#i-image" /></svg>
+              </button>
+              <button class="tool-btn" type="button" data-insert="file" title="上传并插入附件" aria-label="上传并插入附件">
+                <svg class="icon icon-sm"><use href="#i-paperclip" /></svg>
+              </button>
+            </div>
+          </div>
+          <div class="editor-body">
+            <div class="gutter" id="gutter" aria-hidden="true">1</div>
+            <textarea
+              class="code-input"
+              id="markdown-input"
+              spellcheck="false"
+              aria-label="Markdown 正文"
+            ># 快速开始
+
+欢迎使用云杉支付 API。本指南将带你在**五分钟内**完成第一笔支付：创建支付单、确认收款，并处理异步回调。
+
+> **提示**
+> 测试环境的所有请求都使用 `https://api-sandbox.yunshan.dev`，不会产生真实资金流转。
+
+## 准备工作
+
+开始之前，请确认你已经在控制台创建应用，并取得测试环境的 API Key：
+
+- **应用 ID**：`app_test_7f3a`
+- **API Key**：在「开发者 → 密钥」中创建，只显示一次
+- **回调地址**：用于接收支付事件通知的 HTTPS 地址
+
+## 第一步：创建支付单
+
+调用 `POST /v2/payments` 创建支付单。金额以**分**为单位，并使用 `Idempotency-Key` 防止重复下单。
+
+```bash
+curl https://api-sandbox.yunshan.dev/v2/payments \
+  -H "Authorization: Bearer sk_test_xxx" \
+  -H "Idempotency-Key: 8f1c2a-001" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "amount": 12800,
+    "currency": "CNY",
+    "description": "年度会员"
+  }'
+```
+
+接口会返回支付单对象，其中 `client_secret` 用于唤起收银台：
+
+```json
+{
+  "id": "pay_8f1c2a9d",
+  "status": "pending",
+  "amount": 12800,
+  "currency": "CNY",
+  "client_secret": "cs_live_9a2f..."
+}
+```
+
+## 第二步：确认收款
+
+支付完成后，你可以通过 `GET /v2/payments/{payment_id}` 查询最新状态，或在需要时手动确认收款。
+
+| 状态 | 说明 |
+| --- | --- |
+| `pending` | 等待用户付款 |
+| `succeeded` | 收款成功，可以发起退款 |
+| `failed` | 支付失败，可重新创建支付单 |
+
+## 第三步：处理回调
+
+在「开发者 → Webhook」中配置回调地址后，支付状态变化会以事件形式推送。请务必校验签名，详见 [Webhook 签名校验](webhooks)。
+
+> **注意**
+> 不要在客户端代码中保存 API Key。所有请求都应从你的服务端发起。
+
+## 下一步
+
+- [身份认证](authentication)：了解测试与生产密钥的差异
+- [Webhook 签名校验](webhooks)：使用 HMAC-SHA256 验证回调
+- [支付 API 参考](payments)：查看完整参数与错误码</textarea>
+          </div>
+        </section>
+
+        <!-- 预览区 -->
+        <section class="preview-pane" aria-label="实时预览">
+          <div class="pane-head preview-head">
+            <div style="display: flex; align-items: center; gap: 10px">
+              <span class="pane-title">实时预览</span>
+              <span class="preview-label">
+                <svg class="icon icon-sm"><use href="#i-globe" /></svg>
+                公开门户样式 · v2.1
+              </span>
+            </div>
+            <span class="badge badge-public">公开</span>
+          </div>
+          <div class="preview-inner">
+            <article class="preview-doc prose" id="preview-doc"></article>
+          </div>
+        </section>
+      </div>
+
+      <footer class="editor-statusbar">
+        <span>Markdown</span>
+        <span id="char-count">0 字符</span>
+        <span id="line-count">0 行</span>
+        <div class="right">
+          <span>草稿编辑不影响已发布快照</span>
+          <span class="live">实时预览</span>
+        </div>
+      </footer>
+    </div>
+
+    <div class="toast-region" aria-live="polite"></div>
+    <script src="assets/prototype.js"></script>
+    <script>
+      (function () {
+        const input = document.getElementById("markdown-input");
+        const preview = document.getElementById("preview-doc");
+        const gutter = document.getElementById("gutter");
+        const charCount = document.getElementById("char-count");
+        const lineCount = document.getElementById("line-count");
+        const saveState = document.getElementById("save-state");
+        const saveStateText = document.getElementById("save-state-text");
+        const draftBadge = document.getElementById("draft-badge");
+        const esc = window.fcEscapeHtml;
+        let savedText = "";
+
+        const LINK_MAP = {
+          authentication: "portal.html",
+          webhooks: "portal.html",
+          payments: "portal-api.html",
+          refunds: "portal-api.html",
+        };
+
+        function inline(text) {
+          let out = esc(text);
+          out = out.replace(/`([^`]+)`/g, "<code>$1</code>");
+          out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+          out = out.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+          out = out.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (m, label, href) => {
+            if (LINK_MAP[href]) return `<a href="${LINK_MAP[href]}">${label}</a>`;
+            if (/^https?:\/\//.test(href)) return `<a href="${href}">${label}</a>`;
+            return `<span class="unavailable-link">${label}（不可用）</span>`;
+          });
+          return out;
+        }
+
+        function splitRow(line) {
+          return line
+            .trim()
+            .replace(/^\|/, "")
+            .replace(/\|$/, "")
+            .split("|")
+            .map((c) => c.trim());
+        }
+
+        function render(md) {
+          const lines = md.replace(/\r\n/g, "\n").split("\n");
+          const blocks = [];
+          let i = 0;
+          while (i < lines.length) {
+            const line = lines[i];
+            if (/^```/.test(line)) {
+              const lang = line.slice(3).trim();
+              const buf = [];
+              i++;
+              while (i < lines.length && !/^```/.test(lines[i])) {
+                buf.push(lines[i]);
+                i++;
+              }
+              i++;
+              blocks.push(
+                `<div class="code-block"><div class="code-head"><span class="code-lang">${esc(
+                  lang || "text"
+                )}</span></div><pre><code>${esc(buf.join("\n"))}</code></pre></div>`
+              );
+              continue;
+            }
+            if (!line.trim()) {
+              i++;
+              continue;
+            }
+            const heading = /^(#{1,3}) (.*)$/.exec(line);
+            if (heading) {
+              const lvl = heading[1].length;
+              blocks.push(`<h${lvl}>${inline(heading[2])}</h${lvl}>`);
+              i++;
+              continue;
+            }
+            if (/^---+\s*$/.test(line)) {
+              blocks.push("<hr/>");
+              i++;
+              continue;
+            }
+            if (/^>\s?/.test(line)) {
+              const buf = [];
+              while (i < lines.length && /^>\s?/.test(lines[i])) {
+                buf.push(lines[i].replace(/^>\s?/, ""));
+                i++;
+              }
+              blocks.push(
+                `<div class="callout"><svg class="icon"><use href="#i-info"/></svg><div>${inline(
+                  buf.join(" ")
+                )}</div></div>`
+              );
+              continue;
+            }
+            if (
+              /^\|/.test(line) &&
+              i + 1 < lines.length &&
+              /^\|?[\s:|-]+\|/.test(lines[i + 1])
+            ) {
+              const header = splitRow(line);
+              i += 2;
+              const rows = [];
+              while (i < lines.length && /^\|/.test(lines[i])) {
+                rows.push(splitRow(lines[i]));
+                i++;
+              }
+              blocks.push(
+                `<table><thead><tr>${header
+                  .map((h) => `<th>${inline(h)}</th>`)
+                  .join("")}</tr></thead><tbody>${rows
+                  .map((r) => `<tr>${r.map((c) => `<td>${inline(c)}</td>`).join("")}</tr>`)
+                  .join("")}</tbody></table>`
+              );
+              continue;
+            }
+            if (/^[-*] /.test(line)) {
+              const items = [];
+              while (i < lines.length && /^[-*] /.test(lines[i])) {
+                items.push(lines[i].replace(/^[-*] /, ""));
+                i++;
+              }
+              blocks.push(`<ul>${items.map((it) => `<li>${inline(it)}</li>`).join("")}</ul>`);
+              continue;
+            }
+            const buf = [line];
+            i++;
+            while (
+              i < lines.length &&
+              lines[i].trim() &&
+              !/^(```|#{1,3} |> |[-*] |\||---+\s*$)/.test(lines[i])
+            ) {
+              buf.push(lines[i]);
+              i++;
+            }
+            blocks.push(`<p>${inline(buf.join(" "))}</p>`);
+          }
+          return blocks.join("\n");
+        }
+
+        function setDirty(dirty) {
+          if (dirty) {
+            saveState.classList.remove("saved");
+            saveStateText.textContent = "草稿有改动";
+            draftBadge.className = "badge badge-draft";
+            draftBadge.textContent = "草稿有改动";
+          } else {
+            saveState.classList.add("saved");
+            saveStateText.textContent = "草稿已保存";
+            draftBadge.className = "badge badge-published";
+            draftBadge.textContent = "草稿已保存";
+          }
+        }
+
+        function update() {
+          const value = input.value;
+          preview.innerHTML = render(value);
+          const lines = value.split("\n").length;
+          gutter.textContent = Array.from({ length: lines }, (_, i) => i + 1).join("\n");
+          charCount.textContent = `${value.length} 字符`;
+          lineCount.textContent = `${lines} 行`;
+          setDirty(value !== savedText);
+        }
+
+        input.addEventListener("input", update);
+        input.addEventListener("scroll", () => {
+          gutter.scrollTop = input.scrollTop;
+        });
+
+        // 工具栏插入
+        const SNIPPETS = {
+          bold: ["**", "**", "加粗文本"],
+          italic: ["*", "*", "斜体文本"],
+          heading: ["## ", "", "小节标题"],
+          link: ["[", "](authentication)", "链接文字"],
+          code: ["`", "`", "code"],
+          list: ["- ", "", "列表项"],
+          quote: ["> **提示**\n> ", "", "在这里填写提示内容"],
+        };
+
+        function insertText(before, after, placeholder) {
+          const start = input.selectionStart;
+          const end = input.selectionEnd;
+          const selected = input.value.slice(start, end) || placeholder;
+          const next =
+            input.value.slice(0, start) + before + selected + after + input.value.slice(end);
+          input.value = next;
+          const cursorStart = start + before.length;
+          input.focus();
+          input.setSelectionRange(cursorStart, cursorStart + selected.length);
+          update();
+        }
+
+        function insertBlock(text) {
+          const start = input.selectionStart;
+          const needsNewline = start > 0 && input.value[start - 1] !== "\n";
+          const insert = (needsNewline ? "\n" : "") + text;
+          input.value = input.value.slice(0, start) + insert + input.value.slice(input.selectionEnd);
+          const pos = start + insert.length;
+          input.focus();
+          input.setSelectionRange(pos, pos);
+          update();
+        }
+
+        document.querySelectorAll("[data-insert]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const kind = btn.getAttribute("data-insert");
+            if (kind === "image") {
+              insertBlock("![支付流程示意.svg](/api/attachments/att_chart.svg)\n");
+              window.fcToast("附件已上传并插入正文。保存草稿后写入这一版。");
+            } else if (kind === "file") {
+              insertBlock("[对账文件示例.csv](/api/attachments/att_csv)\n");
+              window.fcToast("附件已上传并插入正文。保存草稿后写入这一版。");
+            } else {
+              const s = SNIPPETS[kind];
+              if (kind === "heading" || kind === "list" || kind === "quote") {
+                const start = input.selectionStart;
+                const lineStart = input.value.lastIndexOf("\n", start - 1) + 1;
+                const lineEnd = input.value.indexOf("\n", input.selectionEnd);
+                const end = lineEnd === -1 ? input.value.length : lineEnd;
+                const current = input.value.slice(lineStart, end) || s[2];
+                const nextText = `${s[0]}${current}${s[1]}`;
+                input.value =
+                  input.value.slice(0, lineStart) + nextText + input.value.slice(end);
+                input.focus();
+                input.setSelectionRange(
+                  lineStart + s[0].length,
+                  lineStart + s[0].length + current.length
+                );
+                update();
+              } else {
+                insertText(s[0], s[1], s[2]);
+              }
+            }
+          });
+        });
+
+        // 保存
+        document.getElementById("save-btn").addEventListener("click", () => {
+          savedText = input.value;
+          setDirty(false);
+          window.fcToast("草稿已保存。已发布快照没有变化。");
+        });
+
+        // 可见性
+        const visibilitySelect = document.getElementById("visibility-select");
+        const visibilityBadge = document.getElementById("visibility-badge");
+        visibilitySelect.addEventListener("change", () => {
+          const isPublic = visibilitySelect.value === "public";
+          visibilityBadge.className = "badge " + (isPublic ? "badge-public" : "badge-internal");
+          visibilityBadge.innerHTML = isPublic
+            ? '<svg class="icon"><use href="#i-globe"/></svg>公开'
+            : '<svg class="icon"><use href="#i-lock"/></svg>内部';
+          window.fcToast(
+            isPublic
+              ? "可见性已改为公开。发布这一版后门户才会显示。"
+              : "可见性已改为内部。发布后门户会按新值过滤。"
+          );
+        });
+
+        // 移动端切换预览
+        const split = document.getElementById("editor-split");
+        const toggleBtn = document.getElementById("toggle-preview-btn");
+        toggleBtn.addEventListener("click", () => {
+          const showing = split.classList.toggle("show-preview");
+          const use = toggleBtn.querySelector("use");
+          const label = document.getElementById("toggle-preview-label");
+          use.setAttribute("href", showing ? "#i-pencil" : "#i-eye");
+          if (label) label.textContent = showing ? "编辑" : "预览";
+        });
+
+        document.querySelectorAll("[data-demo-toast]").forEach((btn) => {
+          btn.addEventListener("click", () => window.fcToast(btn.getAttribute("data-demo-toast")));
+        });
+
+        update();
+      })();
+    </script>
+  </body>
+</html>

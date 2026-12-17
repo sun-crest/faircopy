@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>审计日志 · Faircopy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="assets/theme.js"></script>
+    <link rel="stylesheet" href="assets/styles.css" />
+    <link rel="stylesheet" href="assets/themes.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <div class="app">
+      <aside class="sidebar" aria-label="工作区导航">
+        <div class="sidebar-brand">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="9" class="bm-bg" />
+            <path
+              d="M10 8.5h8.2L22 12.2V23a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 9 23V10a1.5 1.5 0 0 1 1-1.5Z"
+              class="bm-paper"
+            />
+            <path d="M18 8.5v4h4" class="bm-fold" />
+            <path
+              d="M12.5 16h6M12.5 19h4"
+              class="bm-line"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              fill="none"
+            />
+          </svg>
+          <span class="brand-word">Fair<em>copy</em></span>
+        </div>
+
+        <button class="org-switch" type="button" title="切换组织（原型）">
+          <span class="org-avatar">云</span>
+          <span class="org-switch-text">
+            <span class="org-switch-name">云杉科技</span>
+            <span class="org-switch-role">拥有者 · 2 个组织</span>
+          </span>
+          <svg class="icon icon-sm"><use href="#i-chevron-down" /></svg>
+        </button>
+
+        <div class="side-section">
+          <div class="side-label">工作区</div>
+          <nav class="side-nav" aria-label="组织">
+            <a class="side-link" href="index.html">
+              <svg class="icon"><use href="#i-grid" /></svg>
+              项目
+              <span class="count">3</span>
+            </a>
+            <a class="side-link" href="index.html#members">
+              <svg class="icon"><use href="#i-users" /></svg>
+              成员
+              <span class="count">5</span>
+            </a>
+            <a class="side-link active" href="audit.html" aria-current="page">
+              <svg class="icon"><use href="#i-audit" /></svg>
+              审计日志
+            </a>
+          </nav>
+        </div>
+
+        <div class="side-section">
+          <div class="side-label">项目</div>
+          <div class="side-projects">
+            <a class="side-project" href="project.html">
+              <span class="pdot" style="background: #2e8b6b"></span>
+              云杉支付 API
+              <span class="tag">v2.1</span>
+            </a>
+            <a class="side-project" href="project.html">
+              <span class="pdot" style="background: #5c7bf0"></span>
+              订阅计费 API
+              <span class="tag">v1.4</span>
+            </a>
+            <a class="side-project" href="project.html">
+              <span class="pdot" style="background: #c08a4a"></span>
+              开放平台指南
+              <span class="tag">草稿</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="sidebar-foot">
+          <div class="user-card">
+            <span class="avatar avatar-sm av-terra">林</span>
+            <span class="user-card-text">
+              <span class="user-card-name">林知远</span>
+              <span class="user-card-mail">zhiyuan@yunshan.dev</span>
+            </span>
+          </div>
+          <a class="btn btn-icon" href="auth.html" aria-label="退出登录" title="退出登录">
+            <svg class="icon"><use href="#i-logout" /></svg>
+          </a>
+        </div>
+      </aside>
+      <div class="sidebar-scrim" data-sidebar-close></div>
+
+      <div class="app-main">
+        <header class="topbar">
+          <button class="btn btn-icon menu-btn" type="button" data-sidebar-toggle aria-label="打开导航">
+            <svg class="icon"><use href="#i-menu" /></svg>
+          </button>
+          <nav class="breadcrumbs" aria-label="面包屑">
+            <a href="index.html">云杉科技</a>
+            <span class="sep">/</span>
+            <span class="current">审计日志</span>
+          </nav>
+          <div class="topbar-spacer"></div>
+          <button class="topbar-search" type="button" data-open-quick-search>
+            <svg class="icon icon-sm"><use href="#i-search" /></svg>
+            <span class="label">搜索项目、成员…</span>
+            <span class="kbd">⌘K</span>
+          </button>
+          <a class="topbar-link" href="portal.html">
+            <svg class="icon icon-sm"><use href="#i-globe" /></svg>
+            门户
+          </a>
+        </header>
+
+        <main class="page" id="main">
+          <div class="page-head">
+            <div class="page-head-main">
+              <div class="eyebrow">
+                <svg class="icon icon-sm"><use href="#i-shield" /></svg>
+                组织 · 仅拥有者与组织管理员可见
+              </div>
+              <h1 class="page-title">审计日志</h1>
+              <p class="page-sub">
+                记录成员邀请与移除、角色变更、版本发布与下线、规格导入。只记录操作者、动作、对象与时间，不记录正文。
+              </p>
+            </div>
+            <div class="page-actions">
+              <button
+                class="btn"
+                type="button"
+                data-demo-toast="完整审计导出属于企业化能力，不在第一期范围内。"
+              >
+                <svg class="icon icon-sm"><use href="#i-download" /></svg>
+                导出日志
+              </button>
+            </div>
+          </div>
+
+          <div class="audit-summary" role="group" aria-label="按动作筛选">
+            <button class="chip-btn" type="button" data-audit-filter="all" aria-pressed="true">
+              全部 <span class="muted" style="font-weight: 400">9</span>
+            </button>
+            <button class="chip-btn" type="button" data-audit-filter="release" aria-pressed="false">
+              发布 <span class="muted" style="font-weight: 400">3</span>
+            </button>
+            <button class="chip-btn" type="button" data-audit-filter="import" aria-pressed="false">
+              导入规格 <span class="muted" style="font-weight: 400">2</span>
+            </button>
+            <button class="chip-btn" type="button" data-audit-filter="member" aria-pressed="false">
+              成员与角色 <span class="muted" style="font-weight: 400">3</span>
+            </button>
+            <button class="chip-btn" type="button" data-audit-filter="unpublish" aria-pressed="false">
+              下线 <span class="muted" style="font-weight: 400">1</span>
+            </button>
+          </div>
+
+          <div class="card card-flush">
+            <div class="content-card-head" style="border-bottom: 1px solid var(--line)">
+              <h2 style="font-size: 19px">
+                最近活动
+                <span class="badge badge-neutral" id="audit-count">9 条</span>
+              </h2>
+              <span class="muted" style="font-size: 12.5px">按时区 UTC+8 显示 · 保留最近 90 天</span>
+            </div>
+            <div class="table-wrap">
+              <table class="table" id="audit-table">
+                <thead>
+                  <tr>
+                    <th>时间</th>
+                    <th>操作者</th>
+                    <th>动作</th>
+                    <th>对象</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-audit-kind="release">
+                    <td class="audit-when">2026-12-14 10:32</td>
+                    <td>
+                      <div class="member-cell">
+                        <span class="avatar avatar-sm av-terra">林</span>
+                        <span class="member-name">林知远</span>
+                      </div>
+                    </td>
+                    <td><span class="audit-kind release">发布版本</span></td>
+                    <td><strong>云杉支付 API</strong> · v2.1</td>
+                  </tr>
+                  <tr data-audit-kind="import">
+                    <td class="audit-when">2026-12-14 10:20</td>
+                    <td>
+                      <div class="member-cell">
+                        <span class="avatar avatar-sm av-blue">陈</span>
+                        <span class="member-name">陈牧</span>
+                      </div>
+                    </td>
+                    <td><span class="audit-kind import">导入规格</span></td>
+                    <td><strong>云杉支付 API</strong> · v2.1 · 支付开放 API v2（6 个操作）</td>
+                  </tr>
+                  <tr data-audit-kind="member">
+                    <td class="audit-when">2026-12-13 17:05</td>
+                    <td>
+                      <div class="member-cell">
+                        <span class="avatar avatar-sm av-terra">林</span>
+                        <span class="member-name">林知远</span>
+                      </div>
+                    </td>
+                    <td><span class="audit-kind member">角色变更</span></td>
+                    <td><strong>周若溪</strong> · 云杉支付 API · 设为 编辑者</td>
+                  </tr>
+                  <tr data-audit-kind="release">
+                    <td class="audit-when">2026-12-12 09:40</td>
+                    <td>
+                      <div class="member-cell">
+                        <span class="avatar avatar-sm av-spruce">周</span>
+                        <span class="member-name">周若溪</span>
+                      </div>
+                    </td>
+                    <td><span class="audit-kind release">发布版本</span></td>
+                    <td><strong>云杉支付 API</strong> · v2.0</td>
+                  </tr>
+                  <tr data-audit-kind="unpublish">
+                    <td class="audit-when">2026-12-11 15:18</td>
+                    <td>
+                      <div class="member-cell">
+                        <span class="avatar avatar-sm av-terra">林</span>
+                        <span class="member-name">林知远</span>
+                      </div>
+                    </td>
+                    <td><span class="audit-kind unpublish">下线节点</span></td>
+                    <td><strong>云杉支付 API</strong> · v2.1 · 旧版鉴权说明</td>
+                  </tr>
+                  <tr data-audit-kind="member">
+                    <td class="audit-when">2026-12-10 11:02</td>
+                    <td>
+                      <div class="member-cell">
+                        <span class="avatar avatar-sm av-blue">陈</span>
+                        <span class="member-name">陈牧</span>
+                      </div>
+                    </td>
+                    <td><span class="audit-kind member">邀请成员</span></td>
+                    <td><strong>沈一舟</strong> · 加入组织 云杉科技</td>
+                  </tr>
+                  <tr data-audit-kind="import">
+                    <td class="audit-when">2026-12-09 16:45</td>
+                    <td>
+                      <div class="member-cell">
+                        <span class="avatar avatar-sm av-terra">林</span>
+                        <span class="member-name">林知远</span>
+                      </div>
+                    </td>
+                    <td><span class="audit-kind import">导入规格</span></td>
+                    <td><strong>订阅计费 API</strong> · v1.4 · 计费开放 API v1（4 个操作）</td>
+                  </tr>
+                  <tr data-audit-kind="member">
+                    <td class="audit-when">2026-12-08 10:12</td>
+                    <td>
+                      <div class="member-cell">
+                        <span class="avatar avatar-sm av-terra">林</span>
+                        <span class="member-name">林知远</span>
+                      </div>
+                    </td>
+                    <td><span class="audit-kind member">移除成员</span></td>
+                    <td><strong>顾南</strong> · 移出组织 云杉科技</td>
+                  </tr>
+                  <tr data-audit-kind="release">
+                    <td class="audit-when">2026-12-02 14:30</td>
+                    <td>
+                      <div class="member-cell">
+                        <span class="avatar avatar-sm av-blue">陈</span>
+                        <span class="member-name">陈牧</span>
+                      </div>
+                    </td>
+                    <td><span class="audit-kind release">发布版本</span></td>
+                    <td><strong>订阅计费 API</strong> · v1.4</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p class="muted" style="font-size: 12.5px; margin-top: 14px">
+            拥有者与组织管理员可查看本组织审计。平台运营方看不到租户正文；成员被移除后其内容保留，作者显示为已移除成员。
+          </p>
+        </main>
+      </div>
+    </div>
+
+    <!-- 快搜 -->
+    <dialog id="quick-search-dialog" aria-labelledby="quick-search-label">
+      <div class="dialog-card search-dialog" style="width: min(560px, calc(100vw - 32px))">
+        <div class="dialog-head" style="padding-bottom: 14px">
+          <h2 id="quick-search-label" class="sr-only">快速搜索</h2>
+          <div class="search-input-row" style="flex: 1; padding: 0; border: none">
+            <svg class="icon"><use href="#i-search" /></svg>
+            <input type="text" placeholder="搜索项目、页面或成员…" data-quick-input aria-label="快速搜索" />
+            <span class="kbd">Esc</span>
+          </div>
+        </div>
+        <div class="quick-links" style="border-top: 1px solid var(--line)">
+          <a class="quick-link" href="index.html" data-quick-link>
+            <span class="ql-icon"><svg class="icon"><use href="#i-grid" /></svg></span>
+            <span class="ql-main"><span class="ql-title">项目</span><span class="ql-sub">工作区全部项目</span></span>
+            <svg class="icon icon-sm"><use href="#i-chevron-right" /></svg>
+          </a>
+          <a class="quick-link" href="project.html" data-quick-link>
+            <span class="ql-icon" style="color: #135c46"><svg class="icon"><use href="#i-grid" /></svg></span>
+            <span class="ql-main"><span class="ql-title">云杉支付 API</span><span class="ql-sub">项目设置 · latest v2.1</span></span>
+            <svg class="icon icon-sm"><use href="#i-chevron-right" /></svg>
+          </a>
+          <a class="quick-link" href="version.html" data-quick-link>
+            <span class="ql-icon"><svg class="icon"><use href="#i-layers" /></svg></span>
+            <span class="ql-main"><span class="ql-title">云杉支付 API · v2.1</span><span class="ql-sub">版本工作区</span></span>
+            <svg class="icon icon-sm"><use href="#i-chevron-right" /></svg>
+          </a>
+          <a class="quick-link" href="portal.html" data-quick-link>
+            <span class="ql-icon"><svg class="icon"><use href="#i-globe" /></svg></span>
+            <span class="ql-main"><span class="ql-title">公开门户</span><span class="ql-sub">pay.faircopy.app</span></span>
+            <svg class="icon icon-sm"><use href="#i-chevron-right" /></svg>
+          </a>
+        </div>
+        <div class="search-foot">
+          <span class="hint"><span class="kbd">↑</span><span class="kbd">↓</span> 选择</span>
+          <span class="hint"><span class="kbd">↵</span> 打开</span>
+          <span class="hint right"><span class="kbd">Esc</span> 关闭</span>
+        </div>
+      </div>
+    </dialog>
+
+    <div class="toast-region" aria-live="polite"></div>
+    <script src="assets/prototype.js"></script>
+    <script>
+      (function () {
+        const rows = Array.from(document.querySelectorAll("#audit-table tbody tr"));
+        const countEl = document.getElementById("audit-count");
+        const buttons = Array.from(document.querySelectorAll("[data-audit-filter]"));
+
+        buttons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const kind = btn.getAttribute("data-audit-filter");
+            buttons.forEach((b) => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+            let shown = 0;
+            rows.forEach((row) => {
+              const match = kind === "all" || row.getAttribute("data-audit-kind") === kind;
+              row.hidden = !match;
+              if (match) shown += 1;
+            });
+            countEl.textContent = `${shown} 条`;
+          });
+        });
+
+        document.querySelectorAll("[data-demo-toast]").forEach((btn) => {
+          btn.addEventListener("click", () => window.fcToast(btn.getAttribute("data-demo-toast")));
+        });
+      })();
+    </script>
+  </body>
+</html>

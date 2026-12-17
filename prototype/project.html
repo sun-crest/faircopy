@@ -1,0 +1,883 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>云杉支付 API · Faircopy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="assets/theme.js"></script>
+    <link rel="stylesheet" href="assets/styles.css" />
+    <link rel="stylesheet" href="assets/themes.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <div class="app">
+      <aside class="sidebar" aria-label="工作区导航">
+        <div class="sidebar-brand">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="9" class="bm-bg" />
+            <path
+              d="M10 8.5h8.2L22 12.2V23a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 9 23V10a1.5 1.5 0 0 1 1-1.5Z"
+              class="bm-paper"
+            />
+            <path d="M18 8.5v4h4" class="bm-fold" />
+            <path
+              d="M12.5 16h6M12.5 19h4"
+              class="bm-line"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              fill="none"
+            />
+          </svg>
+          <span class="brand-word">Fair<em>copy</em></span>
+        </div>
+
+        <button class="org-switch" type="button" title="切换组织（原型）">
+          <span class="org-avatar">云</span>
+          <span class="org-switch-text">
+            <span class="org-switch-name">云杉科技</span>
+            <span class="org-switch-role">拥有者 · 2 个组织</span>
+          </span>
+          <svg class="icon icon-sm"><use href="#i-chevron-down" /></svg>
+        </button>
+
+        <div class="side-section">
+          <div class="side-label">工作区</div>
+          <nav class="side-nav" aria-label="组织">
+            <a class="side-link active" href="index.html">
+              <svg class="icon"><use href="#i-grid" /></svg>
+              项目
+              <span class="count">3</span>
+            </a>
+            <a class="side-link" href="index.html#members">
+              <svg class="icon"><use href="#i-users" /></svg>
+              成员
+              <span class="count">5</span>
+            </a>
+            <a class="side-link" href="audit.html">
+              <svg class="icon"><use href="#i-audit" /></svg>
+              审计日志
+            </a>
+          </nav>
+        </div>
+
+        <div class="side-section">
+          <div class="side-label">项目</div>
+          <div class="side-projects">
+            <a class="side-project active" href="project.html">
+              <span class="pdot" style="background: #2e8b6b"></span>
+              云杉支付 API
+              <span class="tag">v2.1</span>
+            </a>
+            <a class="side-project" href="project.html">
+              <span class="pdot" style="background: #5c7bf0"></span>
+              订阅计费 API
+              <span class="tag">v1.4</span>
+            </a>
+            <a class="side-project" href="project.html">
+              <span class="pdot" style="background: #c08a4a"></span>
+              开放平台指南
+              <span class="tag">草稿</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="sidebar-foot">
+          <div class="user-card">
+            <span class="avatar avatar-sm av-terra">林</span>
+            <span class="user-card-text">
+              <span class="user-card-name">林知远</span>
+              <span class="user-card-mail">zhiyuan@yunshan.dev</span>
+            </span>
+          </div>
+          <a class="btn btn-icon" href="auth.html" aria-label="退出登录" title="退出登录">
+            <svg class="icon"><use href="#i-logout" /></svg>
+          </a>
+        </div>
+      </aside>
+      <div class="sidebar-scrim" data-sidebar-close></div>
+
+      <div class="app-main">
+        <header class="topbar">
+          <button
+            class="btn btn-icon menu-btn"
+            type="button"
+            data-sidebar-toggle
+            aria-label="打开导航"
+          >
+            <svg class="icon"><use href="#i-menu" /></svg>
+          </button>
+          <nav class="breadcrumbs" aria-label="面包屑">
+            <a href="index.html">云杉科技</a>
+            <span class="sep">/</span>
+            <a href="index.html">项目</a>
+            <span class="sep">/</span>
+            <span class="current">云杉支付 API</span>
+          </nav>
+          <div class="topbar-spacer"></div>
+          <button class="topbar-search" type="button" data-open-quick-search>
+            <svg class="icon icon-sm"><use href="#i-search" /></svg>
+            <span class="label">搜索项目、成员…</span>
+            <span class="kbd">⌘K</span>
+          </button>
+          <a class="topbar-link" href="portal.html">
+            <svg class="icon icon-sm"><use href="#i-globe" /></svg>
+            门户
+          </a>
+        </header>
+
+        <main class="page" id="main">
+          <div class="project-head">
+            <div class="project-head-main">
+              <span class="project-mark project-mark-lg" style="--mark: #135c46">云</span>
+              <div>
+                <h1>云杉支付 API</h1>
+                <div class="project-head-meta">
+                  <span class="host-chip">
+                    <svg class="icon icon-sm"><use href="#i-globe" /></svg>
+                    pay.faircopy.app
+                    <button type="button" data-copy-host="pay.faircopy.app" aria-label="复制主机地址" title="复制主机地址">
+                      <svg class="icon icon-sm"><use href="#i-copy" /></svg>
+                    </button>
+                  </span>
+                  <span class="badge badge-role">项目管理员</span>
+                  <span class="dot-live">门户已上线</span>
+                </div>
+              </div>
+            </div>
+            <div class="page-actions">
+              <a class="btn" href="portal.html">
+                <svg class="icon icon-sm"><use href="#i-external" /></svg>
+                查看门户
+              </a>
+              <button
+                class="btn btn-primary"
+                type="button"
+                data-open-dialog="new-version-dialog"
+              >
+                <svg class="icon icon-sm"><use href="#i-plus" /></svg>
+                新建版本
+              </button>
+            </div>
+          </div>
+
+          <div data-tab-root>
+            <div class="tabs" role="tablist" aria-label="项目设置">
+              <button class="tab" type="button" role="tab" data-tab="versions" aria-selected="true">
+                版本
+                <span class="tab-count">3</span>
+              </button>
+              <button class="tab" type="button" role="tab" data-tab="appearance" aria-selected="false">
+                门户外观
+              </button>
+              <button class="tab" type="button" role="tab" data-tab="members" aria-selected="false">
+                成员
+                <span class="tab-count">5</span>
+              </button>
+              <button class="tab" type="button" role="tab" data-tab="search" aria-selected="false">
+                搜索
+              </button>
+            </div>
+
+            <!-- 版本 -->
+            <section data-tab-panel="versions" role="tabpanel">
+              <div class="banner" style="margin-bottom: 18px">
+                <svg class="icon" style="color: var(--muted)"><use href="#i-info" /></svg>
+                <div class="grow">
+                  发布只提升目标版本的内容与规格；新版本发布后，<strong>latest 不会自动切换</strong>。
+                  门户 <span class="mono">pay.faircopy.app</span> 当前指向 <strong>v2.1</strong>。
+                </div>
+              </div>
+
+              <div class="card card-flush">
+                <div class="version-list">
+                  <div class="version-row">
+                    <span class="version-badge">v2.1</span>
+                    <div class="version-info">
+                      <div class="version-title">
+                        版本 v2.1
+                        <span class="badge badge-published">已发布</span>
+                        <span class="badge badge-latest">latest</span>
+                      </div>
+                      <div class="version-meta">
+                        <span>4 个页面</span>
+                        <span class="sep">·</span>
+                        <span>2 个 API 分组</span>
+                        <span class="sep">·</span>
+                        <span>最近发布于 2026-12-14 10:32</span>
+                      </div>
+                    </div>
+                    <div class="version-actions">
+                      <button class="btn btn-sm btn-ghost" type="button" data-make-latest="v2.1" hidden>
+                        设为 latest
+                      </button>
+                      <a class="btn btn-sm" href="version.html">
+                        打开版本
+                        <svg class="icon icon-sm"><use href="#i-arrow-right" /></svg>
+                      </a>
+                    </div>
+                  </div>
+
+                  <div class="version-row">
+                    <span class="version-badge">v2.0</span>
+                    <div class="version-info">
+                      <div class="version-title">
+                        版本 v2.0
+                        <span class="badge badge-published">已发布</span>
+                      </div>
+                      <div class="version-meta">
+                        <span>5 个页面</span>
+                        <span class="sep">·</span>
+                        <span>2 个 API 分组</span>
+                        <span class="sep">·</span>
+                        <span>发布于 2026-10-02 16:20</span>
+                      </div>
+                    </div>
+                    <div class="version-actions">
+                      <button class="btn btn-sm btn-ghost" type="button" data-make-latest="v2.0">
+                        设为 latest
+                      </button>
+                      <a class="btn btn-sm" href="version.html">
+                        打开版本
+                        <svg class="icon icon-sm"><use href="#i-arrow-right" /></svg>
+                      </a>
+                    </div>
+                  </div>
+
+                  <div class="version-row">
+                    <span class="version-badge">v1.8</span>
+                    <div class="version-info">
+                      <div class="version-title">
+                        版本 v1.8
+                        <span class="badge badge-published">已发布</span>
+                      </div>
+                      <div class="version-meta">
+                        <span>3 个页面</span>
+                        <span class="sep">·</span>
+                        <span>1 个 API 分组</span>
+                        <span class="sep">·</span>
+                        <span>发布于 2026-08-19 09:05</span>
+                      </div>
+                    </div>
+                    <div class="version-actions">
+                      <button class="btn btn-sm btn-ghost" type="button" data-make-latest="v1.8">
+                        设为 latest
+                      </button>
+                      <a class="btn btn-sm" href="version.html">
+                        打开版本
+                        <svg class="icon icon-sm"><use href="#i-arrow-right" /></svg>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p class="muted" style="font-size: 12.5px; margin-top: 12px">
+                只有已发布的版本可以设为 latest。没有指定 latest，或该版本没有已发布且公开的内容时，门户按不存在处理。
+              </p>
+            </section>
+
+            <!-- 门户外观 -->
+            <section data-tab-panel="appearance" role="tabpanel" hidden>
+              <div class="appearance-grid" id="appearance-grid">
+                <form class="card card-pad form-stack" id="appearance-form">
+                  <div>
+                    <h2 style="font-family: var(--font-serif); font-weight: 500; font-size: 23px">
+                      门户外观
+                    </h2>
+                    <p class="muted" style="font-size: 13px; margin-top: 4px">
+                      仅影响公开门户的品牌展示。导航、正文与可见性由版本发布决定。
+                    </p>
+                  </div>
+
+                  <div class="field">
+                    <label class="field-label" for="portal-name">门户项目名</label>
+                    <input
+                      class="input"
+                      id="portal-name"
+                      type="text"
+                      value="云杉支付 API"
+                      maxlength="80"
+                      required
+                    />
+                    <span class="field-hint">显示在门户左上角与浏览器标题中。</span>
+                  </div>
+
+                  <div class="field">
+                    <span class="field-label">主色</span>
+                    <div class="swatches" role="group" aria-label="预设主色">
+                      <button class="swatch" type="button" style="background: #135c46" data-color="#135c46" aria-label="云杉绿 #135c46" aria-pressed="true"></button>
+                      <button class="swatch" type="button" style="background: #1f4bb8" data-color="#1f4bb8" aria-label="钴蓝 #1f4bb8" aria-pressed="false"></button>
+                      <button class="swatch" type="button" style="background: #b8431f" data-color="#b8431f" aria-label="朱砂 #b8431f" aria-pressed="false"></button>
+                      <button class="swatch" type="button" style="background: #7a3b63" data-color="#7a3b63" aria-label="梅紫 #7a3b63" aria-pressed="false"></button>
+                      <button class="swatch" type="button" style="background: #0f6b66" data-color="#0f6b66" aria-label="青碧 #0f6b66" aria-pressed="false"></button>
+                      <button class="swatch" type="button" style="background: #191714" data-color="#191714" aria-label="墨黑 #191714" aria-pressed="false"></button>
+                    </div>
+                    <div class="row" style="display: flex; gap: 10px; align-items: center; margin-top: 10px">
+                      <input
+                        type="color"
+                        id="portal-color-picker"
+                        value="#135c46"
+                        aria-label="选择主色"
+                        style="width: 42px; height: 40px; padding: 2px; border: 1px solid var(--line-strong); border-radius: 9px; background: var(--surface-raised); cursor: pointer"
+                      />
+                      <input
+                        class="input mono"
+                        id="portal-color-hex"
+                        type="text"
+                        value="#135c46"
+                        pattern="^#[0-9A-Fa-f]{6}$"
+                        maxlength="7"
+                        aria-label="主色十六进制值"
+                        style="max-width: 150px"
+                      />
+                      <span class="field-hint" style="flex: 1">留空则使用默认墨色。支持任意十六进制色值。</span>
+                    </div>
+                  </div>
+
+                  <div class="field">
+                    <span class="field-label">Logo</span>
+                    <div class="logo-drop">
+                      <span class="logo-preview" id="logo-preview">云</span>
+                      <div class="logo-drop-text">
+                        <strong>云杉支付 Logo</strong>
+                        <div class="sub">SVG 或 PNG，建议 256 × 256，不超过 1 MB。</div>
+                      </div>
+                      <button class="btn btn-sm" type="button" id="upload-logo-btn">
+                        <svg class="icon icon-sm"><use href="#i-upload" /></svg>
+                        更换
+                      </button>
+                      <button class="btn btn-ghost btn-sm" type="button" id="remove-logo-btn">
+                        移除
+                      </button>
+                    </div>
+                    <span class="field-hint">Logo 必须是本组织的附件；公开门户只读取已发布且公开页面的引用。</span>
+                  </div>
+
+                  <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+                    <button class="btn btn-primary" type="submit">保存门户外观</button>
+                    <button class="btn btn-ghost" type="button" id="reset-appearance">恢复原值</button>
+                  </div>
+                </form>
+
+                <div class="browser" aria-label="门户外观实时预览">
+                  <div class="browser-bar">
+                    <span class="browser-dots"><span></span><span></span><span></span></span>
+                    <span class="browser-url">pay.faircopy.app</span>
+                  </div>
+                  <div class="mini-portal">
+                    <div class="mini-head">
+                      <span class="mini-logo" id="mini-logo">云</span>
+                      <span class="mini-brand" id="mini-brand">云杉支付 API</span>
+                      <span class="mini-version">v2.1 ▾</span>
+                    </div>
+                    <div class="mini-body">
+                      <div class="mini-nav">
+                        <span class="nl active"></span>
+                        <span class="nl"></span>
+                        <span class="nl short"></span>
+                        <span class="nl"></span>
+                        <span class="nl short"></span>
+                      </div>
+                      <div class="mini-art">
+                        <span class="badge-line">指南</span>
+                        <h4>快速开始</h4>
+                        <div class="lead"></div>
+                        <div class="ln"></div>
+                        <div class="ln"></div>
+                        <div class="ln w70"></div>
+                        <div class="ln"></div>
+                        <div class="ln w70"></div>
+                        <div class="mini-code"><span></span><span></span><span></span></div>
+                        <div class="ln" style="margin-top: 12px; width: 40%"></div>
+                        <div class="mp-link" style="margin-top: 8px">查看 API 参考 →</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 成员 -->
+            <section data-tab-panel="members" role="tabpanel" hidden>
+              <div class="banner banner-info" style="margin-bottom: 18px">
+                <svg class="icon"><use href="#i-info" /></svg>
+                <div class="grow">
+                  项目角色独立于组织角色：<strong>编辑者</strong>可以写草稿、导入规格并发布版本；<strong>项目管理员</strong>还能管理版本、latest、可见性、下线、门户外观与项目成员。
+                </div>
+              </div>
+              <div class="card card-flush">
+                <div class="table-wrap">
+                  <table class="table">
+                    <thead>
+                      <tr>
+                        <th>成员</th>
+                        <th>组织角色</th>
+                        <th>项目角色</th>
+                        <th style="text-align: right">操作</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>
+                          <div class="member-cell">
+                            <span class="avatar av-terra">林</span>
+                            <div>
+                              <div class="member-name">林知远 <span class="you-tag">你</span></div>
+                              <div class="member-mail">zhiyuan@yunshan.dev</div>
+                            </div>
+                          </div>
+                        </td>
+                        <td><span class="badge badge-role">拥有者</span></td>
+                        <td>
+                          <select class="select select-sm" aria-label="林知远的项目角色" style="max-width: 150px">
+                            <option value="project_admin" selected>项目管理员</option>
+                            <option value="editor">编辑者</option>
+                            <option value="reader">内部读者</option>
+                          </select>
+                        </td>
+                        <td><div class="row-actions"><span class="muted" style="font-size: 12.5px">—</span></div></td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <div class="member-cell">
+                            <span class="avatar av-spruce">周</span>
+                            <div>
+                              <div class="member-name">周若溪</div>
+                              <div class="member-mail">ruoxi@yunshan.dev</div>
+                            </div>
+                          </div>
+                        </td>
+                        <td><span class="badge badge-role">组织管理员</span></td>
+                        <td>
+                          <select class="select select-sm" aria-label="周若溪的项目角色" style="max-width: 150px">
+                            <option value="project_admin">项目管理员</option>
+                            <option value="editor" selected>编辑者</option>
+                            <option value="reader">内部读者</option>
+                          </select>
+                        </td>
+                        <td>
+                          <div class="row-actions">
+                            <button class="btn btn-ghost btn-sm" type="button" style="color: var(--red)" data-demo-action="确定移除周若溪？对方会立刻离开这个组织。">
+                              移除
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <div class="member-cell">
+                            <span class="avatar av-blue">陈</span>
+                            <div>
+                              <div class="member-name">陈牧</div>
+                              <div class="member-mail">mu@yunshan.dev</div>
+                            </div>
+                          </div>
+                        </td>
+                        <td><span class="badge badge-role">组织管理员</span></td>
+                        <td>
+                          <select class="select select-sm" aria-label="陈牧的项目角色" style="max-width: 150px">
+                            <option value="project_admin" selected>项目管理员</option>
+                            <option value="editor">编辑者</option>
+                            <option value="reader">内部读者</option>
+                          </select>
+                        </td>
+                        <td>
+                          <div class="row-actions">
+                            <button class="btn btn-ghost btn-sm" type="button" style="color: var(--red)" data-demo-action="确定移除陈牧？对方会立刻离开这个组织。">
+                              移除
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <div class="member-cell">
+                            <span class="avatar av-plum">苏</span>
+                            <div>
+                              <div class="member-name">苏晚</div>
+                              <div class="member-mail">wan@yunshan.dev</div>
+                            </div>
+                          </div>
+                        </td>
+                        <td><span class="badge badge-role">内部读者</span></td>
+                        <td>
+                          <select class="select select-sm" aria-label="苏晚的项目角色" style="max-width: 150px">
+                            <option value="project_admin">项目管理员</option>
+                            <option value="editor">编辑者</option>
+                            <option value="reader" selected>内部读者</option>
+                          </select>
+                        </td>
+                        <td>
+                          <div class="row-actions">
+                            <button class="btn btn-ghost btn-sm" type="button" style="color: var(--red)" data-demo-action="确定移除苏晚？对方会立刻离开这个组织。">
+                              移除
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <div class="member-cell">
+                            <span class="avatar av-amber">沈</span>
+                            <div>
+                              <div class="member-name">沈一舟</div>
+                              <div class="member-mail">yizhou@yunshan.dev</div>
+                            </div>
+                          </div>
+                        </td>
+                        <td><span class="badge badge-role">组织管理员</span></td>
+                        <td>
+                          <select class="select select-sm" aria-label="沈一舟的项目角色" style="max-width: 150px">
+                            <option value="project_admin">项目管理员</option>
+                            <option value="editor">编辑者</option>
+                            <option value="reader" selected>内部读者</option>
+                          </select>
+                        </td>
+                        <td>
+                          <div class="row-actions">
+                            <button class="btn btn-ghost btn-sm" type="button" style="color: var(--red)" data-demo-action="确定移除沈一舟？对方会立刻离开这个组织。">
+                              移除
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <p class="muted" style="font-size: 12.5px; margin-top: 12px">
+                只有组织拥有者与组织管理员可以邀请或移除成员；组织拥有者、组织管理员与项目管理员可以指定项目角色。
+              </p>
+            </section>
+
+            <!-- 搜索 -->
+            <section data-tab-panel="search" role="tabpanel" hidden>
+              <div class="card card-pad search-panel">
+                <div>
+                  <h2 style="font-family: var(--font-serif); font-weight: 500; font-size: 23px">
+                    搜索本项目
+                  </h2>
+                  <p class="muted" style="font-size: 13px; margin-top: 4px">
+                    限当前项目、可跨版本，包含草稿与已发布。按角色过滤：内部读者看不到草稿。
+                  </p>
+                </div>
+                <form class="search-bar" id="project-search-form" role="search">
+                  <div class="input-wrap">
+                    <svg class="icon"><use href="#i-search" /></svg>
+                    <input
+                      class="input"
+                      type="text"
+                      id="project-search-input"
+                      value="支付"
+                      placeholder="搜索页面标题、正文或 API 操作…"
+                      aria-label="搜索本项目"
+                    />
+                  </div>
+                  <button class="btn btn-primary" type="submit">搜索</button>
+                </form>
+                <div class="filter-chips" role="group" aria-label="结果类型">
+                  <button class="chip-btn" type="button" data-kind="all" aria-pressed="true">全部</button>
+                  <button class="chip-btn" type="button" data-kind="page" aria-pressed="false">页面</button>
+                  <button class="chip-btn" type="button" data-kind="operation" aria-pressed="false">API 操作</button>
+                </div>
+                <div class="result-meta-row">
+                  <span id="project-search-count">找到 0 条结果</span>
+                  <span>按相关度排序 · 最多显示 20 条页面与 20 条操作</span>
+                </div>
+                <div class="result-list" id="project-search-results"></div>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- 新建版本 -->
+    <dialog id="new-version-dialog" aria-labelledby="new-version-title">
+      <form class="dialog-card" id="new-version-form">
+        <div class="dialog-head">
+          <div>
+            <h2 id="new-version-title">新建版本</h2>
+            <p class="sub">版本是产品版本（如 v2.2）。每个版本的正文、导航与规格互不影响。</p>
+          </div>
+          <button class="dialog-close" type="button" data-close-dialog aria-label="关闭">
+            <svg class="icon"><use href="#i-x" /></svg>
+          </button>
+        </div>
+        <div class="dialog-body">
+          <div class="field">
+            <label class="field-label" for="version-label-input">版本标签 <span class="req">*</span></label>
+            <input
+              class="input mono"
+              id="version-label-input"
+              name="label"
+              type="text"
+              placeholder="v2.2"
+              required
+              maxlength="20"
+            />
+            <span class="field-hint">标签创建后不能修改。新版本从空白草稿开始，不会自动复制其它版本的内容。</span>
+          </div>
+          <div class="banner" style="background: var(--surface-sunken)">
+            <svg class="icon icon-sm" style="color: var(--muted); margin-top: 2px"><use href="#i-info" /></svg>
+            <div class="grow">创建后，「latest」仍然指向当前版本，直到你手动切换。</div>
+          </div>
+        </div>
+        <div class="dialog-foot">
+          <button class="btn" type="button" data-close-dialog>取消</button>
+          <button class="btn btn-primary" type="submit">创建版本</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- 快搜 -->
+    <dialog id="quick-search-dialog" aria-labelledby="quick-search-label">
+      <div class="dialog-card search-dialog" style="width: min(560px, calc(100vw - 32px))">
+        <div class="dialog-head" style="padding-bottom: 14px">
+          <h2 id="quick-search-label" class="sr-only">快速搜索</h2>
+          <div class="search-input-row" style="flex: 1; padding: 0; border: none">
+            <svg class="icon"><use href="#i-search" /></svg>
+            <input type="text" placeholder="搜索项目、页面或成员…" data-quick-input aria-label="快速搜索" />
+            <span class="kbd">Esc</span>
+          </div>
+        </div>
+        <div class="quick-links" style="border-top: 1px solid var(--line)">
+          <a class="quick-link" href="version.html" data-quick-link>
+            <span class="ql-icon"><svg class="icon"><use href="#i-layers" /></svg></span>
+            <span class="ql-main"><span class="ql-title">云杉支付 API · v2.1</span><span class="ql-sub">版本工作区 · latest</span></span>
+            <svg class="icon icon-sm"><use href="#i-chevron-right" /></svg>
+          </a>
+          <a class="quick-link" href="editor.html" data-quick-link>
+            <span class="ql-icon"><svg class="icon"><use href="#i-file" /></svg></span>
+            <span class="ql-main"><span class="ql-title">快速开始</span><span class="ql-sub">页面草稿 · 云杉支付 API / v2.1</span></span>
+            <svg class="icon icon-sm"><use href="#i-chevron-right" /></svg>
+          </a>
+          <a class="quick-link" href="portal.html" data-quick-link>
+            <span class="ql-icon"><svg class="icon"><use href="#i-globe" /></svg></span>
+            <span class="ql-main"><span class="ql-title">查看公开门户</span><span class="ql-sub">pay.faircopy.app · v2.1</span></span>
+            <svg class="icon icon-sm"><use href="#i-chevron-right" /></svg>
+          </a>
+          <a class="quick-link" href="portal-api.html" data-quick-link>
+            <span class="ql-icon"><svg class="icon"><use href="#i-braces" /></svg></span>
+            <span class="ql-main"><span class="ql-title">支付 API 参考</span><span class="ql-sub">公开门户 · API 分组</span></span>
+            <svg class="icon icon-sm"><use href="#i-chevron-right" /></svg>
+          </a>
+          <a class="quick-link" href="audit.html" data-quick-link>
+            <span class="ql-icon"><svg class="icon"><use href="#i-history" /></svg></span>
+            <span class="ql-main"><span class="ql-title">审计日志</span><span class="ql-sub">组织活动记录</span></span>
+            <svg class="icon icon-sm"><use href="#i-chevron-right" /></svg>
+          </a>
+        </div>
+        <div class="search-foot">
+          <span class="hint"><span class="kbd">↑</span><span class="kbd">↓</span> 选择</span>
+          <span class="hint"><span class="kbd">↵</span> 打开</span>
+          <span class="hint right"><span class="kbd">Esc</span> 关闭</span>
+        </div>
+      </div>
+    </dialog>
+
+    <div class="toast-region" aria-live="polite"></div>
+    <script src="assets/prototype.js"></script>
+    <script>
+      (function () {
+        // 复制主机
+        document.querySelectorAll("[data-copy-host]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            try {
+              await navigator.clipboard.writeText(btn.getAttribute("data-copy-host"));
+            } catch (e) {}
+            window.fcToast("已复制主机地址 " + btn.getAttribute("data-copy-host"));
+          });
+        });
+
+        // 演示操作
+        document.querySelectorAll("[data-demo-action]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            window.fcToast("原型演示：" + btn.getAttribute("data-demo-action"), { warn: true });
+          });
+        });
+
+        // 新版本
+        const versionForm = document.getElementById("new-version-form");
+        versionForm.addEventListener("submit", (event) => {
+          event.preventDefault();
+          const input = versionForm.querySelector('[name="label"]');
+          const label = input.value.trim();
+          if (!label) return;
+          document.getElementById("new-version-dialog").close();
+          versionForm.reset();
+          window.fcToast(`版本 ${label} 已创建，从空白草稿开始。`);
+        });
+
+        // 设为 latest
+        document.querySelectorAll("[data-make-latest]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const label = btn.getAttribute("data-make-latest");
+            document.querySelectorAll(".version-title .badge-latest").forEach((b) => b.remove());
+            document.querySelectorAll("[data-make-latest]").forEach((b) => (b.hidden = false));
+            const row = btn.closest(".version-row");
+            row.querySelector(".version-title").insertAdjacentHTML(
+              "beforeend",
+              '<span class="badge badge-latest">latest</span>'
+            );
+            btn.hidden = true;
+            window.fcToast(`latest 已指向 ${label}。`);
+          });
+        });
+
+        // 项目成员角色调整（演示）
+        document.querySelectorAll("[data-tab-panel='members'] select").forEach((select) => {
+          select.addEventListener("change", () => {
+            const label = select.options[select.selectedIndex].textContent;
+            window.fcToast(`项目角色已更新为「${label}」。`);
+          });
+        });
+
+        // 门户外观实时预览
+        const grid = document.getElementById("appearance-grid");
+        const nameInput = document.getElementById("portal-name");
+        const hexInput = document.getElementById("portal-color-hex");
+        const picker = document.getElementById("portal-color-picker");
+        const swatches = Array.from(document.querySelectorAll(".swatch"));
+        const miniBrand = document.getElementById("mini-brand");
+        const miniLogo = document.getElementById("mini-logo");
+        const logoPreview = document.getElementById("logo-preview");
+        const hexPattern = /^#[0-9A-Fa-f]{6}$/;
+
+        function applyColor(color) {
+          if (!hexPattern.test(color)) return;
+          grid.style.setProperty("--preview-primary", color);
+          hexInput.value = color.toLowerCase();
+          picker.value = color.toLowerCase();
+          swatches.forEach((s) =>
+            s.setAttribute(
+              "aria-pressed",
+              s.getAttribute("data-color").toLowerCase() === color.toLowerCase() ? "true" : "false"
+            )
+          );
+          refreshLogoName();
+        }
+        function refreshLogoName() {
+          const name = nameInput.value.trim() || "门户";
+          miniBrand.textContent = name;
+          miniLogo.textContent = name.slice(0, 1);
+          logoPreview.textContent = name.slice(0, 1);
+        }
+        nameInput.addEventListener("input", refreshLogoName);
+        hexInput.addEventListener("input", () => applyColor(hexInput.value.trim()));
+        picker.addEventListener("input", () => applyColor(picker.value));
+        swatches.forEach((s) => {
+          s.addEventListener("click", () => applyColor(s.getAttribute("data-color")));
+        });
+        document.getElementById("upload-logo-btn").addEventListener("click", () => {
+          window.fcToast("Logo 已上传为新附件，保存后生效。");
+        });
+        document.getElementById("remove-logo-btn").addEventListener("click", () => {
+          window.fcToast("已移除 Logo，保存后门户将显示文字标识。");
+        });
+        document.getElementById("appearance-form").addEventListener("submit", (event) => {
+          event.preventDefault();
+          window.fcToast("门户外观已保存。门户下次读取即按新外观展示。");
+        });
+        document.getElementById("reset-appearance").addEventListener("click", () => {
+          nameInput.value = "云杉支付 API";
+          hexInput.value = "#135c46";
+          applyColor("#135c46");
+          refreshLogoName();
+        });
+
+        // 项目搜索
+        const DATA = [
+          { kind: "page", title: "快速开始", slug: "getting-started", version: "v2.1", source: "draft", snippet: "…发起一笔支付：创建支付单、确认收款，并处理异步回调…", href: "editor.html" },
+          { kind: "page", title: "身份认证", slug: "authentication", version: "v2.1", source: "published", snippet: "每个请求都携带 API Key。支付密钥分为测试与生产环境…", href: "editor.html" },
+          { kind: "page", title: "Webhook 签名校验", slug: "webhooks", version: "v2.1", source: "draft", snippet: "使用 HMAC-SHA256 校验支付事件，并验证时间戳避免重放…", href: "editor.html" },
+          { kind: "page", title: "支付状态机", slug: "payment-states", version: "v2.0", source: "published", snippet: "支付单从 pending 到 succeeded 的状态流转与重试说明…", href: "version.html" },
+          { kind: "operation", method: "POST", path: "/v2/payments", title: "创建支付单", version: "v2.1", source: "draft", group: "支付 API", snippet: "创建一个新的支付单，并返回客户端所需的支付参数。", href: "portal-api.html#create-payment" },
+          { kind: "operation", method: "GET", path: "/v2/payments/{payment_id}", title: "查询支付单", version: "v2.1", source: "published", group: "支付 API", snippet: "查询支付单的当前状态与支付金额明细。", href: "portal-api.html#get-payment" },
+          { kind: "operation", method: "POST", path: "/v2/payments/{payment_id}/capture", title: "确认收款", version: "v2.1", source: "draft", group: "支付 API", snippet: "在手动捕获模式下确认收款并完成资金结算。", href: "portal-api.html#capture" },
+          { kind: "operation", method: "POST", path: "/v2/refunds", title: "创建退款", version: "v2.1", source: "draft", group: "退款 API", snippet: "对已成功的支付单发起全额或部分退款。", href: "portal-api.html#create-refund" },
+        ];
+        let kind = "all";
+        const input = document.getElementById("project-search-input");
+        const resultsEl = document.getElementById("project-search-results");
+        const countEl = document.getElementById("project-search-count");
+        const esc = window.fcEscapeHtml;
+
+        function hi(text, q) {
+          const safe = esc(text);
+          if (!q) return safe;
+          const re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
+          return safe.replace(re, (m) => `<mark>${m}</mark>`);
+        }
+
+        function render() {
+          const q = input.value.trim().toLowerCase();
+          const list = DATA.filter((item) => {
+            if (kind !== "all" && item.kind !== kind) return false;
+            if (!q) return true;
+            return `${item.title} ${item.path || ""} ${item.slug || ""} ${item.snippet} ${item.path || ""}`
+              .toLowerCase()
+              .includes(q);
+          });
+          countEl.textContent = `找到 ${list.length} 条结果`;
+          if (!list.length) {
+            resultsEl.innerHTML = `<div class="result-empty">
+              <svg class="icon"><use href="#i-search-empty"/></svg>
+              <strong>没有找到相关结果</strong>
+              换一个更短的关键词，或切换结果类型再试试。
+            </div>`;
+            return;
+          }
+          resultsEl.innerHTML = list
+            .map((item) => {
+              const isOp = item.kind === "operation";
+              const srcBadge =
+                item.source === "draft"
+                  ? '<span class="badge badge-draft">草稿</span>'
+                  : '<span class="badge badge-published">已发布</span>';
+              return `<a class="result-item" href="${item.href}">
+                <div class="result-kind">
+                  ${srcBadge}
+                  <span>版本 ${item.version}</span>
+                  <span>·</span>
+                  <span>${isOp ? "分组 " + esc(item.group) : "/" + esc(item.slug)}</span>
+                </div>
+                <div class="result-title">
+                  ${
+                    isOp
+                      ? `<span class="method method-${item.method.toLowerCase()}">${item.method}</span>
+                         <span class="result-path">${hi(item.path, q)}</span>
+                         <span style="font-weight:500;color:var(--ink-soft)">${hi(item.title, q)}</span>`
+                      : hi(item.title, q)
+                  }
+                </div>
+                <div class="result-snippet">${hi(item.snippet, q)}</div>
+              </a>`;
+            })
+            .join("");
+        }
+
+        document.getElementById("project-search-form").addEventListener("submit", (event) => {
+          event.preventDefault();
+          render();
+        });
+        input.addEventListener("input", render);
+        document.querySelectorAll("[data-kind]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            kind = btn.getAttribute("data-kind");
+            document.querySelectorAll("[data-kind]").forEach((b) =>
+              b.setAttribute("aria-pressed", b === btn ? "true" : "false")
+            );
+            render();
+          });
+        });
+        render();
+      })();
+    </script>
+  </body>
+</html>
