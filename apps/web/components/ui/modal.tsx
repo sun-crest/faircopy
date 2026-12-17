@@ -10,6 +10,7 @@ import {
   type ReactNode,
   type RefObject,
   type SyntheticEvent,
+  type CSSProperties,
 } from "react";
 import { Icon } from "./icon";
 
@@ -30,6 +31,7 @@ export type ModalProps = {
   className?: string;
   cardClassName?: string;
   bodyClassName?: string;
+  bodyStyle?: CSSProperties;
   titleClassName?: string;
   hideHeader?: boolean;
   showCloseButton?: boolean;
@@ -55,6 +57,7 @@ export function Modal({
   className,
   cardClassName,
   bodyClassName,
+  bodyStyle,
   titleClassName,
   hideHeader = false,
   showCloseButton = true,
@@ -195,7 +198,9 @@ export function Modal({
           ) : null}
         </div>
       ) : null}
-      <div className={bodyClasses}>{children}</div>
+      <div className={bodyClasses} style={bodyStyle}>
+        {children}
+      </div>
       {footer !== undefined && footer !== null ? (
         <div className="dialog-foot">{footer}</div>
       ) : null}
