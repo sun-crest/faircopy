@@ -148,7 +148,7 @@ public final class Projects {
     } catch (RuntimeException error) {
       throw SqlExceptions.uniqueOrRethrow(error, "这个版本标签已经存在");
     }
-    return new VersionState(versionId, label, false, false);
+    return new VersionState(versionId, label, false, null, false);
   }
 
   public void setLatest(OrgId orgId, UserId actor, UUID projectId, UUID versionId) {
@@ -244,6 +244,7 @@ public final class Projects {
                   id,
                   row.get(Columns.text("product_version", "label")),
                   publishedAt != null,
+                  publishedAt,
                   id.equals(latest));
             });
   }

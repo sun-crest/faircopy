@@ -111,7 +111,11 @@ public final class SpecImports {
       throw DomainException.notFound();
     }
     var count = org.jooq.impl.DSL.count(Columns.uuid("operation_draft", "id"));
-    return dsl.select(Columns.uuid("spec", "id"), Columns.text("spec", "label"), count)
+    return dsl.select(
+            Columns.uuid("spec", "id"),
+            Columns.text("spec", "label"),
+            count,
+            Columns.time("spec", "updated_at"))
         .from(Columns.table("spec"))
         .leftJoin(Columns.table("operation_draft"))
         .on(Columns.uuid("operation_draft", "spec_id").eq(Columns.uuid("spec", "id")))
@@ -119,14 +123,18 @@ public final class SpecImports {
         .where(Columns.uuid("spec", "org_id").eq(orgId.value()))
         .and(Columns.uuid("spec", "project_id").eq(projectId))
         .and(Columns.uuid("spec", "version_id").eq(versionId))
-        .groupBy(Columns.uuid("spec", "id"), Columns.text("spec", "label"))
+        .groupBy(
+            Columns.uuid("spec", "id"),
+            Columns.text("spec", "label"),
+            Columns.time("spec", "updated_at"))
         .orderBy(Columns.time("spec", "created_at").asc())
         .fetch(
             row ->
                 new SpecSummary(
                     row.get(Columns.uuid("spec", "id")),
                     row.get(Columns.text("spec", "label")),
-                    row.get(count, Integer.class)));
+                    row.get(count, Integer.class),
+                    row.get(Columns.time("spec", "updated_at"))));
   }
 
   private static final int MAX_DOCUMENT_CHARS = 1_000_000;

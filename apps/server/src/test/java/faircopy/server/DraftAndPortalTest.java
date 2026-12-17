@@ -7,6 +7,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import jakarta.servlet.http.Cookie;
+import java.time.OffsetDateTime;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,6 +25,8 @@ import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 import org.testcontainers.utility.DockerImageName;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -46,6 +49,8 @@ class DraftAndPortalTest {
 
   @Autowired MockMvc mvc;
   @Autowired JdbcTemplate jdbc;
+
+  private static final ObjectMapper JSON = new ObjectMapper();
 
   @Test
   void registerCreatesOwnerAndDoesNotStoreThePassword() throws Exception {
@@ -416,6 +421,43 @@ class DraftAndPortalTest {
   }
 
   @Test
+  void versionStateExposesPublishedAtOnlyAfterPublishing() throws Exception {
+    String cookie = register("Gus", "Org G");
+    String project = createProject(cookie, "Published", "published-co");
+    MvcResult created =
+        mvc.perform(
+                post("/api/projects/" + project + "/versions")
+                    .cookie(session(cookie))
+                    .header("Host", "localhost")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content("{\"label\":\"v1\"}"))
+            .andExpect(status().isOk())
+            .andReturn();
+    JsonNode createdVersion = JSON.readTree(created.getResponse().getContentAsString());
+    String version = createdVersion.path("id").asString();
+    assertThat(createdVersion.path("published").asBoolean()).isFalse();
+    assertThat(createdVersion.has("publishedAt")).isTrue();
+    assertThat(createdVersion.get("publishedAt").isNull()).isTrue();
+
+    JsonNode before = projectDetail(cookie, project).path("versions").get(0);
+    assertThat(before.path("id").asString()).isEqualTo(version);
+    assertThat(before.path("published").asBoolean()).isFalse();
+    assertThat(before.get("publishedAt").isNull()).isTrue();
+
+    publish(cookie, project, version);
+    JsonNode after = projectDetail(cookie, project).path("versions").get(0);
+    assertThat(after.path("published").asBoolean()).isTrue();
+    String publishedAt = after.path("publishedAt").asString();
+    assertThat(publishedAt).isNotBlank();
+    OffsetDateTime stored =
+        jdbc.queryForObject(
+            "select published_at from product_version where id = ?",
+            OffsetDateTime.class,
+            UUID.fromString(version));
+    assertThat(OffsetDateTime.parse(publishedAt).toInstant()).isEqualTo(stored.toInstant());
+  }
+
+  @Test
   void publishRollsBackWhenASnapshotInsertFails() throws Exception {
     String cookie = register("Fay", "Org F");
     String project = createProject(cookie, "Rollback", "rollback-co");
@@ -509,6 +551,16 @@ class DraftAndPortalTest {
                 String.class,
                 UUID.fromString(page)))
         .isEqualTo("live-body");
+  }
+
+  private JsonNode projectDetail(String cookie, String project) throws Exception {
+    return JSON.readTree(
+        mvc.perform(
+                get("/api/projects/" + project).cookie(session(cookie)).header("Host", "localhost"))
+            .andExpect(status().isOk())
+            .andReturn()
+            .getResponse()
+            .getContentAsString());
   }
 
   private MvcResult portal(String path, String host, String cookie) throws Exception {

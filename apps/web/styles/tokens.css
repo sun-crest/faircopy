@@ -1,0 +1,150 @@
+/* ==========================================================================
+   Faircopy — 设计令牌
+   纸与墨 · 编辑感排版 · 四套配色共用基础令牌
+   字体由 app/fonts.ts 通过 next/font/local 自托管并注入 CSS 变量；
+   中文字体与系统字体保留为回退栈。
+   ========================================================================== */
+
+/* ==========================================================================
+   Faircopy 原型 — 设计系统
+   纸与墨 · 编辑感排版 · 朱砂强调色
+   ========================================================================== */
+
+:root {
+  /* 纸与墨 */
+  --paper: #f4f0e7;
+  --paper-deep: #ebe4d6;
+  --surface: #fffdf9;
+  --surface-raised: #ffffff;
+  --surface-sunken: #f9f6ef;
+
+  --ink: #1a1815;
+  --ink-soft: #3d3932;
+  --muted: #686257;
+  --faint: #7b7365;
+  --line: #e3dccd;
+  --line-strong: #cfc6b4;
+
+  /* 品牌 */
+  --accent: #b8431f;
+  --accent-strong: #983416;
+  --accent-soft: #f6e5dc;
+  --accent-line: #e8c6b6;
+
+  /* 深色侧栏 */
+  --ink-panel: #191713;
+  --ink-panel-2: #221f1a;
+  --panel-text: #f3eee3;
+  --panel-muted: #a8a092;
+  --panel-line: #342f27;
+
+  /* 语义色 */
+  --green: #196b47;
+  --green-soft: #e1f1e8;
+  --green-line: #b9dfca;
+  --amber: #8f5d07;
+  --amber-soft: #fbefd5;
+  --amber-line: #ecd7a5;
+  --red: #b3261e;
+  --red-soft: #fbe7e4;
+  --red-line: #f0c4be;
+  --blue: #2456a6;
+  --blue-soft: #e7effb;
+  --blue-line: #c3d7f5;
+  --violet: #673fb5;
+  --violet-soft: #efe8fa;
+  --teal: #0f6b66;
+  --teal-soft: #e0f1ef;
+
+  /* HTTP 方法 */
+  --m-get: #166b47;
+  --m-get-bg: #e0f2e8;
+  --m-post: #1f56b3;
+  --m-post-bg: #e3edfc;
+  --m-put: #955a05;
+  --m-put-bg: #fbf0d7;
+  --m-patch: #6a3fbb;
+  --m-patch-bg: #eee7fb;
+  --m-delete: #b3261e;
+  --m-delete-bg: #fbe6e3;
+
+  /* 主题扩展令牌 */
+  --accent-fg: #fffaf5;
+  --panel-glow: rgba(184, 67, 31, 0.2);
+  --panel-edge: #0f0e0b;
+  --panel-card-bg: rgba(255, 255, 255, 0.035);
+  --panel-card-hover: rgba(255, 255, 255, 0.07);
+  --panel-card-border-hover: #4a4337;
+  --panel-hover: rgba(255, 255, 255, 0.055);
+  --panel-hover-strong: rgba(255, 255, 255, 0.08);
+  --panel-badge-bg: #2e3a34;
+  --panel-badge-fg: #d9efe5;
+  --panel-faint: #918a7c;
+  --panel-icon: #8d8678;
+  --panel-active-bg: rgba(246, 240, 227, 0.11);
+  --panel-active-fg: #fffaf1;
+  --panel-active-icon: #e59c7e;
+  --panel-sub: #b6ae9f;
+  --panel-tag: #857e71;
+  --brand-word-accent: #e7a085;
+  --brand-mark-bg: #b8431f;
+  --brand-mark-fg: #fbf7ee;
+  --brand-mark-fold: #e8c6b6;
+  --brand-mark-detail: #b8431f;
+  --hero-glow-a: rgba(184, 67, 31, 0.3);
+  --hero-glow-b: rgba(19, 92, 70, 0.32);
+  --hero-dot: rgba(243, 238, 227, 0.09);
+  --hero-sub: #c3bbac;
+  --hero-point: #d7d0c1;
+  --hero-foot: #8c8577;
+  --scrim: rgba(25, 23, 19, 0.55);
+  --avatar-1: #b8431f;
+  --avatar-2: #135c46;
+  --avatar-3: #2b4ed9;
+  --avatar-4: #7a3b63;
+  --avatar-5: #9a6408;
+  --mark-bg: #fbe3b5;
+  --portal-default-primary: #135c46;
+  --portal-default-primary-soft: #e6f1ec;
+  --portal-default-primary-ink: #0d4635;
+  --portal-bg: #fffdf9;
+  --code-bg: #1b1916;
+  --code-head-bg: #23201b;
+  --code-border: #2e2a23;
+  --code-surface: #353027;
+  --code-text: #ece5d6;
+  --code-muted: #968e7f;
+
+  /* 字体（拉丁字形自托管，中文走系统回退） */
+  --font-sans: var(--font-inter, "Inter"), "Noto Sans SC", "Noto Sans CJK SC",
+    "Source Han Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-instrument-serif, "Instrument Serif"), "Noto Serif SC",
+    "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun",
+    Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono, "JetBrains Mono"), "SFMono-Regular",
+    ui-monospace, Menlo, Consolas, monospace;
+
+  /* 尺寸 */
+  --sidebar-w: 252px;
+  --topbar-h: 62px;
+  --radius-xs: 6px;
+  --radius-sm: 9px;
+  --radius-md: 13px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+
+  --shadow-xs: 0 1px 2px rgba(26, 24, 21, 0.05);
+  --shadow-sm: 0 1px 2px rgba(26, 24, 21, 0.04),
+    0 6px 16px -8px rgba(26, 24, 21, 0.12);
+  --shadow-md: 0 14px 34px -14px rgba(26, 24, 21, 0.24),
+    0 2px 6px rgba(26, 24, 21, 0.05);
+  --shadow-lg: 0 34px 80px -28px rgba(26, 24, 21, 0.42);
+
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur: 180ms;
+
+  --portal-primary: #135c46;
+  --portal-primary-soft: #e6f1ec;
+  --portal-primary-ink: #0d4635;
+}

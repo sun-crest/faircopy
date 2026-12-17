@@ -1,0 +1,387 @@
+/* ==========================================================================
+   Faircopy — 四套配色方案
+   只覆盖色彩令牌；换主题不会改变排版、间距或组件结构。
+   由 <html data-theme="cobalt|spruce|iris|graphite"> 选择。
+   ========================================================================== */
+
+/* ==========================================================================
+   Faircopy 原型 — 四套配色方案
+   只覆盖色彩令牌；换主题不会改变排版、间距或组件结构。
+   ========================================================================== */
+
+/* ---------- 靛蓝 · Cobalt：冷白 / 钴蓝 / 藏青 ---------- */
+[data-theme="cobalt"] {
+  --paper: #f2f5fa;
+  --paper-deep: #e5eaf4;
+  --surface: #fbfcff;
+  --surface-raised: #ffffff;
+  --surface-sunken: #f4f7fc;
+
+  --ink: #0f172a;
+  --ink-soft: #334155;
+  --muted: #566379;
+  --faint: #6b788f;
+  --line: #e0e6f1;
+  --line-strong: #c6d0e2;
+
+  --accent: #2350de;
+  --accent-strong: #1a3fb8;
+  --accent-soft: #e7eefc;
+  --accent-line: #c5d6fa;
+  --accent-fg: #f7faff;
+
+  --ink-panel: #0d1a32;
+  --ink-panel-2: #142442;
+  --panel-text: #f3f7ff;
+  --panel-muted: #98a7c4;
+  --panel-line: #22345a;
+  --panel-glow: rgba(62, 110, 255, 0.3);
+  --panel-edge: #081224;
+  --panel-card-bg: rgba(255, 255, 255, 0.04);
+  --panel-card-hover: rgba(255, 255, 255, 0.08);
+  --panel-card-border-hover: #33497a;
+  --panel-hover: rgba(255, 255, 255, 0.06);
+  --panel-hover-strong: rgba(255, 255, 255, 0.1);
+  --panel-badge-bg: #1c3159;
+  --panel-badge-fg: #c9dbff;
+  --panel-faint: #8798b8;
+  --panel-icon: #8b9bbc;
+  --panel-active-bg: rgba(86, 130, 255, 0.2);
+  --panel-active-fg: #ffffff;
+  --panel-active-icon: #9db9ff;
+  --panel-sub: #b7c5dd;
+  --panel-tag: #7f91b3;
+
+  --brand-word-accent: #9db9ff;
+  --brand-mark-bg: #2350de;
+  --brand-mark-fg: #f8faff;
+  --brand-mark-fold: #b9ceff;
+  --brand-mark-detail: #2350de;
+
+  --hero-glow-a: rgba(55, 105, 255, 0.38);
+  --hero-glow-b: rgba(25, 190, 178, 0.2);
+  --hero-dot: rgba(220, 232, 255, 0.1);
+  --hero-sub: #bcc9e2;
+  --hero-point: #d4def2;
+  --hero-foot: #8494b3;
+  --scrim: rgba(8, 15, 30, 0.58);
+
+  --avatar-1: #3757c9;
+  --avatar-2: #12806a;
+  --avatar-3: #6a4bc9;
+  --avatar-4: #b05a7e;
+  --avatar-5: #9a6a1c;
+  --mark-bg: #dbe7ff;
+
+  --portal-default-primary: #1f4fd8;
+  --portal-default-primary-soft: #e7eefc;
+  --portal-default-primary-ink: #163a9f;
+  --portal-bg: #ffffff;
+
+  --code-bg: #0c1528;
+  --code-head-bg: #13203a;
+  --code-border: #243555;
+  --code-surface: #1b2b49;
+  --code-text: #e7edf9;
+  --code-muted: #8b9ab5;
+
+  --green: #127a58;
+  --green-soft: #e0f3ec;
+  --green-line: #b7dfd0;
+  --amber: #8c5a07;
+  --amber-soft: #fdf2d9;
+  --amber-line: #ecd6a2;
+  --red: #bf2f3e;
+  --red-soft: #fce7e9;
+  --red-line: #f2c3c8;
+  --blue: #1f4fd8;
+  --blue-soft: #e7eefc;
+  --blue-line: #c5d6fa;
+  --violet: #5a3fd0;
+  --violet-soft: #eee8fb;
+  --teal: #0e6e82;
+  --teal-soft: #e0f1f5;
+}
+
+/* ---------- 松间 · Spruce：雾绿 / 森林绿 / 暖金 ---------- */
+[data-theme="spruce"] {
+  --paper: #f0f4ee;
+  --paper-deep: #e2e9df;
+  --surface: #fbfdf9;
+  --surface-raised: #ffffff;
+  --surface-sunken: #f5f8f3;
+
+  --ink: #122019;
+  --ink-soft: #31433a;
+  --muted: #52645a;
+  --faint: #677a70;
+  --line: #dde5db;
+  --line-strong: #c2cfc3;
+
+  --accent: #1c6b4f;
+  --accent-strong: #14533d;
+  --accent-soft: #e0f1e8;
+  --accent-line: #b8dccb;
+  --accent-fg: #f7fdf9;
+
+  --ink-panel: #0e211a;
+  --ink-panel-2: #152e24;
+  --panel-text: #f1f8f3;
+  --panel-muted: #99ada2;
+  --panel-line: #223c30;
+  --panel-glow: rgba(60, 163, 124, 0.24);
+  --panel-edge: #07130e;
+  --panel-card-bg: rgba(255, 255, 255, 0.04);
+  --panel-card-hover: rgba(255, 255, 255, 0.075);
+  --panel-card-border-hover: #33564a;
+  --panel-hover: rgba(255, 255, 255, 0.055);
+  --panel-hover-strong: rgba(255, 255, 255, 0.09);
+  --panel-badge-bg: #1c3d30;
+  --panel-badge-fg: #c4e6d6;
+  --panel-faint: #899e92;
+  --panel-icon: #8ca095;
+  --panel-active-bg: rgba(98, 196, 155, 0.17);
+  --panel-active-fg: #f4fcf7;
+  --panel-active-icon: #ecbf7a;
+  --panel-sub: #b7c9be;
+  --panel-tag: #81968a;
+
+  --brand-word-accent: #e6bb77;
+  --brand-mark-bg: #1c6b4f;
+  --brand-mark-fg: #f7fdf9;
+  --brand-mark-fold: #b5dccb;
+  --brand-mark-detail: #1c6b4f;
+
+  --hero-glow-a: rgba(44, 148, 108, 0.34);
+  --hero-glow-b: rgba(226, 176, 98, 0.18);
+  --hero-dot: rgba(228, 242, 233, 0.09);
+  --hero-sub: #bccdc2;
+  --hero-point: #d5e3da;
+  --hero-foot: #82968a;
+  --scrim: rgba(8, 18, 14, 0.58);
+
+  --avatar-1: #1c7a5a;
+  --avatar-2: #3e7a9a;
+  --avatar-3: #7a4e8c;
+  --avatar-4: #b05a4a;
+  --avatar-5: #9a6f2c;
+  --mark-bg: #dcefd0;
+
+  --portal-default-primary: #1c6b4f;
+  --portal-default-primary-soft: #e1f1e9;
+  --portal-default-primary-ink: #124936;
+  --portal-bg: #fdfefc;
+
+  --code-bg: #0f2019;
+  --code-head-bg: #162c23;
+  --code-border: #263d32;
+  --code-surface: #1e392d;
+  --code-text: #e9f2ec;
+  --code-muted: #8da196;
+
+  --green: #1c6b4f;
+  --green-soft: #e0f1e8;
+  --green-line: #b8dccb;
+  --amber: #8f5d07;
+  --amber-soft: #fbefd5;
+  --amber-line: #ecd7a5;
+  --red: #b3261e;
+  --red-soft: #fbe7e4;
+  --red-line: #f0c4be;
+  --blue: #2a5fa8;
+  --blue-soft: #e7effa;
+  --blue-line: #c6d8f2;
+  --violet: #6444b8;
+  --violet-soft: #efe9fb;
+  --teal: #0e6b6b;
+  --teal-soft: #e0f1f0;
+}
+
+/* ---------- 鸢尾 · Iris：云白 / 紫罗兰 / 夜紫 ---------- */
+[data-theme="iris"] {
+  --paper: #f4f2f9;
+  --paper-deep: #e8e4f2;
+  --surface: #fcfbff;
+  --surface-raised: #ffffff;
+  --surface-sunken: #f8f6fc;
+
+  --ink: #1a1530;
+  --ink-soft: #3b3358;
+  --muted: #594f76;
+  --faint: #6f668b;
+  --line: #e3def0;
+  --line-strong: #cdc5e2;
+
+  --accent: #5b3fd1;
+  --accent-strong: #4930ae;
+  --accent-soft: #ebe6fb;
+  --accent-line: #d2c6f4;
+  --accent-fg: #faf8ff;
+
+  --ink-panel: #151026;
+  --ink-panel-2: #1e1734;
+  --panel-text: #f5f2ff;
+  --panel-muted: #a69dc0;
+  --panel-line: #2f2649;
+  --panel-glow: rgba(128, 96, 255, 0.3);
+  --panel-edge: #0c0818;
+  --panel-card-bg: rgba(255, 255, 255, 0.04);
+  --panel-card-hover: rgba(255, 255, 255, 0.08);
+  --panel-card-border-hover: #47396b;
+  --panel-hover: rgba(255, 255, 255, 0.06);
+  --panel-hover-strong: rgba(255, 255, 255, 0.1);
+  --panel-badge-bg: #2a2049;
+  --panel-badge-fg: #d7c8ff;
+  --panel-faint: #9087ae;
+  --panel-icon: #9389b0;
+  --panel-active-bg: rgba(153, 122, 255, 0.2);
+  --panel-active-fg: #ffffff;
+  --panel-active-icon: #c4b0ff;
+  --panel-sub: #c0b7d8;
+  --panel-tag: #8f86ab;
+
+  --brand-word-accent: #c7b0ff;
+  --brand-mark-bg: #5b3fd1;
+  --brand-mark-fg: #faf8ff;
+  --brand-mark-fold: #cbb9ff;
+  --brand-mark-detail: #5b3fd1;
+
+  --hero-glow-a: rgba(122, 90, 255, 0.4);
+  --hero-glow-b: rgba(222, 110, 180, 0.22);
+  --hero-dot: rgba(236, 231, 255, 0.1);
+  --hero-sub: #c5bbdf;
+  --hero-point: #dad3ea;
+  --hero-foot: #8b82a9;
+  --scrim: rgba(14, 9, 28, 0.58);
+
+  --avatar-1: #5b3fd1;
+  --avatar-2: #8a4fb0;
+  --avatar-3: #2f6f9e;
+  --avatar-4: #b06a3a;
+  --avatar-5: #1c7a5a;
+  --mark-bg: #e2dafb;
+
+  --portal-default-primary: #5638c9;
+  --portal-default-primary-soft: #ebe6fb;
+  --portal-default-primary-ink: #3e2996;
+  --portal-bg: #fefdff;
+
+  --code-bg: #171226;
+  --code-head-bg: #201936;
+  --code-border: #32274e;
+  --code-surface: #2a2044;
+  --code-text: #efeaf9;
+  --code-muted: #978db2;
+
+  --green: #16735a;
+  --green-soft: #e0f2ec;
+  --green-line: #b9dfd1;
+  --amber: #8f5d07;
+  --amber-soft: #fbf0d8;
+  --amber-line: #ecd8a5;
+  --red: #b92c47;
+  --red-soft: #fbe7ec;
+  --red-line: #f1c4ce;
+  --blue: #2a55b5;
+  --blue-soft: #e8eefb;
+  --blue-line: #c8d7f4;
+  --violet: #5b3fd1;
+  --violet-soft: #ebe6fb;
+  --teal: #0f6b7a;
+  --teal-soft: #e0f1f5;
+}
+
+/* ---------- 石墨 · Graphite：灰白 / 炭黑 / 青柠 ---------- */
+[data-theme="graphite"] {
+  --paper: #f3f4f4;
+  --paper-deep: #e6e7e7;
+  --surface: #fbfbfb;
+  --surface-raised: #ffffff;
+  --surface-sunken: #f5f5f4;
+
+  --ink: #121212;
+  --ink-soft: #343434;
+  --muted: #55575a;
+  --faint: #6a6d71;
+  --line: #e2e3e3;
+  --line-strong: #cacccc;
+
+  --accent: #18181b;
+  --accent-strong: #000000;
+  --accent-soft: #eef4d7;
+  --accent-line: #d6e6a5;
+  --accent-fg: #ffffff;
+  --highlight: #c9f24d;
+
+  --ink-panel: #111111;
+  --ink-panel-2: #1a1a1a;
+  --panel-text: #f6f6f4;
+  --panel-muted: #a3a3a0;
+  --panel-line: #2b2b2b;
+  --panel-glow: rgba(201, 242, 77, 0.12);
+  --panel-edge: #000000;
+  --panel-card-bg: rgba(255, 255, 255, 0.045);
+  --panel-card-hover: rgba(255, 255, 255, 0.085);
+  --panel-card-border-hover: #444444;
+  --panel-hover: rgba(255, 255, 255, 0.06);
+  --panel-hover-strong: rgba(255, 255, 255, 0.1);
+  --panel-badge-bg: #262626;
+  --panel-badge-fg: #d9f38d;
+  --panel-faint: #8f908c;
+  --panel-icon: #92938f;
+  --panel-active-bg: rgba(255, 255, 255, 0.1);
+  --panel-active-fg: #ffffff;
+  --panel-active-icon: #c9f24d;
+  --panel-sub: #bdbdb9;
+  --panel-tag: #8c8d89;
+
+  --brand-word-accent: #c9f24d;
+  --brand-mark-bg: #c9f24d;
+  --brand-mark-fg: #141414;
+  --brand-mark-fold: #a6d132;
+  --brand-mark-detail: #141414;
+
+  --hero-glow-a: rgba(201, 242, 77, 0.16);
+  --hero-glow-b: rgba(120, 130, 140, 0.2);
+  --hero-dot: rgba(244, 244, 240, 0.09);
+  --hero-sub: #bdbdb9;
+  --hero-point: #d6d6d2;
+  --hero-foot: #8b8b87;
+  --scrim: rgba(0, 0, 0, 0.62);
+
+  --avatar-1: #3b4a6b;
+  --avatar-2: #2f6656;
+  --avatar-3: #6b4b5e;
+  --avatar-4: #735c33;
+  --avatar-5: #454545;
+  --mark-bg: #e8f5bf;
+
+  --portal-default-primary: #18181b;
+  --portal-default-primary-soft: #f0f5df;
+  --portal-default-primary-ink: #000000;
+  --portal-bg: #ffffff;
+
+  --code-bg: #111111;
+  --code-head-bg: #1b1b1b;
+  --code-border: #2c2c2c;
+  --code-surface: #292929;
+  --code-text: #ecece8;
+  --code-muted: #919191;
+
+  --green: #1c6b47;
+  --green-soft: #e2f1e8;
+  --green-line: #b9dfca;
+  --amber: #8f5d07;
+  --amber-soft: #fbefd5;
+  --amber-line: #ecd7a5;
+  --red: #b3261e;
+  --red-soft: #fbe7e4;
+  --red-line: #f0c4be;
+  --blue: #2456a6;
+  --blue-soft: #e7effb;
+  --blue-line: #c3d7f5;
+  --violet: #673fb5;
+  --violet-soft: #efe8fa;
+  --teal: #0f6b66;
+  --teal-soft: #e0f1ef;
+}
