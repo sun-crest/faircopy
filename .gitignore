@@ -11,3 +11,7 @@ apps/web/.next/
 *.tsbuildinfo
 packages/render/node_modules/
 *.log
+
+# 本地安装的 AI 工具技能（第三方资源，不随项目分发）
+.claude/skills/
+.cursor/skills/
