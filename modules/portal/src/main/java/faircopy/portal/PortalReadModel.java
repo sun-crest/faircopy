@@ -7,6 +7,7 @@ import faircopy.content.published.PublishedPage;
 import faircopy.project.PortalSite;
 import faircopy.project.PortalSites;
 import faircopy.project.PortalVersion;
+import faircopy.search.SearchResults;
 import faircopy.search.published.PublishedSearch;
 import faircopy.spec.links.LinkTargets;
 import faircopy.spec.links.OperationAnchors;
@@ -98,6 +99,27 @@ public final class PortalReadModel {
                     .stream()
                     .map(PortalReadModel::operation)
                     .toList())));
+  }
+
+  /** 门户搜索沿用打开页面的版本规则：显式版本必须是已发布版本，否则用 latest。 没有任何已发布且公开内容时整体不存在，和门户其他读路径一样。 */
+  public Optional<PortalSearch> search(String hostLabel, String versionLabel, String query) {
+    Optional<PortalSite> resolved = sites.resolve(hostLabel);
+    if (resolved.isEmpty()) {
+      return Optional.empty();
+    }
+    PortalSite site = resolved.get();
+    Optional<PortalVersion> version = selectVersion(site, versionLabel);
+    if (version.isEmpty()) {
+      return Optional.empty();
+    }
+    UUID projectId = site.projectId();
+    UUID versionId = version.get().id();
+    if (!documents.hasPublicContent(site.orgId(), projectId, versionId)) {
+      return Optional.empty();
+    }
+    SearchResults results =
+        search.search(site.orgId(), projectId, versionId, version.get().label(), query);
+    return Optional.of(new PortalSearch(version.get().label(), results));
   }
 
   private static PortalOperation operation(PublishedOperation operation) {

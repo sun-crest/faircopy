@@ -33,7 +33,7 @@ class PortalController {
     return portal.open(label(request), version, slug).orElseThrow(DomainException::notFound);
   }
 
-  private static String label(HttpServletRequest request) {
+  static String label(HttpServletRequest request) {
     if (!HostFilter.PORTAL.equals(request.getAttribute(HostFilter.SURFACE))) {
       throw DomainException.notFound();
     }

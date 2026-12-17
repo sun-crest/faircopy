@@ -21,7 +21,10 @@ import faircopy.project.PortalSiteLookup;
 import faircopy.project.PortalSites;
 import faircopy.project.ProjectAccess;
 import faircopy.project.Projects;
+import faircopy.search.draft.DraftSearch;
+import faircopy.search.draft.DraftSearchQuery;
 import faircopy.search.published.PublishedSearch;
+import faircopy.search.published.PublishedSearchQuery;
 import faircopy.spec.importapp.SpecImports;
 import faircopy.spec.links.PortalLinks;
 import faircopy.spec.links.WorkspaceLinks;
@@ -128,8 +131,13 @@ class DomainConfig {
   }
 
   @Bean
-  PublishedSearch publishedSearch() {
-    return new PublishedSearch() {};
+  DraftSearch draftSearch(DSLContext dsl, ProjectAccess access) {
+    return new DraftSearchQuery(dsl, access);
+  }
+
+  @Bean
+  PublishedSearch publishedSearch(DSLContext dsl) {
+    return new PublishedSearchQuery(dsl);
   }
 
   @Bean

@@ -72,13 +72,44 @@ export function PageScreen({
             if (live) setError("没有打开页面");
             return;
           }
-          const version = await api<VersionPages>(
-            `/api/projects/${projectId}/versions/${versionId}`,
-          );
-          const page = version.pages.find((item) => item.nodeId === pageId) ?? null;
+          let snapshot: DraftPage | null = null;
+          try {
+            const version = await api<VersionPages>(
+              `/api/projects/${projectId}/versions/${versionId}`,
+            );
+            snapshot = version.pages.find((item) => item.nodeId === pageId) ?? null;
+          } catch (versionError) {
+            if (!live) return;
+            if (versionError instanceof ApiError && versionError.status === 401) {
+              window.location.assign("/");
+              return;
+            }
+            if (!(versionError instanceof ApiError && versionError.status === 404)) {
+              setError("没有打开页面");
+              return;
+            }
+          }
+          if (!snapshot) {
+            // 草稿已删除但仍有快照：搜索结果可以打开对应的已发布页面。
+            try {
+              snapshot = await api<DraftPage>(
+                `/api/projects/${projectId}/versions/${versionId}/published/${pageId}`,
+              );
+            } catch (snapshotError) {
+              if (!live) return;
+              if (snapshotError instanceof ApiError && snapshotError.status === 401) {
+                window.location.assign("/");
+                return;
+              }
+              if (!(snapshotError instanceof ApiError && snapshotError.status === 404)) {
+                setError("没有打开页面");
+                return;
+              }
+            }
+          }
           if (!live) return;
-          if (!page) setMissing(true);
-          else setPublished(page);
+          if (!snapshot) setMissing(true);
+          else setPublished(snapshot);
         }
       })
       .catch((caught: unknown) => {

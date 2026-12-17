@@ -12,6 +12,7 @@ import faircopy.identity.UserId;
 import faircopy.project.ProjectAccess;
 import faircopy.project.Projects;
 import faircopy.project.VersionState;
+import java.util.Optional;
 import java.util.UUID;
 
 /** 工作区阅读。内部读者只看快照；编辑者和项目管理员可以预览草稿。 */
@@ -71,6 +72,16 @@ public final class WorkspaceReading {
   public DraftPage openDraft(
       OrgId orgId, UserId actor, UUID projectId, UUID versionId, UUID nodeId) {
     return drafts.preview(orgId, actor, projectId, versionId, nodeId);
+  }
+
+  /** 工作区的已发布视图按节点读一页。组织成员可以读内部与公开快照，草稿已删除时搜索结果仍能打开。 */
+  public Optional<PageItem> openPublished(
+      OrgId orgId, UserId actor, UUID projectId, UUID versionId, UUID nodeId) {
+    access.requireMember(orgId, actor);
+    if (!access.projectExists(orgId, projectId)) {
+      throw DomainException.notFound();
+    }
+    return published.find(orgId, projectId, versionId, nodeId).map(WorkspaceReading::fromSnapshot);
   }
 
   private static PageItem fromDraft(DraftPage page) {
