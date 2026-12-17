@@ -624,6 +624,40 @@
   background: var(--surface-raised);
 }
 
+.meta-title {
+  display: inline-flex;
+  align-items: center;
+}
+
+.meta-title .prefix {
+  color: var(--faint);
+  font-size: 12px;
+  margin-right: 5px;
+}
+
+.meta-title input {
+  height: 28px;
+  width: min(190px, 42vw);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  padding: 0 6px;
+}
+
+.meta-title input:hover {
+  border-color: var(--line);
+  background: var(--surface-raised);
+}
+
+.meta-title input:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--surface-raised);
+}
+
 .meta-spacer {
   flex: 1;
 }
@@ -693,6 +727,11 @@
   color: var(--ink);
 }
 
+.tool-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 .tool-sep {
   width: 1px;
   height: 18px;
@@ -705,6 +744,23 @@
   display: flex;
   min-height: 0;
   overflow: hidden;
+}
+
+.editor-host {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+}
+
+.editor-host .cm-editor {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+}
+
+.editor-readonly {
+  flex: 1;
 }
 
 .gutter {
@@ -1535,6 +1591,10 @@
   .preview-pane {
     display: none;
     min-height: 60dvh;
+  }
+
+  .preview-pane.editor-readonly {
+    display: flex;
   }
 
   .editor-split.show-preview .editor-pane {

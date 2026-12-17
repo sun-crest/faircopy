@@ -1301,6 +1301,11 @@ mark {
   background: var(--m-delete-bg);
 }
 
+.method-neutral {
+  color: var(--muted);
+  background: var(--surface-sunken);
+}
+
 .endpoint-path {
   font-family: var(--font-mono);
   font-size: 13.5px;
