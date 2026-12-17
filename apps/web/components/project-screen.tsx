@@ -14,6 +14,7 @@ import type {
 } from "@/lib/types";
 import { canAssignProjectRoles, canManageMembers, isAdmin, roleLabel } from "@/lib/types";
 import { Missing } from "./missing";
+import { ProjectSearch } from "./project-search";
 
 export function ProjectScreen({ projectId }: { projectId: string }) {
   const [project, setProject] = useState<ProjectDetail | null>(null);
@@ -203,6 +204,7 @@ export function ProjectScreen({ projectId }: { projectId: string }) {
       <p className="muted">
         主机标签 {project.hostLabel}，创建后不能修改。你的角色是 {roleLabel(project.role)}。
       </p>
+      <ProjectSearch projectId={projectId} />
       {isAdmin(project.role) ? (
         <section className="stack">
           <h2>门户外观</h2>

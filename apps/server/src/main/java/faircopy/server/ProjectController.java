@@ -5,6 +5,7 @@ import static faircopy.server.AccountController.requireWorkspace;
 import faircopy.content.draft.DraftDocuments;
 import faircopy.content.draft.DraftPage;
 import faircopy.content.publishing.Publishing;
+import faircopy.content.workspace.PageItem;
 import faircopy.content.workspace.VersionPages;
 import faircopy.content.workspace.WorkspaceReading;
 import faircopy.identity.ActiveSession;
@@ -142,6 +143,18 @@ class ProjectController {
       HttpServletRequest request) {
     ActiveSession session = current(request);
     return reading.openDraft(session.orgId(), session.userId(), projectId, versionId, nodeId);
+  }
+
+  @GetMapping("/api/projects/{projectId}/versions/{versionId}/published/{nodeId}")
+  PageItem publishedPage(
+      @PathVariable UUID projectId,
+      @PathVariable UUID versionId,
+      @PathVariable UUID nodeId,
+      HttpServletRequest request) {
+    ActiveSession session = current(request);
+    return reading
+        .openPublished(session.orgId(), session.userId(), projectId, versionId, nodeId)
+        .orElseThrow(DomainException::notFound);
   }
 
   @PutMapping("/api/projects/{projectId}/portal")

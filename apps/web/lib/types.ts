@@ -74,6 +74,44 @@ export type LinkTargets = {
   operations: Record<string, string>;
 };
 
+export type SearchPageHit = {
+  nodeId: string;
+  title: string;
+  slug: string;
+  versionId: string;
+  versionLabel: string;
+  snippet: string;
+  source: string;
+  url: string;
+};
+
+export type SearchOperationHit = {
+  specId: string;
+  method: string;
+  path: string;
+  operationId: string | null;
+  summary: string | null;
+  groupNodeId: string;
+  groupTitle: string;
+  groupSlug: string;
+  versionId: string;
+  versionLabel: string;
+  snippet: string;
+  source: string;
+  url: string;
+};
+
+export type SearchResults = {
+  pages: SearchPageHit[];
+  operations: SearchOperationHit[];
+  truncated: boolean;
+};
+
+export type PortalSearch = {
+  version: string;
+  results: SearchResults;
+};
+
 export type PageItem = {
   nodeId: string;
   title: string;
