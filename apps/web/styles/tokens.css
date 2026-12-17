@@ -21,19 +21,18 @@
   --ink: #1a1815;
   --ink-soft: #3d3932;
   --muted: #686257;
-  --faint: #7b7365;
+  --faint: #6a6255;
   --line: #e3dccd;
   --line-strong: #cfc6b4;
 
   /* 品牌 */
-  --accent: #b8431f;
+  --accent: #ae3d1b;
   --accent-strong: #983416;
   --accent-soft: #f6e5dc;
   --accent-line: #e8c6b6;
 
   /* 深色侧栏 */
   --ink-panel: #191713;
-  --ink-panel-2: #221f1a;
   --panel-text: #f3eee3;
   --panel-muted: #a8a092;
   --panel-line: #342f27;
@@ -42,7 +41,7 @@
   --green: #196b47;
   --green-soft: #e1f1e8;
   --green-line: #b9dfca;
-  --amber: #8f5d07;
+  --amber: #8a5906;
   --amber-soft: #fbefd5;
   --amber-line: #ecd7a5;
   --red: #b3261e;
@@ -53,8 +52,6 @@
   --blue-line: #c3d7f5;
   --violet: #673fb5;
   --violet-soft: #efe8fa;
-  --teal: #0f6b66;
-  --teal-soft: #e0f1ef;
 
   /* HTTP 方法 */
   --m-get: #166b47;
@@ -85,7 +82,7 @@
   --panel-active-fg: #fffaf1;
   --panel-active-icon: #e59c7e;
   --panel-sub: #b6ae9f;
-  --panel-tag: #857e71;
+  --panel-tag: #8a8376;
   --brand-word-accent: #e7a085;
   --brand-mark-bg: #b8431f;
   --brand-mark-fg: #fbf7ee;
@@ -106,14 +103,11 @@
   --mark-bg: #fbe3b5;
   --portal-default-primary: #135c46;
   --portal-default-primary-soft: #e6f1ec;
-  --portal-default-primary-ink: #0d4635;
   --portal-bg: #fffdf9;
   --code-bg: #1b1916;
-  --code-head-bg: #23201b;
   --code-border: #2e2a23;
   --code-surface: #353027;
   --code-text: #ece5d6;
-  --code-muted: #968e7f;
 
   /* 字体（拉丁字形自托管，中文走系统回退） */
   --font-sans: var(--font-inter, "Inter"), "Noto Sans SC", "Noto Sans CJK SC",
@@ -128,7 +122,6 @@
   /* 尺寸 */
   --sidebar-w: 252px;
   --topbar-h: 62px;
-  --radius-xs: 6px;
   --radius-sm: 9px;
   --radius-md: 13px;
   --radius-lg: 18px;
@@ -146,5 +139,4 @@
 
   --portal-primary: #135c46;
   --portal-primary-soft: #e6f1ec;
-  --portal-primary-ink: #0d4635;
 }

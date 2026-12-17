@@ -20,7 +20,7 @@
   --ink: #0f172a;
   --ink-soft: #334155;
   --muted: #566379;
-  --faint: #6b788f;
+  --faint: #5c6980;
   --line: #e0e6f1;
   --line-strong: #c6d0e2;
 
@@ -31,7 +31,6 @@
   --accent-fg: #f7faff;
 
   --ink-panel: #0d1a32;
-  --ink-panel-2: #142442;
   --panel-text: #f3f7ff;
   --panel-muted: #98a7c4;
   --panel-line: #22345a;
@@ -69,23 +68,20 @@
   --avatar-1: #3757c9;
   --avatar-2: #12806a;
   --avatar-3: #6a4bc9;
-  --avatar-4: #b05a7e;
+  --avatar-4: #a85275;
   --avatar-5: #9a6a1c;
   --mark-bg: #dbe7ff;
 
   --portal-default-primary: #1f4fd8;
   --portal-default-primary-soft: #e7eefc;
-  --portal-default-primary-ink: #163a9f;
   --portal-bg: #ffffff;
 
   --code-bg: #0c1528;
-  --code-head-bg: #13203a;
   --code-border: #243555;
   --code-surface: #1b2b49;
   --code-text: #e7edf9;
-  --code-muted: #8b9ab5;
 
-  --green: #127a58;
+  --green: #0f7353;
   --green-soft: #e0f3ec;
   --green-line: #b7dfd0;
   --amber: #8c5a07;
@@ -99,8 +95,6 @@
   --blue-line: #c5d6fa;
   --violet: #5a3fd0;
   --violet-soft: #eee8fb;
-  --teal: #0e6e82;
-  --teal-soft: #e0f1f5;
 }
 
 /* ---------- 松间 · Spruce：雾绿 / 森林绿 / 暖金 ---------- */
@@ -114,7 +108,7 @@
   --ink: #122019;
   --ink-soft: #31433a;
   --muted: #52645a;
-  --faint: #677a70;
+  --faint: #586b60;
   --line: #dde5db;
   --line-strong: #c2cfc3;
 
@@ -125,7 +119,6 @@
   --accent-fg: #f7fdf9;
 
   --ink-panel: #0e211a;
-  --ink-panel-2: #152e24;
   --panel-text: #f1f8f3;
   --panel-muted: #99ada2;
   --panel-line: #223c30;
@@ -164,25 +157,22 @@
   --avatar-2: #3e7a9a;
   --avatar-3: #7a4e8c;
   --avatar-4: #b05a4a;
-  --avatar-5: #9a6f2c;
+  --avatar-5: #906727;
   --mark-bg: #dcefd0;
 
   --portal-default-primary: #1c6b4f;
   --portal-default-primary-soft: #e1f1e9;
-  --portal-default-primary-ink: #124936;
   --portal-bg: #fdfefc;
 
   --code-bg: #0f2019;
-  --code-head-bg: #162c23;
   --code-border: #263d32;
   --code-surface: #1e392d;
   --code-text: #e9f2ec;
-  --code-muted: #8da196;
 
   --green: #1c6b4f;
   --green-soft: #e0f1e8;
   --green-line: #b8dccb;
-  --amber: #8f5d07;
+  --amber: #8a5906;
   --amber-soft: #fbefd5;
   --amber-line: #ecd7a5;
   --red: #b3261e;
@@ -193,8 +183,6 @@
   --blue-line: #c6d8f2;
   --violet: #6444b8;
   --violet-soft: #efe9fb;
-  --teal: #0e6b6b;
-  --teal-soft: #e0f1f0;
 }
 
 /* ---------- 鸢尾 · Iris：云白 / 紫罗兰 / 夜紫 ---------- */
@@ -208,7 +196,7 @@
   --ink: #1a1530;
   --ink-soft: #3b3358;
   --muted: #594f76;
-  --faint: #6f668b;
+  --faint: #665d82;
   --line: #e3def0;
   --line-strong: #cdc5e2;
 
@@ -219,7 +207,6 @@
   --accent-fg: #faf8ff;
 
   --ink-panel: #151026;
-  --ink-panel-2: #1e1734;
   --panel-text: #f5f2ff;
   --panel-muted: #a69dc0;
   --panel-line: #2f2649;
@@ -257,26 +244,23 @@
   --avatar-1: #5b3fd1;
   --avatar-2: #8a4fb0;
   --avatar-3: #2f6f9e;
-  --avatar-4: #b06a3a;
+  --avatar-4: #a05c2f;
   --avatar-5: #1c7a5a;
   --mark-bg: #e2dafb;
 
   --portal-default-primary: #5638c9;
   --portal-default-primary-soft: #ebe6fb;
-  --portal-default-primary-ink: #3e2996;
   --portal-bg: #fefdff;
 
   --code-bg: #171226;
-  --code-head-bg: #201936;
   --code-border: #32274e;
   --code-surface: #2a2044;
   --code-text: #efeaf9;
-  --code-muted: #978db2;
 
   --green: #16735a;
   --green-soft: #e0f2ec;
   --green-line: #b9dfd1;
-  --amber: #8f5d07;
+  --amber: #8a5906;
   --amber-soft: #fbf0d8;
   --amber-line: #ecd8a5;
   --red: #b92c47;
@@ -287,8 +271,6 @@
   --blue-line: #c8d7f4;
   --violet: #5b3fd1;
   --violet-soft: #ebe6fb;
-  --teal: #0f6b7a;
-  --teal-soft: #e0f1f5;
 }
 
 /* ---------- 石墨 · Graphite：灰白 / 炭黑 / 青柠 ---------- */
@@ -302,7 +284,7 @@
   --ink: #121212;
   --ink-soft: #343434;
   --muted: #55575a;
-  --faint: #6a6d71;
+  --faint: #626569;
   --line: #e2e3e3;
   --line-strong: #cacccc;
 
@@ -311,10 +293,8 @@
   --accent-soft: #eef4d7;
   --accent-line: #d6e6a5;
   --accent-fg: #ffffff;
-  --highlight: #c9f24d;
 
   --ink-panel: #111111;
-  --ink-panel-2: #1a1a1a;
   --panel-text: #f6f6f4;
   --panel-muted: #a3a3a0;
   --panel-line: #2b2b2b;
@@ -358,15 +338,12 @@
 
   --portal-default-primary: #18181b;
   --portal-default-primary-soft: #f0f5df;
-  --portal-default-primary-ink: #000000;
   --portal-bg: #ffffff;
 
   --code-bg: #111111;
-  --code-head-bg: #1b1b1b;
   --code-border: #2c2c2c;
   --code-surface: #292929;
   --code-text: #ecece8;
-  --code-muted: #919191;
 
   --green: #1c6b47;
   --green-soft: #e2f1e8;
@@ -382,6 +359,4 @@
   --blue-line: #c3d7f5;
   --violet: #673fb5;
   --violet-soft: #efe8fa;
-  --teal: #0f6b66;
-  --teal-soft: #e0f1ef;
 }

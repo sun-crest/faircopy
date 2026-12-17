@@ -12,6 +12,18 @@ import { Badge } from "./ui/badge";
 import { Button } from "./ui/button";
 import { Icon } from "./ui/icon";
 
+const METHOD_CLASS: Record<string, string> = {
+  GET: "method-get",
+  POST: "method-post",
+  PUT: "method-put",
+  PATCH: "method-patch",
+  DELETE: "method-delete",
+};
+
+function methodClass(method: string): string {
+  return METHOD_CLASS[method.toUpperCase()] ?? "method-neutral";
+}
+
 /** 工作区搜索入口。结果由服务端按项目、版本和角色过滤，前端只展示。 */
 export function ProjectSearch({ projectId }: { projectId: string }) {
   const [query, setQuery] = useState("");
@@ -198,7 +210,7 @@ function OperationResult({ hit }: { hit: SearchOperationHit }) {
         <span>分组 {hit.groupTitle}</span>
       </div>
       <div className="result-title">
-        <span className={`method method-${hit.method.toLowerCase()}`}>
+        <span className={`method ${methodClass(hit.method)}`}>
           {hit.method}
         </span>
         <span className="result-path">{hit.path}</span>

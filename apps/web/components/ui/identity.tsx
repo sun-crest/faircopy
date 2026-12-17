@@ -27,7 +27,7 @@ export function toneColor(seed: string): string {
 export type AvatarProps = {
   name: string;
   seed?: string;
-  size?: "sm" | "md" | "lg";
+  size?: "sm" | "md";
   className?: string;
 };
 
@@ -39,7 +39,7 @@ export function Avatar({
 }: AvatarProps) {
   const classes = [
     "avatar",
-    size === "sm" ? "avatar-sm" : size === "lg" ? "avatar-lg" : null,
+    size === "sm" ? "avatar-sm" : null,
     AVATAR_CLASSES[toneIndex(seed ?? name)],
     className,
   ]

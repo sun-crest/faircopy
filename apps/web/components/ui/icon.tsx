@@ -1,7 +1,7 @@
 import type { SVGProps } from "react";
 import { ICONS, type IconName } from "./icon-data";
 
-export type IconSize = "sm" | "md" | "lg";
+export type IconSize = "sm" | "md";
 
 export type IconProps = Omit<SVGProps<SVGSVGElement>, "name"> & {
   name: IconName;
@@ -19,7 +19,7 @@ export function Icon({
 }: IconProps) {
   const classes = [
     "icon",
-    size === "sm" ? "icon-sm" : size === "lg" ? "icon-lg" : null,
+    size === "sm" ? "icon-sm" : null,
     className,
   ]
     .filter(Boolean)

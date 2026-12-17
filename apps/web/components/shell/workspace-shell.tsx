@@ -3,7 +3,9 @@
 import Link from "next/link";
 import {
   Fragment,
+  useCallback,
   useEffect,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
@@ -46,6 +48,13 @@ export function WorkspaceShell({
 }: WorkspaceShellProps) {
   const [navOpen, setNavOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const sidebarRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const closeNav = useCallback(() => setNavOpen(false), []);
+  const closeNavAndReturnFocus = useCallback(() => {
+    setNavOpen(false);
+    menuButtonRef.current?.focus();
+  }, []);
 
   useEffect(() => {
     if (navOpen) document.body.classList.add("sidebar-open");
@@ -67,13 +76,19 @@ export function WorkspaceShell({
   useEffect(() => {
     if (!navOpen) return;
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setNavOpen(false);
+      if (event.key === "Escape") closeNavAndReturnFocus();
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [navOpen]);
+  }, [navOpen, closeNavAndReturnFocus]);
 
-  const closeNav = () => setNavOpen(false);
+  useEffect(() => {
+    if (!navOpen) return;
+    const first = sidebarRef.current?.querySelector<HTMLElement>(
+      "a, button, select",
+    );
+    first?.focus();
+  }, [navOpen]);
 
   const quickItems: QuickSearchItem[] = [
     {
@@ -121,6 +136,7 @@ export function WorkspaceShell({
       </a>
       <div className="app">
         <aside
+          ref={sidebarRef}
           className="sidebar"
           id="workspace-sidebar"
           aria-label="工作区导航"
@@ -280,21 +296,22 @@ export function WorkspaceShell({
         <div
           className="sidebar-scrim"
           aria-hidden="true"
-          onClick={closeNav}
+          onClick={closeNavAndReturnFocus}
         />
 
         <div className="app-main">
           <header className="topbar">
-            <Button
-              variant="icon"
-              className="menu-btn"
+            <button
+              ref={menuButtonRef}
+              type="button"
+              className="btn btn-icon menu-btn"
               aria-label="打开导航"
               aria-expanded={navOpen}
               aria-controls="workspace-sidebar"
               onClick={() => setNavOpen(true)}
             >
               <Icon name="i-menu" />
-            </Button>
+            </button>
             <nav className="breadcrumbs" aria-label="面包屑">
               {breadcrumbs.map((crumb, index) => (
                 <Fragment key={`${crumb.label}-${index}`}>

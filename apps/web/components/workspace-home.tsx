@@ -6,6 +6,7 @@ import {
   useRef,
   useState,
   type FormEvent,
+  type KeyboardEvent,
   type ReactNode,
 } from "react";
 import { HealthStatus } from "@/app/health-status";
@@ -598,6 +599,18 @@ function AuthScreen({
     setError("");
   }
 
+  function handleTabKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    const next: AuthMode = isRegister ? "login" : "register";
+    switchMode(next);
+    requestAnimationFrame(() => {
+      document
+        .getElementById(next === "register" ? "tab-register" : "tab-login")
+        ?.focus();
+    });
+  }
+
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
@@ -681,13 +694,19 @@ function AuthScreen({
             : "登录后进入你的组织工作区，继续编辑与发布文档。"}
         </p>
       </div>
-      <div className="auth-tabs" role="tablist" aria-label="注册或登录">
+      <div
+        className="auth-tabs"
+        role="tablist"
+        aria-label="注册或登录"
+        onKeyDown={handleTabKeyDown}
+      >
         <button
           type="button"
           role="tab"
           id="tab-register"
           aria-selected={isRegister}
           aria-controls="auth-form"
+          tabIndex={isRegister ? 0 : -1}
           onClick={() => switchMode("register")}
         >
           注册
@@ -698,6 +717,7 @@ function AuthScreen({
           id="tab-login"
           aria-selected={!isRegister}
           aria-controls="auth-form"
+          tabIndex={!isRegister ? 0 : -1}
           onClick={() => switchMode("login")}
         >
           登录
@@ -1146,8 +1166,14 @@ function CreateProjectDialog({
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
-    if (!name.trim() || !hostLabel.trim()) {
-      setError("请先填写所有必填项。");
+    if (!name.trim()) {
+      setError("请先填写项目名称。");
+      nameRef.current?.focus();
+      return;
+    }
+    if (!hostLabel.trim()) {
+      setError("请先填写主机标签。");
+      document.getElementById("create-project-host")?.focus();
       return;
     }
     if (!/^[A-Za-z0-9-]+$/.test(hostLabel.trim())) {

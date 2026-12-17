@@ -12,7 +12,7 @@ const VARIANT_CLASS = {
 } as const;
 
 export type ButtonVariant = keyof typeof VARIANT_CLASS;
-export type ButtonSize = "sm" | "md" | "lg";
+export type ButtonSize = "sm" | "md";
 
 export type ButtonClassOptions = {
   variant?: ButtonVariant;
@@ -31,7 +31,7 @@ export function buttonClassName({
   return [
     "btn",
     VARIANT_CLASS[variant],
-    size === "sm" ? "btn-sm" : size === "lg" ? "btn-lg" : null,
+    size === "sm" ? "btn-sm" : null,
     block ? "btn-block" : null,
     className,
   ]

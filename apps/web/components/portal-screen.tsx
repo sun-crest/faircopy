@@ -4,6 +4,7 @@ import Link from "next/link";
 import {
   useCallback,
   useEffect,
+  useRef,
   useState,
   type CSSProperties,
   type MouseEvent as ReactMouseEvent,
@@ -84,6 +85,13 @@ export function PortalScreen({
   );
   const [guideToc, setGuideToc] = useState<TocEntry[]>([]);
   const [activeTocId, setActiveTocId] = useState<string | null>(null);
+  const sidebarRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const closeNav = useCallback(() => setNavOpen(false), []);
+  const closeNavAndReturnFocus = useCallback(() => {
+    setNavOpen(false);
+    menuButtonRef.current?.focus();
+  }, []);
 
   useEffect(() => {
     let live = true;
@@ -139,10 +147,18 @@ export function PortalScreen({
   useEffect(() => {
     if (!navOpen) return;
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setNavOpen(false);
+      if (event.key === "Escape") closeNavAndReturnFocus();
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [navOpen, closeNavAndReturnFocus]);
+
+  useEffect(() => {
+    if (!navOpen) return;
+    const first = sidebarRef.current?.querySelector<HTMLElement>(
+      "a, button",
+    );
+    first?.focus();
   }, [navOpen]);
 
   useEffect(() => {
@@ -391,7 +407,7 @@ export function PortalScreen({
         {previousNav ? (
           <Link
             href={pageHref(doc.version, previousNav.slug)}
-            onClick={() => setNavOpen(false)}
+            onClick={closeNav}
           >
             <span className="dir">
               <Icon name="i-arrow-left" size="sm" /> 上一篇
@@ -405,7 +421,7 @@ export function PortalScreen({
           <Link
             className="next"
             href={pageHref(doc.version, nextNav.slug)}
-            onClick={() => setNavOpen(false)}
+            onClick={closeNav}
           >
             <span className="dir">
               下一篇 <Icon name="i-arrow-right" size="sm" />
@@ -427,12 +443,16 @@ export function PortalScreen({
         <header className="portal-header">
           <div className="portal-header-inner">
             <button
+              ref={menuButtonRef}
               className="btn btn-icon portal-menu-btn"
               type="button"
               aria-label={navOpen ? "关闭文档导航" : "打开文档导航"}
               aria-expanded={navOpen}
               aria-controls="portal-sidebar"
-              onClick={() => setNavOpen((value) => !value)}
+              onClick={() => {
+                if (navOpen) closeNav();
+                else setNavOpen(true);
+              }}
             >
               <Icon name={navOpen ? "i-x" : "i-menu"} />
             </button>
@@ -487,6 +507,7 @@ export function PortalScreen({
 
         <div className="portal-layout">
           <aside
+            ref={sidebarRef}
             className="portal-sidebar"
             id="portal-sidebar"
             aria-label="文档导航"
@@ -503,7 +524,7 @@ export function PortalScreen({
                         href={pageHref(doc.version, item.slug)}
                         className={active ? "active" : undefined}
                         aria-current={active ? "page" : undefined}
-                        onClick={() => setNavOpen(false)}
+                        onClick={closeNav}
                       >
                         <Icon name="i-file" />
                         {item.title}
@@ -536,7 +557,7 @@ export function PortalScreen({
                               href={pageHref(doc.version, item.slug)}
                               className="active"
                               aria-current="page"
-                              onClick={() => setNavOpen(false)}
+                              onClick={closeNav}
                             >
                               <Icon name="i-braces" />
                               {item.title}
@@ -562,7 +583,7 @@ export function PortalScreen({
                                   key={operation.anchor}
                                   href={`#${operation.anchor}`}
                                   onClick={(event) => {
-                                    setNavOpen(false);
+                                    closeNav();
                                     goToAnchor(event, operation.anchor);
                                   }}
                                 >
@@ -583,7 +604,7 @@ export function PortalScreen({
                         <div className="portal-nav-group-head">
                           <Link
                             href={pageHref(doc.version, item.slug)}
-                            onClick={() => setNavOpen(false)}
+                            onClick={closeNav}
                           >
                             <Icon name="i-braces" />
                             {item.title}
@@ -598,7 +619,7 @@ export function PortalScreen({
           </aside>
           <div
             className="portal-sidebar-scrim"
-            onClick={() => setNavOpen(false)}
+            onClick={closeNavAndReturnFocus}
             aria-hidden="true"
           />
 

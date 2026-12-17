@@ -94,10 +94,8 @@ export function Modal({
       const target =
         initialFocusRef?.current ??
         dialog.querySelector<HTMLElement>("[autofocus]");
-      if (target) {
-        requestAnimationFrame(() => {
-          if (dialog.open) target.focus();
-        });
+      if (target && dialog.open) {
+        target.focus();
       }
     } else if (dialog.open) {
       closingByPropRef.current = true;

@@ -124,11 +124,6 @@ ol {
   height: 15px;
 }
 
-.icon-lg {
-  width: 22px;
-  height: 22px;
-}
-
 .muted {
   color: var(--muted);
 }
@@ -137,13 +132,6 @@ ol {
   font-family: var(--font-mono);
 }
 
-.serif {
-  font-family: var(--font-serif);
-}
-
-.nowrap {
-  white-space: nowrap;
-}
 
 /* ---------- 按钮 ---------- */
 
@@ -229,13 +217,6 @@ ol {
   font-size: 13px;
   border-radius: 8px;
   gap: 6px;
-}
-
-.btn-lg {
-  height: 44px;
-  padding: 0 20px;
-  font-size: 15px;
-  border-radius: 11px;
 }
 
 .btn-icon {
@@ -359,41 +340,10 @@ ol {
   border-color: var(--line);
 }
 
-.badge-danger {
-  background: var(--red-soft);
-  color: var(--red);
-  border-color: var(--red-line);
-}
-
 .badge-role {
   background: transparent;
   color: var(--ink-soft);
   border-color: var(--line-strong);
-}
-
-.badge-dot::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: currentColor;
-}
-
-.dot-live {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12.5px;
-  color: var(--green);
-}
-
-.dot-live::before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #22a06b;
-  box-shadow: 0 0 0 3px rgba(34, 160, 107, 0.16);
 }
 
 .status-dot {
@@ -406,10 +356,6 @@ ol {
 
 .status-dot.draft {
   background: #d79a26;
-}
-
-.status-dot.synced {
-  background: #2a9d6c;
 }
 
 /* ---------- 头像 ---------- */
@@ -433,12 +379,6 @@ ol {
   width: 28px;
   height: 28px;
   font-size: 12.5px;
-}
-
-.avatar-lg {
-  width: 44px;
-  height: 44px;
-  font-size: 18px;
 }
 
 .av-terra {
@@ -584,27 +524,6 @@ ol {
   color: var(--ink);
 }
 
-.input-affix {
-  display: flex;
-  align-items: stretch;
-}
-
-.input-affix .affix {
-  display: inline-flex;
-  align-items: center;
-  padding: 0 11px;
-  border: 1px solid var(--line-strong);
-  border-right: none;
-  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
-  background: var(--surface-sunken);
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-}
-
-.input-affix .input {
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-}
 
 .segmented {
   display: inline-flex;
@@ -655,25 +574,6 @@ ol {
   overflow: hidden;
 }
 
-.card-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 18px 22px;
-  border-bottom: 1px solid var(--line);
-}
-
-.card-head h3 {
-  font-size: 15.5px;
-  font-weight: 600;
-}
-
-.card-head .sub {
-  font-size: 12.5px;
-  color: var(--muted);
-  margin-top: 2px;
-}
 
 .card-body {
   padding: 20px 22px;
@@ -1130,27 +1030,6 @@ dialog::backdrop {
   opacity: 1;
 }
 
-.theme-pop-foot {
-  margin-top: 4px;
-  padding: 6px 4px 2px;
-  border-top: 1px solid var(--line);
-}
-
-.theme-pop-foot a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 6px;
-  border-radius: 8px;
-  font-size: 12.5px;
-  color: var(--accent);
-}
-
-.theme-pop-foot a:hover {
-  background: var(--surface-sunken);
-  color: var(--accent-strong);
-}
 
 .theme-switch-fixed {
   position: fixed;

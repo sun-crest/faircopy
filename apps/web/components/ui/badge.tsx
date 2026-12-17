@@ -7,39 +7,23 @@ export type BadgeVariant =
   | "latest"
   | "public"
   | "internal"
-  | "danger"
   | "role";
 
 export type BadgeProps = HTMLAttributes<HTMLSpanElement> & {
   variant?: BadgeVariant;
-  dot?: boolean;
 };
 
 export function badgeClassName(
   variant: BadgeVariant = "neutral",
-  dot = false,
   className?: string,
 ): string {
-  return [
-    "badge",
-    `badge-${variant}`,
-    dot ? "badge-dot" : null,
-    className,
-  ]
-    .filter(Boolean)
-    .join(" ");
+  return ["badge", `badge-${variant}`, className].filter(Boolean).join(" ");
 }
 
 export function Badge({
   variant = "neutral",
-  dot = false,
   className,
   ...props
 }: BadgeProps) {
-  return (
-    <span
-      className={badgeClassName(variant, dot, className)}
-      {...props}
-    />
-  );
+  return <span className={badgeClassName(variant, className)} {...props} />;
 }
