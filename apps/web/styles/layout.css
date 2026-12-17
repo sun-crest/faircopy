@@ -1793,6 +1793,11 @@
     padding: 4px 14px 18px;
   }
 
+  .params-table {
+    display: block;
+    overflow-x: auto;
+  }
+
   .toast-region {
     left: 12px;
     right: 12px;

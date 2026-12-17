@@ -13,6 +13,7 @@ import { api } from "@/lib/api";
 import type { PortalDocument } from "@/lib/types";
 import { MarkdownView } from "./markdown-view";
 import { Missing } from "./missing";
+import { OperationDetailsPanel } from "./portal/operation-details";
 import { PortalSearch, methodClass } from "./portal/portal-search";
 import { VersionMenu } from "./portal/version-menu";
 import { Icon } from "./ui/icon";
@@ -741,6 +742,10 @@ export function PortalScreen({
                               这个操作没有公开说明。
                             </p>
                           )}
+                          <OperationDetailsPanel
+                            operation={operation}
+                            linkTargets={doc.linkTargets}
+                          />
                         </div>
                       </section>
                     );

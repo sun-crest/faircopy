@@ -2,6 +2,7 @@ package faircopy.spec.published;
 
 import faircopy.identity.Columns;
 import faircopy.identity.OrgId;
+import faircopy.spec.detail.OperationDetailsCodec;
 import java.util.List;
 import java.util.UUID;
 import org.jooq.DSLContext;
@@ -24,7 +25,8 @@ public final class SnapshotSpecs implements PublishedSpecs {
             Columns.text("operation_snapshot", "operation_id"),
             Columns.text("operation_snapshot", "summary"),
             Columns.text("operation_snapshot", "description"),
-            Columns.array("operation_snapshot", "tags"))
+            Columns.array("operation_snapshot", "tags"),
+            Columns.text("operation_snapshot", "detail_json"))
         .from(Columns.table("operation_snapshot"))
         .join(Columns.table("node"))
         .on(Columns.uuid("node", "id").eq(Columns.uuid("operation_snapshot", "node_id")))
@@ -46,6 +48,8 @@ public final class SnapshotSpecs implements PublishedSpecs {
                     row.get(Columns.text("operation_snapshot", "operation_id")),
                     row.get(Columns.text("operation_snapshot", "summary")),
                     row.get(Columns.text("operation_snapshot", "description")),
-                    java.util.Arrays.asList(row.get(Columns.array("operation_snapshot", "tags")))));
+                    java.util.Arrays.asList(row.get(Columns.array("operation_snapshot", "tags"))),
+                    OperationDetailsCodec.fromJson(
+                        row.get(Columns.text("operation_snapshot", "detail_json")))));
   }
 }

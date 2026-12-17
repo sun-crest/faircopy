@@ -2016,6 +2016,7 @@ components:
       - method
       - path
       - tags
+      - details
       properties:
         method:
           type: string
@@ -2043,6 +2044,8 @@ components:
           type: array
           items:
             type: string
+        details:
+          $ref: '#/components/schemas/OperationDetails'
     SpecGroup:
       type: object
       required:
@@ -2068,6 +2071,9 @@ components:
       - path
       - tags
       - anchor
+      - parameters
+      - requestBody
+      - responses
       properties:
         method:
           type: string
@@ -2088,3 +2094,117 @@ components:
             type: string
         anchor:
           type: string
+        parameters:
+          type: array
+          items:
+            $ref: '#/components/schemas/OperationParameter'
+        requestBody:
+          nullable: true
+          allOf:
+          - $ref: '#/components/schemas/OperationRequestBody'
+        responses:
+          type: array
+          items:
+            $ref: '#/components/schemas/OperationResponse'
+    OperationDetails:
+      type: object
+      required:
+      - parameters
+      - requestBody
+      - responses
+      properties:
+        parameters:
+          type: array
+          items:
+            $ref: '#/components/schemas/OperationParameter'
+        requestBody:
+          nullable: true
+          allOf:
+          - $ref: '#/components/schemas/OperationRequestBody'
+        responses:
+          type: array
+          items:
+            $ref: '#/components/schemas/OperationResponse'
+    OperationParameter:
+      type: object
+      required:
+      - name
+      - in
+      - required
+      - type
+      properties:
+        name:
+          type: string
+        in:
+          type: string
+        required:
+          type: boolean
+        description:
+          type: string
+          nullable: true
+        type:
+          type: string
+    OperationRequestBody:
+      type: object
+      required:
+      - required
+      - contents
+      properties:
+        required:
+          type: boolean
+        description:
+          type: string
+          nullable: true
+        contents:
+          type: array
+          items:
+            $ref: '#/components/schemas/OperationContent'
+    OperationResponse:
+      type: object
+      required:
+      - status
+      - contents
+      properties:
+        status:
+          type: string
+        description:
+          type: string
+          nullable: true
+        contents:
+          type: array
+          items:
+            $ref: '#/components/schemas/OperationContent'
+    OperationContent:
+      type: object
+      required:
+      - mediaType
+      - schemaType
+      - fields
+      properties:
+        mediaType:
+          type: string
+        schemaType:
+          type: string
+        fields:
+          type: array
+          items:
+            $ref: '#/components/schemas/OperationField'
+        example:
+          type: string
+          nullable: true
+    OperationField:
+      type: object
+      required:
+      - name
+      - type
+      - required
+      properties:
+        name:
+          type: string
+        type:
+          type: string
+        required:
+          type: boolean
+        description:
+          type: string
+          nullable: true

@@ -40,6 +40,8 @@ class ApiSchemaTest {
     assertThat(tablesWithoutOrgId()).containsAll(platformTables());
     assertThat(columnNames("node")).contains("visibility").doesNotContain("status");
     assertThat(columnNames("spec")).contains("draft_document", "published_document");
+    assertThat(columnNames("operation_draft")).contains("detail_json");
+    assertThat(columnNames("operation_snapshot")).contains("detail_json");
     assertThat(tableExists("node_draft")).isTrue();
     assertThat(tableExists("node_snapshot")).isTrue();
   }

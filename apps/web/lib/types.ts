@@ -178,8 +178,45 @@ export type SpecSummary = {
   updatedAt: string;
 };
 
+export type OperationParameter = {
+  name: string;
+  in: string;
+  required: boolean;
+  description: string | null;
+  type: string;
+};
+
+export type OperationField = {
+  name: string;
+  type: string;
+  required: boolean;
+  description: string | null;
+};
+
+export type OperationContent = {
+  mediaType: string;
+  schemaType: string;
+  fields: OperationField[];
+  example: string | null;
+};
+
+export type OperationRequestBody = {
+  required: boolean;
+  description: string | null;
+  contents: OperationContent[];
+};
+
+export type OperationResponse = {
+  status: string;
+  description: string | null;
+  contents: OperationContent[];
+};
+
 export type PortalOperation = SpecOperation & {
   anchor: string;
+  parameters: OperationParameter[];
+  requestBody: OperationRequestBody | null;
+  responses: OperationResponse[];
 };
 
 export type PortalPage = {

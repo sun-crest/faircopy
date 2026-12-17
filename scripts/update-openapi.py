@@ -573,6 +573,48 @@ META["schemas"]["OrganizationSummary"] = {
     "required": ["id", "name", "role"],
     "properties": {"role": {"$ref": "OrgRole"}},
 }
+META["schemas"].update(
+    {
+        "OperationParameter": {
+            "required": ["name", "in", "required", "type"],
+            "properties": {"description": {"nullable": True}},
+        },
+        "OperationField": {
+            "required": ["name", "type", "required"],
+            "properties": {"description": {"nullable": True}},
+        },
+        "OperationContent": {
+            "required": ["mediaType", "schemaType", "fields"],
+            "properties": {"example": {"nullable": True}},
+        },
+        "OperationRequestBody": {
+            "required": ["required", "contents"],
+            "properties": {"description": {"nullable": True}},
+        },
+        "OperationResponse": {
+            "required": ["status", "contents"],
+            "properties": {"description": {"nullable": True}},
+        },
+        "OperationDetails": {
+            "required": ["parameters", "requestBody", "responses"],
+            "properties": {"requestBody": {"$ref": "OperationRequestBody", "nullable": True}},
+        },
+    }
+)
+META["schemas"]["ParsedOperation"]["required"] = ["method", "path", "tags", "details"]
+META["schemas"]["PortalOperation"]["required"] = [
+    "method",
+    "path",
+    "tags",
+    "anchor",
+    "parameters",
+    "requestBody",
+    "responses",
+]
+META["schemas"]["PortalOperation"]["properties"]["requestBody"] = {
+    "$ref": "OperationRequestBody",
+    "nullable": True,
+}
 
 # ---------------------------------------------------------------------------
 # Java 源码解析

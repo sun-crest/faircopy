@@ -199,6 +199,305 @@ class SpecImportTest {
                 description: ok
       """;
 
+  private static final String DETAILED_PETS =
+      """
+      openapi: 3.0.3
+      info:
+        title: Detailed Pets
+        version: 1.0.0
+      paths:
+        /pets/{petId}:
+          parameters:
+            - $ref: "#/components/parameters/PetId"
+          get:
+            tags: [pets]
+            operationId: getPet
+            summary: 查询宠物
+            description: 按 ID 查询宠物详情。
+            parameters:
+              - name: include
+                in: query
+                required: false
+                description: 附加信息
+                schema:
+                  type: string
+            responses:
+              "200":
+                description: 宠物详情
+                content:
+                  application/json:
+                    schema:
+                      $ref: "#/components/schemas/Pet"
+                    example:
+                      id: 1
+                      name: 小白
+              "404":
+                $ref: "#/components/responses/NotFound"
+          put:
+            tags: [pets]
+            operationId: updatePet
+            summary: 更新宠物
+            description: 覆盖更新宠物。
+            requestBody:
+              required: true
+              description: 更新内容
+              content:
+                application/json:
+                  schema:
+                    $ref: "#/components/schemas/PetUpdate"
+                  example:
+                    name: 小黑
+            responses:
+              "204":
+                description: 已更新
+      components:
+        parameters:
+          PetId:
+            name: petId
+            in: path
+            required: true
+            description: 宠物 ID
+            schema:
+              type: integer
+              format: int64
+        responses:
+          NotFound:
+            description: 资源不存在
+            content:
+              application/json:
+                schema:
+                  $ref: "#/components/schemas/Error"
+        schemas:
+          Pet:
+            type: object
+            required: [id, name]
+            properties:
+              id:
+                type: integer
+                format: int64
+              name:
+                type: string
+              owner:
+                $ref: "#/components/schemas/Owner"
+          Owner:
+            type: object
+            properties:
+              name:
+                type: string
+          PetUpdate:
+            type: object
+            required: [name]
+            properties:
+              name:
+                type: string
+              status:
+                type: string
+          Error:
+            type: object
+            required: [message]
+            properties:
+              message:
+                type: string
+      """;
+
+  private static final String DETAILED_PETS_NEXT =
+      """
+      openapi: 3.0.3
+      info:
+        title: Detailed Pets
+        version: 2.0.0
+      paths:
+        /pets/{petId}:
+          parameters:
+            - $ref: "#/components/parameters/PetId"
+          get:
+            tags: [pets]
+            operationId: getPet
+            summary: 查询宠物
+            description: 按 ID 查询宠物详情（新版）。
+            parameters:
+              - name: include
+                in: query
+                required: true
+                description: 必须包含附加信息
+                schema:
+                  type: string
+            responses:
+              "200":
+                description: 宠物详情新版
+                content:
+                  application/json:
+                    schema:
+                      $ref: "#/components/schemas/Pet"
+                    example:
+                      id: 2
+                      name: 小黑
+          put:
+            tags: [pets]
+            operationId: updatePet
+            summary: 更新宠物
+            requestBody:
+              required: false
+              content:
+                application/json:
+                  schema:
+                    $ref: "#/components/schemas/PetUpdate"
+            responses:
+              "204":
+                description: 已更新
+      components:
+        parameters:
+          PetId:
+            name: petId
+            in: path
+            required: true
+            description: 宠物 ID
+            schema:
+              type: integer
+              format: int64
+        schemas:
+          Pet:
+            type: object
+            required: [id, name]
+            properties:
+              id:
+                type: integer
+                format: int64
+              name:
+                type: string
+          PetUpdate:
+            type: object
+            required: [name]
+            properties:
+              name:
+                type: string
+      """;
+
+  @Test
+  void portalReturnsFrozenOperationParametersRequestBodyResponsesAndExamples() throws Exception {
+    String cookie = register("Dora", "Org D");
+    String project = createProject(cookie, "Detailed", "detailed-api");
+    String version = createVersion(cookie, project, "v1");
+    String specId = json(importSpec(cookie, project, version, DETAILED_PETS, null), "specId");
+    UUID orgId = orgIdOfCookie(cookie);
+    UUID petsGroup = groupNode(orgId, uuid(specId), "pets");
+
+    assertThat(
+            jdbc.queryForObject(
+                "select detail_json from operation_draft where spec_id = ? and method = 'GET'",
+                String.class,
+                uuid(specId)))
+        .contains("\"parameters\"")
+        .contains("\"responses\"");
+
+    publish(cookie, project, version);
+    mvc.perform(
+            put("/api/projects/"
+                    + project
+                    + "/versions/"
+                    + version
+                    + "/pages/"
+                    + petsGroup
+                    + "/visibility")
+                .cookie(session(cookie))
+                .header("Host", "localhost")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"visibility\":\"public\"}"))
+        .andExpect(status().isNoContent());
+    setLatest(cookie, project, version);
+
+    JsonNode group = portalGroup("detailed-api.localhost");
+    assertThat(group.path("title").asString()).isEqualTo("pets");
+    JsonNode operations = group.path("operations");
+    assertThat(operations).hasSize(2);
+
+    JsonNode getPet = operations.get(0);
+    assertThat(getPet.path("method").asString()).isEqualTo("GET");
+    assertThat(getPet.path("parameters")).hasSize(2);
+    JsonNode petId = getPet.path("parameters").get(0);
+    assertThat(petId.path("name").asString()).isEqualTo("petId");
+    assertThat(petId.path("in").asString()).isEqualTo("path");
+    assertThat(petId.path("required").asBoolean()).isTrue();
+    assertThat(petId.path("description").asString()).isEqualTo("宠物 ID");
+    assertThat(petId.path("type").asString()).isEqualTo("integer (int64)");
+    JsonNode include = getPet.path("parameters").get(1);
+    assertThat(include.path("name").asString()).isEqualTo("include");
+    assertThat(include.path("in").asString()).isEqualTo("query");
+    assertThat(include.path("required").asBoolean()).isFalse();
+    assertThat(include.path("type").asString()).isEqualTo("string");
+
+    JsonNode responses = getPet.path("responses");
+    assertThat(responses).hasSize(2);
+    JsonNode ok = responses.get(0);
+    assertThat(ok.path("status").asString()).isEqualTo("200");
+    assertThat(ok.path("description").asString()).isEqualTo("宠物详情");
+    JsonNode okContent = ok.path("contents").get(0);
+    assertThat(okContent.path("mediaType").asString()).isEqualTo("application/json");
+    assertThat(okContent.path("schemaType").asString()).isEqualTo("Pet");
+    assertThat(okContent.path("example").asString()).contains("\"name\"").contains("小白");
+    JsonNode fields = okContent.path("fields");
+    assertThat(fields).hasSize(3);
+    assertThat(fields.get(0).path("name").asString()).isEqualTo("id");
+    assertThat(fields.get(0).path("type").asString()).isEqualTo("integer (int64)");
+    assertThat(fields.get(0).path("required").asBoolean()).isTrue();
+    assertThat(fields.get(1).path("name").asString()).isEqualTo("name");
+    assertThat(fields.get(1).path("required").asBoolean()).isTrue();
+    assertThat(fields.get(2).path("name").asString()).isEqualTo("owner");
+    assertThat(fields.get(2).path("type").asString()).isEqualTo("Owner");
+    assertThat(fields.get(2).path("required").asBoolean()).isFalse();
+
+    JsonNode missing = responses.get(1);
+    assertThat(missing.path("status").asString()).isEqualTo("404");
+    assertThat(missing.path("description").asString()).isEqualTo("资源不存在");
+    assertThat(missing.path("contents").get(0).path("schemaType").asString()).isEqualTo("Error");
+
+    JsonNode put = operations.get(1);
+    assertThat(put.path("method").asString()).isEqualTo("PUT");
+    JsonNode requestBody = put.path("requestBody");
+    assertThat(requestBody.path("required").asBoolean()).isTrue();
+    assertThat(requestBody.path("description").asString()).isEqualTo("更新内容");
+    JsonNode updateContent = requestBody.path("contents").get(0);
+    assertThat(updateContent.path("schemaType").asString()).isEqualTo("PetUpdate");
+    assertThat(updateContent.path("example").asString()).contains("小黑");
+    JsonNode updateFields = updateContent.path("fields");
+    assertThat(updateFields).hasSize(2);
+    assertThat(updateFields.get(0).path("name").asString()).isEqualTo("name");
+    assertThat(updateFields.get(0).path("required").asBoolean()).isTrue();
+    assertThat(updateFields.get(1).path("name").asString()).isEqualTo("status");
+    assertThat(updateFields.get(1).path("required").asBoolean()).isFalse();
+    assertThat(put.path("responses").get(0).path("status").asString()).isEqualTo("204");
+    assertThat(put.path("responses").get(0).path("contents")).isEmpty();
+
+    // 再导入只改草稿详情，门户继续返回已冻结快照
+    importSpec(cookie, project, version, DETAILED_PETS_NEXT, specId);
+    assertThat(
+            jdbc.queryForObject(
+                "select detail_json from operation_draft where spec_id = ? and method = 'GET'",
+                String.class,
+                uuid(specId)))
+        .contains("必须包含附加信息");
+    JsonNode frozen = portalGroup("detailed-api.localhost");
+    assertThat(frozen.path("operations").get(0).path("description").asString())
+        .isEqualTo("按 ID 查询宠物详情。");
+    assertThat(
+            frozen.path("operations").get(0).path("parameters").get(1).path("required").asBoolean())
+        .isFalse();
+
+    publish(cookie, project, version);
+    JsonNode republished = portalGroup("detailed-api.localhost");
+    JsonNode nextGet = republished.path("operations").get(0);
+    assertThat(nextGet.path("description").asString()).isEqualTo("按 ID 查询宠物详情（新版）。");
+    assertThat(nextGet.path("parameters").get(1).path("required").asBoolean()).isTrue();
+    assertThat(nextGet.path("parameters").get(1).path("description").asString())
+        .isEqualTo("必须包含附加信息");
+    assertThat(nextGet.path("responses").get(0).path("description").asString()).isEqualTo("宠物详情新版");
+    assertThat(nextGet.path("responses").get(0).path("contents").get(0).path("example").asString())
+        .contains("小黑");
+    assertThat(
+            republished.path("operations").get(1).path("requestBody").path("required").asBoolean())
+        .isFalse();
+  }
+
   @Test
   void invalidOpenApiIsRejectedWithoutPartialData() throws Exception {
     String cookie = register("Han", "Org H");
@@ -905,6 +1204,17 @@ class SpecImportTest {
                 uuid(specId),
                 petsGroup))
         .isEqualTo(3);
+  }
+
+  private JsonNode portalGroup(String host) throws Exception {
+    JsonNode body =
+        JSON.readTree(
+            mvc.perform(get("/api/portal").header("Host", host))
+                .andExpect(status().isOk())
+                .andReturn()
+                .getResponse()
+                .getContentAsString());
+    return body.path("group");
   }
 
   private MvcResult importSpec(

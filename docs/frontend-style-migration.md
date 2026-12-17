@@ -296,7 +296,7 @@ apps/web/
   - API 分组页：可折叠接口卡片，方法徽标、路径、摘要、说明、锚点定位（`operation.anchor`）。
   - 搜索：弹层 UI + 键盘导航，调用 `/api/portal/search`，展示页面与操作结果及截断提示。
 - 数据缺口：
-  - `PortalOperation` 只有 `method`、`path`、`operationId`、`summary`、`description`、`tags`，**没有参数表、请求/响应示例、状态码**；原型的参数表与多语言代码块是静态示例。该项作为**独立第二阶段纵切**，本轮只展示现有字段；后续需在导入端口提取结构化字段、扩展快照表并在发布时冻结复制，门户读模型不解析原文。
+  - `PortalOperation` 已包含 `parameters`、`requestBody`、`responses`（含参数表、请求/响应字段与示例、状态码）；该能力已作为**独立第二阶段纵切**实现：导入端口提取结构化详情并写入 `operation_draft.detail_json`，发布时冻结复制到 `operation_snapshot.detail_json`，门户读模型只读已发布快照，不在读路径解析规格原文。
   - `PortalDocument.nav` 只有 `{ title, slug }`，没有分组下的操作子列表；该项放入**第二批 API 改动**（读 `operation_snapshot`）。字段就绪前侧栏操作子项只在当前分组页（`doc.group` 存在）时展开，其余页面只显示分组标题。
   - 门户搜索弹层不能本地全量过滤；空关键词的行为取决于后端，前端按查询结果展示。
   - 版本切换使用真实路由 `/v/{label}` 与 `router.push` / `Link`；按钮提交搜索时保持现有 `version` 参数。
@@ -338,7 +338,7 @@ apps/web/
 | 项目描述、更新时间、门户在线状态 | `ProjectSummary` / `ProjectDetail` 无对应字段，数据库也无项目描述列 | 涉及 schema 或状态派生，不属于样式迁移必需 | 不迁移；卡片保留 `displayName`、`hostLabel`、角色、`latestVersionLabel` |
 | 页面修改时间 / 自动保存状态 | `PageItem` 无时间字段；`node_draft` 表无 `updated_at` | 中：需要迁移 + 保存路径写入时间 | 暂不做；仅展示作者与发布状态 |
 | API 分组操作数 | `GroupItem` 无操作数字段；`SpecSummary.operationCount` 是整份规格总数 | 低到中 | 暂不提供 |
-| 门户 API 参数表、请求/响应示例、状态码 | `operation_draft` / `operation_snapshot` 只有 method、path、operationId、summary、description、tags；OpenAPI 解析只允许在 `importport` 进行，门户读模型不能解析原文 | 中高：新迁移 + 解析端口提取 + 发布冻结复制 + 已发布读取端口 + 门户读模型 + 类型与测试 | **独立第二阶段纵切**，本轮不做；本轮只展示现有字段 |
+| 门户 API 参数表、请求/响应示例、状态码 | `operation_draft` / `operation_snapshot` 新增 `detail_json`；`importport` 提取参数、请求体、响应与示例，发布时冻结复制，门户读模型返回结构化详情 | 中高：新迁移 + 解析端口提取 + 发布冻结复制 + 已发布读取端口 + 门户读模型 + 类型与测试 | **已完成（独立纵切）** |
 | 审计日志列表与筛选 | `audit_event` 表、动作枚举、索引已建好，但 `modules/audit` 只有 `package-info.java`，成员/发布/导入/下线都未写事件，无查询接口 | 中高：事务内写事件 + 权限查询接口 + 对象名称解析 + 前端页面 | **独立纵切后置**，本轮不做 |
 
 说明：第一批与第二批均为向后兼容的增量 JSON 字段，同步更新 `apps/web/lib/types.ts` 与相关接口测试；不改领域边界（Web 不承担业务规则，门户只读已发布快照）。
@@ -403,7 +403,7 @@ apps/web/
 ### 后续纵切（不阻塞本轮）
 
 - **第二批 API**：草稿差异标记 / 版本待发布摘要（内容读取层）；门户侧栏分组操作子列表。前端在字段就绪后补充「草稿有改动 / 已同步 / 待发布变更清单」与完整侧栏。
-- **门户 API 参考详情**：导入端口提取参数/请求体/响应 → 快照表扩展 → 发布冻结复制 → 门户读模型；单独立项。
+- **门户 API 参考详情**：已完成（`detail_json` 提取、发布冻结复制、门户读模型与操作详情 UI）。
 - **审计页**：后端补齐事件写入（同事务）与查询接口后实现页面。
 - **页面修改时间**：如后续需要，增加 `node_draft.updated_at` 迁移与写入。
 
@@ -441,7 +441,7 @@ apps/web/
 ### 已确认（2026-12-17）
 
 1. **主题切换器范围与持久化**：登录页、工作区、编辑器与**公开门户**均显示切换器（匿名访客可见）；主题保存在浏览器 `localStorage`，不按账号/组织持久化；工作区与各门户子域按源各自独立，首次默认 `cobalt`；门户项目配置的 `primaryColor`、Logo、名称优先于主题默认值。
-2. **API 缺口**：按第 7 节分批补齐——第一批同步补 `VersionState.publishedAt`、`SpecSummary.updatedAt`（及可选的版本列表计数聚合）；第二批补草稿差异标记/版本待发布摘要、门户侧栏操作子项；门户 API 参考参数/示例与审计页作为独立纵切后置；项目描述、页面修改时间、分组操作数等本轮不补。
+2. **API 缺口**：按第 7 节分批补齐——第一批同步补 `VersionState.publishedAt`、`SpecSummary.updatedAt`（及可选的版本列表计数聚合）；第二批补草稿差异标记/版本待发布摘要、门户侧栏操作子项；门户 API 参考参数/示例已作为独立纵切完成；审计页作为独立纵切后置；项目描述、页面修改时间、分组操作数等本轮不补。
 3. **新建页面流程**：版本页弹窗只填标题与 slug，调用 `POST .../pages`，成功后用返回的 `nodeId` `router.push` 到现有编辑器路由写正文；不新增 `/pages/new` 路由。
 4. **字体**：样式优先，自托管 Instrument Serif / Inter / JetBrains Mono 的 woff2（`next/font/local`）；中文继续系统字体回退。
 5. **配色对比页**：`themes.html` 只保留在 `prototype/` 作为设计参考，不进入产品页面。
@@ -449,7 +449,7 @@ apps/web/
 
 ### 后续事项（不阻塞本轮）
 
-- **门户 API 参考详情**：需要导入端口、快照表与门户读模型联动扩展，单独立项并定义 OpenAPI 字段覆盖范围（参数、请求体、响应、示例等）。
+- **门户 API 参考详情**：已完成（参数、请求体、响应字段/示例与状态码）。
 - **审计页**：后端补齐事件写入（成员邀请/移除/角色变更/版本发布/下线/规格导入，同事务）与查询接口后，再按同一套设计系统实现页面。
 - **第二批 API**：草稿差异标记与版本待发布摘要、门户侧栏分组操作子列表；前端在字段到达前使用降级展示。
 - **页面修改时间**：如后续需要，增加 `node_draft.updated_at` 迁移与写入。

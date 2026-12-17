@@ -130,7 +130,10 @@ public final class PortalReadModel {
         operation.summary(),
         operation.description(),
         operation.tags(),
-        OperationAnchors.of(operation.method(), operation.path()));
+        OperationAnchors.of(operation.method(), operation.path()),
+        operation.details().parameters(),
+        operation.details().requestBody(),
+        operation.details().responses());
   }
 
   private static String logoUrl(PortalSite site) {

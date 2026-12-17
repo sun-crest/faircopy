@@ -75,9 +75,10 @@ public final class Publishing {
               """
               insert into operation_snapshot (
                 id, org_id, project_id, version_id, spec_id, node_id, method, path,
-                operation_id, summary, description, tags, plain_text, published_at)
+                operation_id, summary, description, tags, plain_text, detail_json, published_at)
               select id, org_id, project_id, version_id, spec_id, node_id, method, path,
-                operation_id, summary, description, tags, plain_text, cast(? as timestamptz)
+                operation_id, summary, description, tags, plain_text, detail_json,
+                cast(? as timestamptz)
               from operation_draft
               where org_id = ? and project_id = ? and version_id = ?
               """,

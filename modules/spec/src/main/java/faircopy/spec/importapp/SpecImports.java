@@ -9,6 +9,7 @@ import faircopy.identity.SqlExceptions;
 import faircopy.identity.UserId;
 import faircopy.project.ProjectAccess;
 import faircopy.project.Projects;
+import faircopy.spec.detail.OperationDetailsCodec;
 import faircopy.spec.importport.OpenApiParser;
 import faircopy.spec.importport.OpenApiRejectedException;
 import faircopy.spec.importport.ParsedOperation;
@@ -443,7 +444,8 @@ public final class SpecImports {
                 Columns.text("summary"),
                 Columns.text("description"),
                 Columns.array("tags"),
-                Columns.text("plain_text"))
+                Columns.text("plain_text"),
+                Columns.text("detail_json"))
             .values(
                 UUID.randomUUID(),
                 orgId.value(),
@@ -459,7 +461,8 @@ public final class SpecImports {
                 operation.tags().isEmpty()
                     ? new String[0]
                     : operation.tags().stream().toArray(String[]::new),
-                operationPlainText(operation))
+                operationPlainText(operation),
+                OperationDetailsCodec.toJson(operation.details()))
             .execute();
       } catch (RuntimeException error) {
         if (SqlExceptions.isUnique(error)) {

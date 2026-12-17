@@ -5,6 +5,9 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.sun.net.httpserver.HttpServer;
+import faircopy.spec.detail.OperationContent;
+import faircopy.spec.detail.OperationParameter;
+import faircopy.spec.detail.OperationResponse;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -130,6 +133,188 @@ class OpenApiParserTest {
     } finally {
       server.stop(0);
     }
+  }
+
+  @Test
+  void extractsParametersRequestBodyResponsesFieldsAndExamples() {
+    ParsedSpec spec =
+        OpenApiParser.parse(
+            """
+            openapi: 3.0.3
+            info:
+              title: Pets
+              version: 1.0.0
+            paths:
+              /pets/{petId}:
+                parameters:
+                  - $ref: "#/components/parameters/PetId"
+                get:
+                  operationId: getPet
+                  summary: Get pet
+                  tags: [pets]
+                  parameters:
+                    - name: expand
+                      in: query
+                      required: false
+                      description: 展开关联资源
+                      schema:
+                        type: string
+                  responses:
+                    "200":
+                      description: 宠物详情
+                      content:
+                        application/json:
+                          schema:
+                            $ref: "#/components/schemas/Pet"
+                          example:
+                            id: 1
+                            name: 小白
+                    "404":
+                      $ref: "#/components/responses/NotFound"
+                patch:
+                  operationId: updatePet
+                  summary: Update pet
+                  tags: [pets]
+                  requestBody:
+                    required: true
+                    description: 要更新的字段
+                    content:
+                      application/json:
+                        schema:
+                          $ref: "#/components/schemas/PetUpdate"
+                        example:
+                          name: 小白
+                  responses:
+                    "200":
+                      description: 更新成功
+                      content:
+                        application/json:
+                          schema:
+                            $ref: "#/components/schemas/Pet"
+            components:
+              parameters:
+                PetId:
+                  name: petId
+                  in: path
+                  required: true
+                  description: 宠物 ID
+                  schema:
+                    type: integer
+                    format: int64
+              responses:
+                NotFound:
+                  description: 不存在
+                  content:
+                    application/json:
+                      schema:
+                        $ref: "#/components/schemas/Error"
+              schemas:
+                Pet:
+                  type: object
+                  required: [id, name]
+                  properties:
+                    id:
+                      type: integer
+                      format: int64
+                    name:
+                      type: string
+                    owner:
+                      $ref: "#/components/schemas/Owner"
+                    tags:
+                      type: array
+                      items:
+                        type: string
+                Owner:
+                  type: object
+                  properties:
+                    name:
+                      type: string
+                PetUpdate:
+                  type: object
+                  required: [name]
+                  properties:
+                    name:
+                      type: string
+                    status:
+                      type: string
+                      enum: [available, sold]
+                Error:
+                  type: object
+                  properties:
+                    message:
+                      type: string
+            """);
+
+    assertEquals(2, spec.operations().size());
+    ParsedOperation getPet = spec.operations().getFirst();
+    assertEquals(2, getPet.details().parameters().size());
+    OperationParameter petId = getPet.details().parameters().getFirst();
+    assertEquals("petId", petId.name());
+    assertEquals("path", petId.in());
+    assertEquals(true, petId.required());
+    assertEquals("宠物 ID", petId.description());
+    assertEquals("integer (int64)", petId.type());
+    OperationParameter expand = getPet.details().parameters().get(1);
+    assertEquals("expand", expand.name());
+    assertEquals("query", expand.in());
+    assertEquals(false, expand.required());
+    assertEquals("string", expand.type());
+
+    OperationResponse ok = getPet.details().responses().getFirst();
+    assertEquals("200", ok.status());
+    assertEquals("宠物详情", ok.description());
+    OperationContent json = ok.contents().getFirst();
+    assertEquals("application/json", json.mediaType());
+    assertEquals("Pet", json.schemaType());
+    assertEquals(4, json.fields().size());
+    assertEquals("id", json.fields().getFirst().name());
+    assertEquals("integer (int64)", json.fields().getFirst().type());
+    assertEquals(true, json.fields().getFirst().required());
+    assertEquals("array<string>", json.fields().get(3).type());
+    assertEquals(false, json.fields().get(3).required());
+    assertEquals(true, json.example().contains("\"name\""));
+    assertEquals(true, json.example().contains("小白"));
+
+    OperationResponse notFound = getPet.details().responses().get(1);
+    assertEquals("404", notFound.status());
+    assertEquals("不存在", notFound.description());
+    assertEquals("Error", notFound.contents().getFirst().schemaType());
+
+    ParsedOperation updatePet = spec.operations().get(1);
+    assertEquals(true, updatePet.details().requestBody().required());
+    assertEquals("要更新的字段", updatePet.details().requestBody().description());
+    OperationContent updateJson = updatePet.details().requestBody().contents().getFirst();
+    assertEquals("PetUpdate", updateJson.schemaType());
+    assertEquals(2, updateJson.fields().size());
+    assertEquals(true, updateJson.fields().getFirst().required());
+    assertEquals(false, updateJson.fields().get(1).required());
+    assertEquals(true, updateJson.example().contains("小白"));
+  }
+
+  @Test
+  void rejectsExternalDetailsRefsWithoutReadingTheFile() {
+    OpenApiRejectedException error =
+        assertThrows(
+            OpenApiRejectedException.class,
+            () ->
+                OpenApiParser.parse(
+                    """
+                    openapi: 3.0.3
+                    info:
+                      title: Pets
+                      version: 1.0.0
+                    paths:
+                      /pets:
+                        get:
+                          responses:
+                            "200":
+                              description: ok
+                              content:
+                                application/json:
+                                  schema:
+                                    $ref: "./pets.yaml"
+                    """));
+    assertTrue(error.errors().getFirst().contains("不支持引用外部文件"));
   }
 
   @Test
