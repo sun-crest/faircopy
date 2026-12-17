@@ -1229,6 +1229,17 @@ mark {
   max-width: 760px;
 }
 
+.portal-section-title {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 29px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 42px 0 18px;
+  scroll-margin-top: 84px;
+}
+
 .endpoint {
   border: 1px solid var(--line);
   border-radius: 15px;
@@ -1450,6 +1461,7 @@ mark {
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  gap: 0;
 }
 
 .search-input-row {
@@ -1558,6 +1570,11 @@ mark {
   flex-wrap: wrap;
 }
 
+.search-item-title .mono {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .search-item-sub {
   font-size: 12px;
   color: var(--muted);
@@ -1565,6 +1582,18 @@ mark {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.search-item-snippet {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .search-item .enter {

@@ -18,6 +18,25 @@
   margin-top: 28px;
 }
 
+.portal .endpoint-desc .prose {
+  margin-top: 0;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.portal .endpoint-desc .prose p {
+  margin: 8px 0;
+}
+
+.portal .endpoint-desc .prose > :first-child {
+  margin-top: 0;
+}
+
+.portal .endpoint-desc .prose > :last-child {
+  margin-bottom: 0;
+}
+
 .prose > :first-child {
   margin-top: 0;
 }
